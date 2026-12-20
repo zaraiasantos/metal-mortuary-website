@@ -6,7 +6,7 @@
 <link rel="canonical" href="https://metal-mortuary-website.zaraiasantos.workers.dev/">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Metal Mortuary</title>
-<meta name="claude:search" content="A storefront website for Metal Mortuary, a goth jewelry brand selling crucifix necklaces and chokers with enamel crosses and blood-red drops. Visitors browse a four-column product grid, filter by collection, search, sort, add pieces to a bag and check out with Stripe. Clean white streetwear-style shop with a centred logo, a full-width two-photo hero, collection tiles, bold capital product names, a scrolling announcement bar with urgent last-chance, no-restock notices, and a blackletter logo. Like a modern online jewelry store or Shopify collection page.">
+<meta name="claude:search" content="A storefront website for Metal Mortuary, a goth jewelry brand selling crucifix necklaces and chokers with enamel crosses and blood-red drops. Visitors browse a four-column product grid, filter by collection, search, sort, add pieces to a bag and check out with Stripe. Clean white streetwear-style shop with a centred logo (a spiked gothic cross with a red stone beside the blackletter name, in a gritty black-and-white photocopied ink style), a full-width two-photo hero, collection tiles, bold capital product names, and a scrolling announcement bar with urgent last-chance, no-restock notices. Like a modern online jewelry store or Shopify collection page.">
 <meta name="description" content="Metal Mortuary: gothic crucifix necklaces and chokers. The final collection, with no restocks.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Metal Mortuary: the final collection">
@@ -15,11 +15,12 @@
 <meta property="og:image" content="https://metal-mortuary-website.zaraiasantos.workers.dev/images/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#c8102e">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Archivo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#fff;--ink:#0a0a0a;--mute:#6b6b6b;--line:#e6e6e6;--soft:#f4f4f4;--red:#c8102e}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
@@ -50,7 +51,8 @@ button{cursor:pointer}
 /* header */
 header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
 .top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;min-height:76px}
-.logo{font-family:"UnifrakturMaguntia",serif;font-size:clamp(28px,4vw,40px);text-align:center;text-decoration:none;white-space:nowrap}
+.logo{display:flex;justify-content:center;align-items:center;text-decoration:none}
+.logo img{width:auto;height:auto;max-height:56px;max-width:100%}
 .main{display:flex;gap:24px;font-weight:600;text-transform:uppercase;font-size:14px}
 .main a{text-decoration:none}.main a:hover{text-decoration:underline}
 .icons{justify-self:end;display:flex;gap:4px;align-items:center}
@@ -67,9 +69,8 @@ header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid 
 #searchRow{display:none;padding-bottom:12px}
 #searchRow.on{display:block}
 #q{width:100%;min-height:48px;padding:0 18px;border:1px solid var(--ink);border-radius:999px;background:#fff}
-@media(max-width:760px){.main{display:none}.top{grid-template-columns:1fr auto}.logo{text-align:left}#mBtn{display:grid}}
-@media(max-width:370px){.top{gap:12px}.logo{font-size:24px}}
-@media(max-width:340px){.logo{font-size:20px}}
+@media(max-width:760px){.main{display:none}.top{grid-template-columns:1fr auto}.logo{justify-content:flex-start}.logo img{max-height:38px}#mBtn{display:grid}}
+@media(max-width:370px){.top{gap:12px}}
 .pills{padding-top:4px}
 
 /* collection head */
@@ -146,6 +147,7 @@ footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr
 footer h4{margin:0 0 10px;color:var(--ink);text-transform:uppercase;font-size:14px;font-weight:800}
 footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 footer a{text-decoration:none}footer a:hover{color:var(--ink)}
+.flogo{display:inline-block}.flogo img{width:170px;height:auto}
 .fine{border-top:1px solid var(--line);margin-top:36px;padding-top:18px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
 .soon{margin-top:6px;font-weight:600}
@@ -231,7 +233,7 @@ html:has(#zoom[open]),html:has(#look[open]){overflow:hidden}
   <div class="wrap">
     <div class="top">
       <nav class="main" aria-label="Main"><a href="#shop">Shop all</a><a href="#collections">Collections</a><a href="#worn" id="navWorn" hidden>Lookbook</a><a href="#care">Care &amp; FAQ</a></nav>
-      <a class="logo" href="#top">Metal Mortuary</a>
+      <a class="logo" href="#top"><img src="images/logo.png" alt="Metal Mortuary" width="937" height="180"></a>
       <div class="icons">
         <button class="ic" id="sBtn" aria-label="Search" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
         <button class="ic" id="bagBtn" type="button" aria-label="Open bag" hidden><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6Z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><b id="count">0</b></button>
@@ -298,7 +300,7 @@ html:has(#zoom[open]),html:has(#look[open]){overflow:hidden}
 <footer class="pad">
   <div class="wrap">
     <div class="cols">
-      <div><a class="logo" href="#top" style="color:var(--ink)">Metal Mortuary</a><p style="margin-top:10px">Gothic crucifix jewelry.</p></div>
+      <div><a class="flogo" href="#top"><img src="images/logo-stacked.png" alt="Metal Mortuary" width="520" height="433" loading="lazy"></a><p style="margin-top:14px">Gothic crucifix jewelry.</p></div>
       <div><h4>Shop</h4><ul id="fshop"></ul></div>
       <div><h4>Help</h4><ul><li><a href="#care">Shipping</a></li><li><a href="#care">Returns</a></li><li><a href="#care">Jewelry care</a></li><li><a href="privacy.html">Privacy policy</a></li><li><a href="terms.html">Terms of sale</a></li><li><a href="mailto:shopmetalmortuary@gmail.com">Contact us</a></li></ul></div>
       <div><h4>Follow</h4><ul><li><a href="https://www.instagram.com/shopmetalmortuary/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.tiktok.com/@shopmetalmortuary" target="_blank" rel="noopener">TikTok</a></li></ul></div>

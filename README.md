@@ -34,7 +34,10 @@ Each photo is named after its number in the shoot (`METAL_MORTUARY_70.jpg` becom
 
 - `terms.html` and `privacy.html`: the terms of sale and the privacy policy. Change the "Last updated" date at the top whenever you edit one.
 - `404.html`: shown for any address that doesn't exist on the site, such as a mistyped link.
-- `icon.svg` and `apple-touch-icon.png`: the red cross shown in browser tabs and on phone home screens.
+- `images/logo.png`: the logo in the header of every page (the cross beside the name). `images/logo-stacked.png`: the cross above the name, in the footer.
+- `favicon.ico`, `favicon-32.png`, `icon-192.png` and `apple-touch-icon.png`: the cross shown in browser tabs and on phone home screens.
+- `images/share.jpg`: the picture shown when someone shares the shop's link.
+- The full logo kit, with every logo in SVG, PDF, EPS, PNG and JPG, is a separate zip file and is not part of the site.
 
 ## How checkout works
 
