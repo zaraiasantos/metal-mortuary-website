@@ -58,6 +58,7 @@ header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid 
 .ic:hover{background:var(--soft)}
 .ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8}
 .ic b{position:absolute;top:4px;right:2px;background:var(--ink);color:#fff;font-size:11px;min-width:18px;height:18px;border-radius:99px;display:grid;place-items:center;padding:0 4px}
+#mBtn{display:none}
 [hidden]{display:none!important}
 .pills{display:flex;gap:8px;overflow-x:auto;padding-bottom:12px;scrollbar-width:none}
 .pills button{flex:none;min-height:40px;padding:0 18px;border:1px solid var(--line);background:#fff;border-radius:999px;font-size:14px;font-weight:600}
@@ -66,7 +67,9 @@ header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid 
 #searchRow{display:none;padding-bottom:12px}
 #searchRow.on{display:block}
 #q{width:100%;min-height:48px;padding:0 18px;border:1px solid var(--ink);border-radius:999px;background:#fff}
-@media(max-width:760px){.main{display:none}.top{grid-template-columns:1fr auto}.logo{text-align:left}}
+@media(max-width:760px){.main{display:none}.top{grid-template-columns:1fr auto}.logo{text-align:left}#mBtn{display:grid}}
+@media(max-width:370px){.top{gap:12px}.logo{font-size:24px}}
+@media(max-width:340px){.logo{font-size:20px}}
 .pills{padding-top:4px}
 
 /* collection head */
@@ -155,6 +158,20 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 .scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .25s;z-index:30}
 .drawer{position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:#fff;z-index:31;transform:translateX(100%);transition:transform .3s;display:flex;flex-direction:column}
 body.open .scrim{opacity:1;pointer-events:auto}body.open .drawer{transform:none}
+#menu{position:fixed;inset:0 0 0 auto;margin:0;width:min(360px,88vw);max-width:none;height:100%;max-height:none;border:0;padding:0;background:#fff;color:var(--ink);flex-direction:column}
+#menu[open]{display:flex;animation:mslide .28s ease}
+#menu::backdrop{background:rgba(0,0,0,.45)}
+@keyframes mslide{from{transform:translateX(100%)}to{transform:none}}
+html:has(#menu[open]){overflow:hidden}
+.mnav{flex:1;overflow:auto;padding:4px 20px 24px}
+.mnav ul{list-style:none;margin:0;padding:0}
+.mnav a{display:block;text-decoration:none}.mnav a:hover{color:var(--red)}
+.mbig>li{border-bottom:1px solid var(--line)}
+.mbig>li>a{font-size:20px;font-weight:800;text-transform:uppercase;padding:16px 0}
+.msub{margin:-6px 0 12px}
+.msub a{color:var(--mute);font-size:16px;font-weight:600;padding:9px 0 9px 14px}
+.mfoot{display:flex;flex-wrap:wrap;gap:8px 20px;padding:18px 20px calc(18px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);font-size:14px}
+.mfoot a{color:var(--mute);text-decoration:none}.mfoot a:hover{color:var(--ink)}
 .dh{display:flex;justify-content:space-between;align-items:center;padding:12px 12px 12px 20px;border-bottom:1px solid var(--line)}
 .dh h3{font-size:18px}
 #lines{flex:1;overflow:auto;padding:4px 20px}
@@ -224,6 +241,7 @@ html:has(#zoom[open]),html:has(#look[open]){overflow:hidden}
       <div class="icons">
         <button class="ic" id="sBtn" aria-label="Search" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
         <button class="ic" id="bagBtn" type="button" aria-label="Open bag" hidden><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6Z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><b id="count">0</b></button>
+        <button class="ic" id="mBtn" type="button" aria-label="Menu" aria-haspopup="dialog" aria-controls="menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
       </div>
     </div>
     <div id="searchRow"><input id="q" type="search" placeholder="Search necklaces" aria-label="Search products"></div>
@@ -318,6 +336,19 @@ html:has(#zoom[open]),html:has(#look[open]){overflow:hidden}
   </div>
 </aside>
 
+<dialog id="menu" aria-labelledby="mTitle">
+  <div class="dh"><h3 id="mTitle">Menu</h3><button class="ic" id="mClose" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <nav class="mnav" aria-label="Menu">
+    <ul class="mbig">
+      <li><a href="#shop" data-f="All">Shop all</a><ul class="msub" id="mCols"></ul></li>
+      <li id="mWorn" hidden><a href="#worn">Lookbook</a></li>
+      <li><a href="#care">Care &amp; FAQ</a></li>
+      <li><a href="#join">Join the coven</a></li>
+    </ul>
+  </nav>
+  <div class="mfoot"><a href="https://www.instagram.com/shopmetalmortuary/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@shopmetalmortuary" target="_blank" rel="noopener">TikTok</a><a href="mailto:shopmetalmortuary@gmail.com">Contact us</a></div>
+</dialog>
+
 <dialog id="thanks" aria-labelledby="thxH">
   <h2 id="thxH">Thank you for your order</h2>
   <p>Your payment went through. Orders are sent out within 1–3 days, and delivery takes 5–7 days. Keep an eye on your inbox for your receipt, and for a tracking number once your order ships.</p>
@@ -400,6 +431,7 @@ const types=['All',...cols.filter(c=>c.f!=='All').map(c=>c.f)];
 $('pills').innerHTML=types.map(t=>`<button type="button" data-t="${esc(t)}" aria-pressed="false">${t==='All'?'Shop all':esc(t)}</button>`).join('');
 $('tiles').innerHTML=cols.map(c=>`<a class="tile" href="#shop" data-f="${esc(c.f)}">${pic(c)}<div><h3>${esc(c.n)}</h3><span>${esc(c.d)}</span></div></a>`).join('');
 $('fshop').innerHTML=types.map(t=>`<li><a href="#shop" data-f="${esc(t)}">${t==='All'?'Shop all':esc(t)}</a></li>`).join('');
+$('mCols').innerHTML=types.filter(t=>t!=='All').map(t=>`<li><a href="#shop" data-f="${esc(t)}">${esc(t)}</a></li>`).join('');
 $('faqs').innerHTML=faqs.map(([a,b])=>`<details><summary>${esc(a)}</summary><p>${esc(b)}</p></details>`).join('');
 
 function drawGrid(){
@@ -450,6 +482,12 @@ function setFilter(f){filter=f;drawGrid()}
 $('pills').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(b)setFilter(b.dataset.t)});
 document.addEventListener('click',e=>{const a=e.target.closest('a[data-f]');if(a)setFilter(a.dataset.f)});
 $('sort').addEventListener('change',e=>{sort=e.target.value;drawGrid()});
+const menu=$('menu');
+const menuShut=()=>{if(menu.close)menu.close();else menu.removeAttribute('open')};
+$('mBtn').addEventListener('click',()=>{try{menu.showModal()}catch(e){menu.setAttribute('open','')}});
+$('mClose').addEventListener('click',menuShut);
+// A tap on the dark backdrop, or on any link, closes the menu; links then go where they point.
+menu.addEventListener('click',e=>{if(e.target===menu||e.target.closest('a'))menuShut()});
 $('sBtn').addEventListener('click',()=>{const on=$('searchRow').classList.toggle('on');$('sBtn').setAttribute('aria-expanded',on);if(on)$('q').focus()});
 $('q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();drawGrid()});
 function addToBag(id){
@@ -491,7 +529,7 @@ $('zThumbs').addEventListener('click',e=>{const b=e.target.closest('button[data-
 // "Worn by the coven": photos from the shoot, listed under "gallery" in products.json.
 // A photo links to a piece when that piece has the photo as its "worn" photo, otherwise to the photo's collection.
 function drawGallery(){
-  $('worn').hidden=$('navWorn').hidden=!gallery.length;
+  $('worn').hidden=$('navWorn').hidden=$('mWorn').hidden=!gallery.length;
   $('gallery').innerHTML=gallery.map((g,n)=>`<button class="gtile" type="button" data-g="${n}" aria-haspopup="dialog"><img src="images/worn/${esc(g.photo)}-sm.webp" alt="${esc(g.alt||'A piece being worn')}" loading="lazy" width="720" height="960">${g.collection?`<span>${esc(g.collection)}</span>`:''}</button>`).join('');
 }
 const look=$('look');let gi=0;
