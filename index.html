@@ -208,7 +208,8 @@ html:has(#zoom[open]),html:has(#look[open]){overflow:hidden}
 .zthumbs img{width:100%;height:100%;object-fit:cover}
 /* "Pair it with": two more pieces under Add to bag in the larger view */
 .zpair{margin-top:14px;padding-top:16px;border-top:1px solid var(--line)}
-.zpair h3{margin:0 0 10px;font-size:12px;font-weight:700;color:var(--mute);letter-spacing:.06em}
+.zpair h3,.zpair h4{margin:0 0 10px;font-size:12px;font-weight:700;color:var(--mute);letter-spacing:.06em;text-transform:uppercase}
+.bpair{margin-top:0;padding:16px 0 8px;border-top:0}
 .zpair ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .zpair li{display:flex;align-items:center;gap:10px}
 .zpv{flex:1;display:flex;align-items:center;gap:12px;padding:0;border:0;background:none;text-align:left}
@@ -330,6 +331,7 @@ html:has(#zoom[open]),html:has(#look[open]){overflow:hidden}
 <aside class="drawer" id="drawer" aria-label="Your bag" inert>
   <div class="dh"><h3>Your bag</h3><button class="ic" id="close" type="button" aria-label="Close bag"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div id="lines"></div>
+  <p class="vh" id="bMsg" role="status"></p>
   <div class="tot">
     <div><span>Subtotal</span><span id="sub">$0</span></div>
     <small class="gift">Every order comes with a free pair of earrings.</small>
@@ -463,11 +465,13 @@ function drawBag(){
   const sub=ids.reduce((t,id)=>t+bag[id]*items.find(x=>x.id===id).p,0);
   $('count').textContent=n;
   $('lines').innerHTML=ids.length?ids.map(id=>{const i=items.find(x=>x.id===id);return `<div class="it"><img src="images/${esc(id)}.webp" alt="" width="64" height="84"><div><b>${esc(i.n)}</b><div class="qty"><button type="button" data-q="${esc(id)}" data-d="-1" aria-label="One fewer ${esc(i.n)}">−</button><span>${bag[id]}</span><button type="button" data-q="${esc(id)}" data-d="1" aria-label="One more ${esc(i.n)}"${bag[id]>=leftOf(i)?' disabled':''}>+</button></div></div><div>${fmt(i.p*bag[id])}</div></div>`}).join(''):'<p class="dempty">Your bag is as empty as a fresh grave.</p>';
+  const pick=ids.length?bagPick(ids):null;
+  if(pick)$('lines').insertAdjacentHTML('beforeend',`<section class="zpair bpair" aria-labelledby="bPairH"><h4 id="bPairH">Complete the look</h4><ul>${pairRow(pick)}</ul></section>`);
   $('sub').textContent=fmt(sub);
   $('shipNote').textContent=ship&&Number.isFinite(ship.amount)?(ship.amount?`Plus ${fmt(ship.amount)} flat shipping${String(ship.countries)==='US'?' within the US':''}, added at checkout.`:'Free shipping.')+(tax?' Sales tax is worked out at checkout.':''):'';
   $('checkout').disabled=!ids.length;
 }
-function openBag(o){document.body.classList.toggle('open',o);$('drawer').inert=!o;$('cmsg').textContent='';if(o)$('close').focus();else $('bagBtn').focus()}
+function openBag(o){document.body.classList.toggle('open',o);$('drawer').inert=!o;$('cmsg').textContent=$('bMsg').textContent='';if(o)$('close').focus();else $('bagBtn').focus()}
 async function load(){
   try{
     const r=await fetch('products.json',{cache:'no-cache'});
@@ -542,7 +546,20 @@ function drawPairs(i){
   const list=pairsFor(i);
   $('zPair').hidden=!list.length;
   $('zPairH').textContent=canBuy(i)?'Pair it with':'Still available';
-  $('zPairs').innerHTML=list.map(x=>{const n=leftOf(x);return `<li><button class="zpv" type="button" data-pair="${esc(x.id)}"><img src="images/${esc(x.id)}.webp" alt="" width="54" height="72" loading="lazy"><span><b>${esc(x.n)}</b><small>${fmt(x.p)} · ${n<=3?`<em>Only ${n} left</em>`:`${n} in stock`}</small></span></button><button class="zpa" type="button" data-add="${esc(x.id)}"><span>Add</span><span class="vh"> ${esc(x.n)} to bag</span></button></li>`}).join('');
+  $('zPairs').innerHTML=list.map(pairRow).join('');
+}
+// One suggested piece: its photo and name open its larger view, and Add puts it in the bag.
+function pairRow(x){
+  const n=leftOf(x);
+  return `<li><button class="zpv" type="button" data-pair="${esc(x.id)}"><img src="images/${esc(x.id)}.webp" alt="" width="54" height="72" loading="lazy"><span><b>${esc(x.n)}</b><small>${fmt(x.p)} · ${n<=3?`<em>Only ${n} left</em>`:`${n} in stock`}</small></span></button><button class="zpa" type="button" data-add="${esc(x.id)}"><span>Add</span><span class="vh"> ${esc(x.n)} to bag</span></button></li>`;
+}
+// "Complete the look" in the bag: one more piece, from the pairs of the pieces in the bag (the latest added first),
+// or else a piece in stock from a collection that isn't in the bag yet.
+function bagPick(ids){
+  const ok=x=>canBuy(x)&&!bag[x.id];
+  for(const id of [...ids].reverse())for(const p of items.find(x=>x.id===id).pairs){const x=items.find(y=>y.id===p);if(x&&ok(x))return x}
+  const cols=new Set(ids.map(id=>items.find(x=>x.id===id).t)),rest=items.filter(ok);
+  return rest.find(x=>!cols.has(x.t))||rest[0]||null;
 }
 $('zPairs').addEventListener('click',e=>{
   const a=e.target.closest('button[data-add]');
@@ -600,6 +617,16 @@ $('lShop').addEventListener('click',()=>{
   setFilter(c?c.f:'All');$('shop').scrollIntoView();
 });
 $('lines').addEventListener('click',e=>{
+  // "Complete the look": Add moves the piece into the bag, and the next suggestion takes its place.
+  const a=e.target.closest('button[data-add]');
+  if(a){
+    const x=items.find(y=>y.id===a.dataset.add);if(!x||!canBuy(x)||(bag[x.id]||0)>=leftOf(x))return;
+    bag[x.id]=(bag[x.id]||0)+1;save();drawBag();
+    $('bMsg').textContent=`${x.n} is in your bag.`;
+    const f=$('lines').querySelector(`[data-q="${CSS.escape(x.id)}"][data-d="1"]:not(:disabled)`)||$('lines').querySelector(`[data-q="${CSS.escape(x.id)}"]`);if(f)f.focus();
+    return;
+  }
+  const v=e.target.closest('button[data-pair]');if(v)return openZoom(v.dataset.pair);
   const b=e.target.closest('[data-q]');if(!b)return;
   const id=b.dataset.q,i=items.find(x=>x.id===id);
   bag[id]=Math.max(0,Math.min((bag[id]||0)+ +b.dataset.d,i?leftOf(i):0));
@@ -609,7 +636,8 @@ $('lines').addEventListener('click',e=>{
 $('bagBtn').addEventListener('click',()=>openBag(true));
 $('close').addEventListener('click',()=>openBag(false));
 $('scrim').addEventListener('click',()=>openBag(false));
-addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('open'))openBag(false)});
+// Escape closes the bag, unless a piece's larger view is open on top of it: then Escape closes only that.
+addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('open')&&!document.querySelector('dialog[open]'))openBag(false)});
 $('checkout').addEventListener('click',async()=>{
   const b=$('checkout');b.disabled=true;b.textContent='Opening checkout…';$('cmsg').textContent='';
   let msg='Checkout could not start. Please try again.';
