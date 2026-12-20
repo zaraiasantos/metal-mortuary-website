@@ -6,7 +6,7 @@
 <link rel="canonical" href="https://metal-mortuary-website.zaraiasantos.workers.dev/">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Metal Mortuary</title>
-<meta name="claude:search" content="A storefront website for Metal Mortuary, a goth jewelry brand selling crucifix necklaces and chokers with enamel crosses and blood-red drops. Visitors browse a four-column product grid, filter by collection, search, sort, add pieces to a bag and check out with Stripe. Clean white streetwear-style shop with a centred logo (a spiked gothic cross with a red stone beside the blackletter name, in a gritty black-and-white photocopied ink style), a full-width two-photo hero, collection tiles, bold capital product names, and a scrolling announcement bar with urgent last-chance, no-restock notices. Like a modern online jewelry store or Shopify collection page.">
+<meta name="claude:search" content="A storefront website for Metal Mortuary, a goth jewelry brand selling crucifix necklaces and chokers with enamel crosses and blood red drops. Visitors browse a product grid, filter, search, add pieces to a bag with a deal progress bar and check out with Stripe. White streetwear-style shop with a blackletter logo and spiked red-stone cross, a two-photo hero, a red last-chance band, a black deals band (buy 1, get 1 30% off, free shipping on 3+ pieces, free earrings) and a scrolling red announcement bar. Like a Shopify jewelry collection page.">
 <meta name="description" content="Metal Mortuary: gothic crucifix necklaces and chokers. The final collection, with no restocks.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Metal Mortuary: the final collection">
@@ -79,6 +79,16 @@ header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid 
 .final{display:flex;gap:16px;align-items:center;justify-content:center;position:relative;z-index:1;padding-block:18px;background:var(--red);color:#fff;text-align:left}
 .final strong{display:block;font-size:clamp(22px,3vw,30px);font-weight:800;text-transform:uppercase;line-height:1.1;margin-bottom:4px}
 .final span{font-size:16px}
+/* Deals: the black band under "Last chance", the box in the larger view and the bag's tracker. The cross is the top bar's, in red. */
+.dx{flex:none;display:inline-block;width:13px;height:15px;background:var(--red);-webkit-mask:url(images/bar-cross.svg) center/contain no-repeat;mask:url(images/bar-cross.svg) center/contain no-repeat}
+.deals{background:var(--ink);color:#fff;padding-block:24px}
+.deals ul{list-style:none;margin:0 auto;padding:0;max-width:1440px;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.deals li{display:flex;gap:14px;align-items:flex-start;justify-content:center;padding:4px 24px}
+.deals li+li{border-left:1px solid rgba(255,255,255,.2)}
+.deals .dx{width:19px;height:22px;margin-top:2px}
+.deals strong{display:block;font-size:clamp(17px,1.45vw,20px);font-weight:800;text-transform:uppercase;line-height:1.15}
+.deals small{display:block;margin-top:5px;color:#bdbdbd;font-size:14px}
+@media(max-width:900px){.deals{padding-block:8px}.deals ul{grid-auto-flow:row}.deals li{justify-content:flex-start;padding:14px 0}.deals li+li{border-left:0;border-top:1px solid rgba(255,255,255,.2)}}
 .dot{flex:none;width:14px;height:14px;border-radius:99px;background:#fff;box-shadow:0 0 0 0 rgba(255,255,255,.7);animation:pulse 1.6s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 12px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
 .tools{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-block:14px;margin-top:10px}
@@ -181,7 +191,18 @@ html:has(#menu[open]){overflow:hidden}
 .tot div{display:flex;justify-content:space-between;font-weight:700}
 .tot small{color:var(--mute);font-size:13px}
 .tot .gift{color:var(--ink);font-weight:600}
-.tot .promo{color:var(--red);font-weight:700}
+.tot .gift+small{margin-top:-4px}
+/* The bag's deal tracker: one bar segment per piece up to the last deal, each deal named under its piece. */
+.track{display:grid;gap:5px}
+.track p{margin:0 0 3px;font-size:14px;font-weight:700;line-height:1.3}
+.tkb,.tkl{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));column-gap:4px}
+.tkb i{height:6px;border-radius:999px;background:var(--line);transition:background .3s}
+.tkb i.on{background:var(--red)}
+.tkl span{justify-self:center;white-space:nowrap;font-size:13px;line-height:1.2;color:var(--mute)}
+.tkl span:last-child{justify-self:end}
+.tkl .on{color:var(--ink);font-weight:700}
+.save{display:inline-block;margin-left:8px;padding:3px 9px;border-radius:999px;background:var(--red);color:#fff;font-size:12px;font-weight:700;text-transform:uppercase;vertical-align:2px}
+#was{margin-right:6px;color:var(--mute);font-weight:400}
 /* The empty checkout message takes no room until it has something to say. */
 .tot #cmsg:empty{margin-top:-10px}
 @media(max-width:480px){.tot{gap:8px;padding-top:14px}.tot #cmsg:empty{margin-top:-8px}}
@@ -222,7 +243,10 @@ html:has(#zoom[open]),html:has(#look[open]){overflow:hidden}
 .zpv small{display:block;margin-top:2px;font-size:13px;color:var(--mute)}
 .zpv em{font-style:normal;font-weight:700;color:var(--red)}
 .zpv .now{font-weight:700;color:var(--red)}
-.zinfo .zpromo{margin:-2px 0 0;text-align:center;font-size:13px;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:.06em;line-height:1.6;white-space:pre-line}
+.zdeals{list-style:none;margin:0;padding:11px 14px;background:var(--soft);border-radius:12px;display:grid;gap:7px;font-size:14px;line-height:1.3}
+.zdeals li{display:flex;gap:10px;align-items:center}
+.zdeals em{font-style:normal;color:var(--mute)}
+.zpv .unl{color:var(--red);font-weight:700}
 .zpv:hover b{text-decoration:underline}
 .zpa{flex:none;min-width:82px;min-height:40px;padding:0 16px;border:1px solid var(--ink);border-radius:999px;background:#fff;font-size:12px;font-weight:700;text-transform:uppercase}
 .zpa:hover{background:var(--red);border-color:var(--red);color:#fff}
@@ -278,6 +302,7 @@ html:has(#zoom[open]),html:has(#look[open]){overflow:hidden}
   </div>
 </section>
 <div class="final pad"><span class="dot" aria-hidden="true"></span><div><strong>Last chance. No restocks.</strong><span>This is the last of our inventory. When a piece sells out, it is gone forever.</span></div></div>
+<section class="deals pad" id="deals" aria-label="Deals" hidden><ul id="dealList"></ul></section>
 
 <section class="pad" id="collections">
   <div class="wrap">
@@ -339,8 +364,8 @@ html:has(#zoom[open]),html:has(#look[open]){overflow:hidden}
   <div id="lines"></div>
   <p class="vh" id="bMsg" role="status"></p>
   <div class="tot">
-    <div><span>Subtotal</span><span id="sub">$0</span></div>
-    <small class="promo" id="promoNote" hidden></small>
+    <section class="track" id="track" hidden><p id="tkH"></p><span class="tkb" id="tkB" aria-hidden="true"></span><span class="tkl" id="tkL" aria-hidden="true"></span></section>
+    <div><span>Subtotal<span class="save" id="save" hidden></span></span><span><s id="was" hidden></s><span id="sub">$0</span></span></div>
     <small class="gift">Every order comes with a free pair of earrings.</small>
     <small id="shipNote"></small>
     <button class="btn" id="checkout" type="button">Checkout</button>
@@ -379,7 +404,7 @@ html:has(#zoom[open]),html:has(#look[open]){overflow:hidden}
       <div class="pr" id="zPrice"></div>
       <div id="zStock"></div>
       <button class="btn" id="zAdd" type="button">Add to bag</button>
-      <p class="zpromo" id="zPromo" hidden></p>
+      <ul class="zdeals" id="zPromo" aria-label="Deals" hidden></ul>
       <section class="zpair" id="zPair" aria-labelledby="zPairH" hidden>
         <h3 id="zPairH">Pair it with</h3>
         <ul id="zPairs"></ul>
@@ -454,6 +479,8 @@ $('mCols').innerHTML=types.filter(t=>t!=='All').map(t=>`<li><a href="#shop" data
 // Free shipping: "freeFromPieces" in products.json's "shipping", for example 3 for free shipping on 3 or more pieces.
 // The top bar, the FAQ, the larger view and the bag mention it, and worker.js takes the shipping off at checkout.
 const deal=()=>`Buy 1, get 1 ${promo}% off`;
+// The deals in the larger view's box: the offer in bold, then its condition.
+const dealRows=()=>[promo?[deal(),'']:null,freeN?['Free shipping',`on ${freeN}+ pieces`]:null].filter(Boolean);
 function drawText(){
   const a=[...(promo?[deal()]:[]),...(freeN?[`Free shipping on ${freeN} or more pieces`]:[]),...ann];
   $('mq').innerHTML=[...a,...a].map(x=>`<span>${esc(x)}</span>`).join('');
@@ -463,6 +490,11 @@ function drawText(){
   if(promo)dl.push(`Yes: buy 1, get 1 ${promo}% off. For every two pieces in your bag, one of them is ${promo}% off, and it comes off automatically at checkout, with no code needed. If you return one piece of a pair, we refund the discounted price.`);
   if(freeN)dl.push(promo?`Shipping is also free when you order ${freeN} or more pieces.`:`Yes: shipping is free when you order ${freeN} or more pieces.`);
   if(dl.length)f.splice(2,0,['Are there any deals right now?',dl.join(' ')]);
+  // The black band: the deals, then the free earrings. Hidden when there are no deals.
+  const band=[promo?[deal(),'Every second piece, no code needed.']:null,freeN?[`Free shipping on ${freeN}+ pieces`,`Order ${freeN} or more and shipping is on us.`]:null].filter(Boolean);
+  if(band.length)band.push(['Free earrings','A free pair comes with every order.']);
+  $('dealList').innerHTML=band.map(([t,x])=>`<li><span class="dx" aria-hidden="true"></span><div><strong>${esc(t)}</strong><small>${esc(x)}</small></div></li>`).join('');
+  $('deals').hidden=!band.length;
   $('faqs').innerHTML=f.map(([s,b])=>`<details><summary>${esc(s)}</summary><p>${esc(b)}</p></details>`).join('');
 }
 drawText();
@@ -498,18 +530,26 @@ function drawBag(){
   $('count').textContent=n;
   $('lines').innerHTML=ids.length?ids.map(id=>{const i=items.find(x=>x.id===id);return `<div class="it"><img src="images/${esc(id)}.webp" alt="" width="64" height="84"><div><b>${esc(i.n)}</b><div class="qty"><button type="button" data-q="${esc(id)}" data-d="-1" aria-label="One fewer ${esc(i.n)}">−</button><span>${bag[id]}</span><button type="button" data-q="${esc(id)}" data-d="1" aria-label="One more ${esc(i.n)}"${bag[id]>=leftOf(i)?' disabled':''}>+</button></div></div><div>${fmt(i.p*bag[id])}</div></div>`}).join(''):'<p class="dempty">Your bag is as empty as a fresh grave.</p>';
   const pick=ids.length?bagPick(ids):null;
-  if(pick)$('lines').insertAdjacentHTML('beforeend',`<section class="zpair bpair" aria-labelledby="bPairH"><h4 id="bPairH">Complete the look</h4><ul>${pairRow(pick,costC({...bag,[pick.id]:1})-pay)}</ul></section>`);
+  if(pick)$('lines').insertAdjacentHTML('beforeend',`<section class="zpair bpair" aria-labelledby="bPairH"><h4 id="bPairH">Complete the look</h4><ul>${pairRow(pick,costC({...bag,[pick.id]:1})-pay,freeN&&n===freeN-1?'Unlocks free shipping':'')}</ul></section>`);
   $('sub').textContent=fmt(pay/100);
-  // Under the subtotal, in red: what the deals give this bag, then what one more piece would get.
-  const fs=freeN>0&&n>=freeN,us=ship&&String(ship.countries)==='US'?' within the US':'';
-  const sv=cut?`You save ${fmt(cut/100)} with buy 1, get 1 ${promo}% off`:'';
-  const has=sv&&fs?`${sv}, and your shipping is free.`:sv?sv+'.':fs?'Your shipping is free.':'';
-  const fn=n>0&&!(promo&&n%2)&&freeN>0&&n<freeN;
-  const nx=promo&&n%2?`Add one more piece and get ${n>1?'another':'one'} ${promo}% off.`:fn?`Add ${freeN-n>1?`${freeN-n} more pieces`:'one more piece'} for free shipping.`:'';
-  const pn=n?[has,nx].filter(Boolean).join(' '):'';
-  $('promoNote').textContent=pn;$('promoNote').hidden=!pn;
-  // The shipping line, in grey. It gives the free shipping rule unless the red line already does.
-  $('shipNote').textContent=ship&&Number.isFinite(ship.amount)?(!ship.amount||fs?`Free shipping${us}.`:`Plus ${fmt(ship.amount)} flat shipping${us}, added at checkout.${freeN&&!fn?` Free shipping on ${freeN} or more pieces.`:''}`)+(tax?' Sales tax is worked out at checkout.':''):'';
+  $('was').innerHTML=cut?`<span class="vh">was </span>${fmt(full/100)}`:'';$('was').hidden=!cut;
+  $('save').textContent=cut?`Save ${fmt(cut/100)}`:'';$('save').hidden=!cut;
+  // The deal tracker: a bar segment per piece up to the last deal, each deal named under its piece, and what comes next.
+  const fs=freeN>0&&n>=freeN,steps=[];
+  if(promo)steps.push([2,`${promo}% off`]);
+  if(freeN)steps.push([freeN,'Free shipping']);
+  const top=Math.max(0,...steps.map(x=>x[0]));
+  $('track').hidden=!(n&&top);
+  if(n&&top){
+    const pn=promo&&n%2,fl=freeN&&n<freeN?freeN-n:0,got=[promo&&n>1?`${promo}% off`:'',fs?'free shipping':''].filter(Boolean).join(' and ');
+    $('tkH').textContent=pn?(n===1?`Your next piece is ${promo}% off`:fs?`Free shipping unlocked · next piece ${promo}% off`:`Next piece ${promo}% off`):fl?`${fl>1?`${fl} more pieces`:'One more piece'} for free shipping`:`You’ve unlocked ${got}`;
+    for(const k of ['tkB','tkL'])$(k).style.setProperty('--n',top);
+    $('tkB').innerHTML=Array.from({length:top},(_,k)=>`<i${n>k?' class="on"':''}></i>`).join('');
+    const at={};for(const [k,l] of steps)at[k]=at[k]?`${at[k]} + ${l.toLowerCase()}`:l;
+    $('tkL').innerHTML=Object.keys(at).map(Number).sort((a,b)=>a-b).map(k=>`<span style="grid-column:${k}"${n>=k?' class="on"':''}>${esc(at[k])}</span>`).join('');
+  }
+  const us=ship&&String(ship.countries)==='US'?'US ':'';
+  $('shipNote').textContent=ship&&Number.isFinite(ship.amount)?(!ship.amount||fs?`Free ${us}shipping.${tax?' Sales tax is added at checkout.':''}`:`Plus ${fmt(ship.amount)} ${us}shipping${tax?' and sales tax':''} at checkout.`):'';
   $('checkout').disabled=!ids.length;
 }
 function openBag(o){document.body.classList.toggle('open',o);$('drawer').inert=!o;$('cmsg').textContent=$('bMsg').textContent='';if(o)$('close').focus();else $('bagBtn').focus()}
@@ -570,8 +610,9 @@ function openZoom(id,worn){
   $('zCol').textContent=i.t;$('zName').textContent=i.n;$('zDesc').textContent=i.m;
   $('zPrice').textContent=gone(i)?'Sold out':i.p?fmt(i.p):'Price soon';
   $('zStock').innerHTML=stockLine(i);$('zAdd').hidden=!canBuy(i);
-  const zl=[promo?deal():'',freeN?`Free shipping on ${freeN}+ pieces`:''].filter(Boolean);
-  $('zPromo').textContent=zl.join('\n');$('zPromo').hidden=!(zl.length&&canBuy(i));
+  const zr=dealRows();
+  $('zPromo').innerHTML=zr.map(([t,x])=>`<li><span class="dx" aria-hidden="true"></span><span><b>${esc(t)}</b>${x?` <em>${esc(x)}</em>`:''}</span></li>`).join('');
+  $('zPromo').hidden=!(zr.length&&canBuy(i));
   drawPairs(i);$('zMsg').textContent='';
   try{zoom.showModal()}catch(e){zoom.setAttribute('open','')}
 }
@@ -595,9 +636,9 @@ function drawPairs(i){
 }
 // One suggested piece: its photo and name open its larger view, and Add puts it in the bag. "now" is what adding it
 // would really cost in cents; when the promotion makes that less than the price, both prices show.
-function pairRow(x,now){
+function pairRow(x,now,tag){
   const n=leftOf(x),price=now<cents(x)?`<s><span class="vh">was </span>${fmt(x.p)}</s> <span class="now"><span class="vh">now </span>${fmt(now/100)}</span>`:fmt(x.p);
-  return `<li><button class="zpv" type="button" data-pair="${esc(x.id)}"><img src="images/${esc(x.id)}.webp" alt="" width="54" height="72" loading="lazy"><span><b>${esc(x.n)}</b><small>${price} · ${n<=3?`<em>Only ${n} left</em>`:`${n} in stock`}</small></span></button><button class="zpa" type="button" data-add="${esc(x.id)}"><span>Add</span><span class="vh"> ${esc(x.n)} to bag</span></button></li>`;
+  return `<li><button class="zpv" type="button" data-pair="${esc(x.id)}"><img src="images/${esc(x.id)}.webp" alt="" width="54" height="72" loading="lazy"><span><b>${esc(x.n)}</b><small>${price} · ${n<=3?`<em>Only ${n} left</em>`:`${n} in stock`}</small>${tag?`<small class="unl">${esc(tag)}</small>`:''}</span></button><button class="zpa" type="button" data-add="${esc(x.id)}"><span>Add</span><span class="vh"> ${esc(x.n)} to bag</span></button></li>`;
 }
 // "Complete the look" in the bag: one more piece, from the pairs of the pieces in the bag (the latest added first),
 // or else a piece in stock from a collection that isn't in the bag yet.
