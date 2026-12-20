@@ -53,6 +53,10 @@ Each photo is named after its number in the shoot (`METAL_MORTUARY_70.jpg` becom
 
 `privacy.html` is the privacy policy and `terms.html` the terms of sale, linked from the footer. They repeat the shipping, returns and tax details from the FAQ in `index.html`, so if one of those changes, update all three and the "Last updated" dates.
 
+## Free earrings with every order
+
+Every order comes with a free pair of earrings. The site says so in four places: the top bar (the `ann` list in `index.html`), the bag (the line with `class="gift"` in `index.html`), the FAQ (the `faqs` list in `index.html`) and the "Your order" section of `terms.html`. To end the offer, remove it from all four, and update the "Last updated" date in `terms.html`. The earrings don't appear in Stripe, so remember to pack a pair with each order.
+
 ## One-time setup
 
 1. **Cloudflare:** in Workers & Pages, create an application from this GitHub repository. The Worker's name must match `name` in `wrangler.jsonc` (`metal-mortuary-website`). Leave the build command empty and set the deploy command to `npx wrangler deploy`. Each push to `main` then updates the site by itself.
