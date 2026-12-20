@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Metal Mortuary</title>
-<meta name="claude:search" content="A storefront website for Metal Mortuary, a goth jewelry brand selling crucifix necklaces and chokers with enamel crosses and blood-red drops. Visitors browse a four-column product grid, filter by collection, search, sort and open a bag drawer. Clean white streetwear-style shop with bold capital product names, a scrolling announcement bar noting this is final stock, and a blackletter logo. Like a modern online jewelry store or Shopify collection page.">
+<meta name="claude:search" content="A storefront website for Metal Mortuary, a goth jewelry brand selling crucifix necklaces and chokers with enamel crosses and blood-red drops. Visitors browse a four-column product grid, filter by collection, search, sort and open a bag drawer. Clean white streetwear-style shop with bold capital product names, a scrolling announcement bar with urgent last-chance, no-restock notices, and a blackletter logo. Like a modern online jewelry store or Shopify collection page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Archivo:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -30,9 +30,9 @@ button{cursor:pointer}
 .btn:hover{background:var(--red);border-color:var(--red)}
 
 /* announcement */
-.bar{background:var(--ink);color:#fff;overflow:hidden;white-space:nowrap;font-size:13px;font-weight:500;text-transform:uppercase;letter-spacing:.04em}
+.bar{background:var(--red);color:#fff;overflow:hidden;white-space:nowrap;font-size:13px;font-weight:500;text-transform:uppercase;letter-spacing:.04em}
 .bar div{display:inline-flex;gap:48px;padding:9px 24px;animation:mq 28s linear infinite}
-.bar span::before{content:"✝";margin-right:12px;color:#ff4d6a}
+.bar span::before{content:"✝";margin-right:12px;color:#fff}
 @keyframes mq{to{transform:translateX(-50%)}}
 
 /* header */
@@ -58,7 +58,11 @@ header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid 
 /* collection head */
 .chead{padding-block:36px 18px;display:grid;gap:8px}
 .chead p{color:var(--mute);max-width:46em;margin:0}
-.final{margin-top:10px;padding:14px 18px;border:1px solid var(--ink);border-left:6px solid var(--red);border-radius:10px;max-width:46em}
+.final{margin-top:14px;display:flex;gap:16px;align-items:center;padding:20px 24px;background:var(--red);color:#fff;border-radius:12px}
+.final strong{display:block;font-size:clamp(22px,3vw,30px);font-weight:800;text-transform:uppercase;line-height:1.1;margin-bottom:4px}
+.final span{font-size:16px}
+.dot{flex:none;width:14px;height:14px;border-radius:99px;background:#fff;box-shadow:0 0 0 0 rgba(255,255,255,.7);animation:pulse 1.6s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 12px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
 .tools{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-block:14px;margin-top:10px}
 #cnt{color:var(--mute);font-size:14px}
 .sortw{display:flex;align-items:center;gap:8px;font-size:14px}
@@ -163,7 +167,7 @@ body.open .scrim{opacity:1;pointer-events:auto}body.open .drawer{transform:none}
     <div class="chead">
       <h1 id="ctitle">Shop all</h1>
       <p>Crucifix necklaces and chokers in antique silver tones, with enamel crosses and blood-red drops.</p>
-      <div class="final"><strong>This is the last of our inventory.</strong> We will not be restocking, so once a piece sells out, it is gone for good.</div>
+      <div class="final"><span class="dot" aria-hidden="true"></span><div><strong>Last chance. No restocks.</strong><span>This is the last of our inventory. When a piece sells out, it is gone forever. Do not wait on the one you want.</span></div></div>
     </div>
     <div class="tools">
       <span id="cnt"></span>
@@ -191,7 +195,7 @@ body.open .scrim{opacity:1;pointer-events:auto}body.open .drawer{transform:none}
 
 <section class="join pad" id="join">
   <h2>Join the coven</h2>
-  <p>This is our final collection. Sign up to hear from us about what comes next.</p>
+  <p>This is our final collection, and it will not be restocked. Sign up to hear from us about what comes next.</p>
   <form id="form" novalidate>
     <input id="email" type="email" placeholder="Email address" aria-label="Email address" autocomplete="email">
     <button class="btn" type="submit">Sign up</button>
@@ -261,7 +265,7 @@ const $=i=>document.getElementById(i);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>'$'+n.toFixed(0);
 const pic=i=>`<img src="images/${i.img||i.id}.webp" alt="${esc(i.n)} necklace on a black velvet bust" loading="lazy" width="720" height="960">`;
-const ann=['Final stock: once a piece is gone, it is gone for good','We will not be restocking','Every piece ships in a black coffin box'];
+const ann=['Last chance: final stock','No restocks, ever','When it is gone, it is gone for good','Get yours before it sells out'];
 $('mq').innerHTML=[...ann,...ann].map(a=>`<span>${esc(a)}</span>`).join('');
 
 let filter='All',sort='feat',q='',bag={};
@@ -277,7 +281,7 @@ function drawGrid(){
   let list=items.filter(i=>(filter==='All'||i.t===filter)&&(!q||(i.n+' '+i.m).toLowerCase().includes(q)));
   if(sort==='az')list=[...list].sort((a,b)=>a.n.localeCompare(b.n));
   if(sort==='za')list=[...list].sort((a,b)=>b.n.localeCompare(a.n));
-  $('grid').innerHTML=list.length?list.map(i=>`<article class="card"><div class="pic">${pic(i)}<span class="badge">Final stock</span>${i.p?`<button class="qadd" data-id="${esc(i.id)}">Add to bag</button>`:'<button class="qadd" disabled>Price soon</button>'}</div><h3>${esc(i.n)}</h3><div class="m">${esc(i.m)}</div><div class="pr">${i.p?fmt(i.p):'Price soon'}</div></article>`).join(''):'<p class="empty">No pieces match your search.</p>';
+  $('grid').innerHTML=list.length?list.map(i=>`<article class="card"><div class="pic">${pic(i)}<span class="badge">Last chance</span>${i.p?`<button class="qadd" data-id="${esc(i.id)}">Get it before it is gone</button>`:'<button class="qadd" disabled>Price soon</button>'}</div><h3>${esc(i.n)}</h3><div class="m">${esc(i.m)}</div><div class="pr">${i.p?fmt(i.p):'Price soon'}</div></article>`).join(''):'<p class="empty">No pieces match your search.</p>';
   $('cnt').textContent=list.length+(list.length===1?' product':' products');
   $('ctitle').textContent=filter==='All'?'Shop all':filter;
   document.querySelectorAll('#pills button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===filter));
