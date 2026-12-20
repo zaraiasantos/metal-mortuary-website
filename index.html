@@ -6,7 +6,7 @@
 <link rel="canonical" href="https://metal-mortuary-website.zaraiasantos.workers.dev/">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Metal Mortuary</title>
-<meta name="claude:search" content="A storefront website for Metal Mortuary, a goth jewelry brand selling crucifix necklaces and chokers with enamel crosses and blood-red drops. Visitors browse a four-column product grid, filter by collection, search, sort, add pieces to a bag and check out with Stripe. Clean white streetwear-style shop with a centred logo, a full-width two-photo hero, collection tiles, bold capital product names, a scrolling announcement bar with urgent last-chance, no-restock notices, and a blackletter logo. Like a modern online jewelry store or Shopify collection page.">
+<meta name="claude:search" content="A storefront website for Metal Mortuary, a goth jewelry brand selling crucifix necklaces and chokers with enamel crosses and blood-red drops. Visitors browse a four-column product grid, filter by collection, search, sort, add pieces to a bag and check out with Stripe. A lookbook gallery shows models wearing the crosses, with a large photo viewer. Clean white streetwear-style shop with a centred logo, a full-width two-photo hero, collection tiles, bold capital product names, a scrolling announcement bar with urgent last-chance, no-restock notices, and a blackletter logo. Like a modern online jewelry store or Shopify collection page.">
 <meta name="description" content="Metal Mortuary: gothic crucifix necklaces and chokers. The final collection, with no restocks.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Metal Mortuary: the final collection">
@@ -174,19 +174,39 @@ body.open .scrim{opacity:1;pointer-events:auto}body.open .drawer{transform:none}
 .badge{pointer-events:none}
 .zbtn{display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:zoom-in}
 .zbtn:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
-#zoom{border:0;border-radius:16px;padding:0;max-width:calc(100% - 24px);max-height:calc(100% - 24px);overflow:auto;color:var(--ink)}
-#zoom::backdrop{background:rgba(0,0,0,.75)}
-html:has(#zoom[open]){overflow:hidden}
+#zoom,#look{border:0;border-radius:16px;padding:0;max-width:calc(100% - 24px);max-height:calc(100% - 24px);overflow:auto;color:var(--ink)}
+#zoom::backdrop,#look::backdrop{background:rgba(0,0,0,.75)}
+html:has(#zoom[open]),html:has(#look[open]){overflow:hidden}
 .zwrap{display:grid;grid-template-columns:auto 320px}
-#zImg{display:block;width:auto;height:auto;max-width:calc(100vw - 368px);max-height:calc(100vh - 24px);background:#111}
+.zimg{display:block;width:auto;height:auto;max-width:calc(100vw - 368px);max-height:calc(100vh - 24px);background:#111}
 .zinfo{padding:32px 28px;display:flex;flex-direction:column;justify-content:center;gap:10px}
 .zinfo h2{font-size:28px;line-height:1.1}
 .zinfo .m{color:var(--mute);line-height:1.5;margin:0}
 .zinfo .pr{font-size:18px;font-weight:700}
 .zinfo .btn{margin-top:8px}
-.zx{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--ink);font-size:26px;line-height:1;cursor:pointer;box-shadow:0 1px 6px rgba(0,0,0,.25)}
+.zx{position:absolute;z-index:2;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--ink);font-size:26px;line-height:1;cursor:pointer;box-shadow:0 1px 6px rgba(0,0,0,.25)}
 .zx:hover{background:var(--red);color:#fff}
-@media(max-width:760px){.zwrap{grid-template-columns:1fr}#zImg{max-width:100%;max-height:60vh;margin:auto}.zinfo{padding:18px 20px 22px}.zinfo h2{font-size:24px}}
+.zthumbs{display:flex;gap:8px}
+.zthumbs button{width:54px;height:72px;padding:0;border:2px solid transparent;border-radius:6px;overflow:hidden;background:#111}
+.zthumbs button[aria-pressed=true]{border-color:var(--ink)}
+.zthumbs img{width:100%;height:100%;object-fit:cover}
+.lpic{position:relative}
+.lnav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:var(--ink);font-size:28px;line-height:1;box-shadow:0 1px 6px rgba(0,0,0,.25)}
+.lnav:hover{background:var(--red);color:#fff}
+.lnav.prev{left:10px}.lnav.next{right:10px}
+@media(max-width:760px){.zwrap{grid-template-columns:1fr}.zimg{max-width:100%;max-height:60vh;margin:auto}.zinfo{padding:18px 20px 22px}.zinfo h2{font-size:24px}}
+
+/* photos of the pieces being worn: homepage gallery and second photos on cards */
+.gsub{color:var(--mute);margin:8px 0 0}
+.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding-block:22px 56px}
+@media(max-width:700px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+.gtile{position:relative;display:block;width:100%;aspect-ratio:3/4;padding:0;border:0;border-radius:10px;overflow:hidden;background:#111;color:#fff;cursor:zoom-in}
+.gtile img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.gtile:hover img{transform:scale(1.04)}
+.gtile span{position:absolute;left:0;right:0;bottom:0;padding:28px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.7));font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;text-align:left}
+.gtile:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.card .pic .alt{position:absolute;inset:0;opacity:0;transition:opacity .35s,transform .5s}
+@media(hover:hover){.card:hover .pic .alt{opacity:1}}
 </style>
 </head>
 <body>
@@ -196,7 +216,7 @@ html:has(#zoom[open]){overflow:hidden}
 <header class="pad">
   <div class="wrap">
     <div class="top">
-      <nav class="main" aria-label="Main"><a href="#shop">Shop all</a><a href="#collections">Collections</a><a href="#care">Care &amp; FAQ</a></nav>
+      <nav class="main" aria-label="Main"><a href="#shop">Shop all</a><a href="#collections">Collections</a><a href="#worn" id="navWorn" hidden>Lookbook</a><a href="#care">Care &amp; FAQ</a></nav>
       <a class="logo" href="#top">Metal Mortuary</a>
       <div class="icons">
         <button class="ic" id="sBtn" aria-label="Search" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
@@ -241,6 +261,14 @@ html:has(#zoom[open]){overflow:hidden}
       </label>
     </div>
     <div class="grid" id="grid"><p class="empty">Loading the collection…</p></div>
+  </div>
+</section>
+
+<section class="pad" id="worn" hidden>
+  <div class="wrap">
+    <div class="sec-h"><h2>Worn by the coven</h2></div>
+    <p class="gsub">From our Metal Mortuary shoot. Tap a photo to see it larger.</p>
+    <div class="gallery" id="gallery"></div>
   </div>
 </section>
 
@@ -296,14 +324,32 @@ html:has(#zoom[open]){overflow:hidden}
 <dialog id="zoom" aria-labelledby="zName">
   <button class="zx" id="zClose" type="button" aria-label="Close">&times;</button>
   <div class="zwrap">
-    <img id="zImg" src="data:," alt="" width="720" height="960">
+    <img class="zimg" id="zImg" src="data:," alt="" width="720" height="960">
     <div class="zinfo">
       <div class="lab" id="zCol"></div>
       <h2 id="zName"></h2>
       <p class="m" id="zDesc"></p>
+      <div class="zthumbs" id="zThumbs" role="group" aria-label="Photos" hidden></div>
       <div class="pr" id="zPrice"></div>
       <div id="zStock"></div>
       <button class="btn" id="zAdd" type="button">Add to bag</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="look" aria-labelledby="lName">
+  <button class="zx" id="lClose" type="button" aria-label="Close">&times;</button>
+  <div class="zwrap">
+    <div class="lpic">
+      <img class="zimg" id="lImg" src="data:," alt="" width="1080" height="1440">
+      <button class="lnav prev" id="lPrev" type="button" aria-label="Previous photo">&lsaquo;</button>
+      <button class="lnav next" id="lNext" type="button" aria-label="Next photo">&rsaquo;</button>
+    </div>
+    <div class="zinfo">
+      <div class="lab" id="lCount"></div>
+      <h2 id="lName"></h2>
+      <p class="m" id="lDesc"></p>
+      <button class="btn" id="lShop" type="button"></button>
     </div>
   </div>
 </dialog>
@@ -332,7 +378,9 @@ const ann=['Last chance: final stock','No restocks, ever','Ships within 1–3 da
 $('mq').innerHTML=[...ann,...ann].map(a=>`<span>${esc(a)}</span>`).join('');
 
 // Products, prices and starting stock live in products.json, shared with the checkout code.
-let items=[],ship=null,tax=false,left={},ready=false,filter='All',sort='feat',q='',bag={};
+let items=[],gallery=[],ship=null,tax=false,left={},ready=false,filter='All',sort='feat',q='',bag={};
+// Photo names become file paths (images/worn/NAME.webp), so only plain names are accepted.
+const safe=v=>typeof v==='string'&&/^[\w-]+$/.test(v)?v:'';
 try{bag=JSON.parse(localStorage.getItem('mm-bag'))||{}}catch(e){}
 const save=()=>{try{localStorage.setItem('mm-bag',JSON.stringify(bag))}catch(e){}};
 const known=i=>Number.isInteger(i.stock);
@@ -351,7 +399,7 @@ function drawGrid(){
   let list=items.filter(i=>(filter==='All'||i.t===filter)&&(!q||(i.n+' '+i.m).toLowerCase().includes(q)));
   if(sort==='az')list=[...list].sort((a,b)=>a.n.localeCompare(b.n));
   if(sort==='za')list=[...list].sort((a,b)=>b.n.localeCompare(a.n));
-  $('grid').innerHTML=list.length?list.map(i=>`<article class="card${gone(i)?' sold':''}"><div class="pic"><button class="zbtn" type="button" data-zoom="${esc(i.id)}" aria-label="See a larger photo of ${esc(i.n)}">${pic(i)}</button><span class="badge${gone(i)?' sold':i.best?' best':''}">${gone(i)?'Sold out':i.best?'Best seller':'Last chance'}</span>${canBuy(i)?`<button class="qadd" type="button" data-id="${esc(i.id)}">Add to bag</button>`:''}</div><div class="lab">${esc(i.t)}</div><h3>${esc(i.n)}</h3><div class="m">${esc(i.m)}</div><div class="pr">${gone(i)?'Sold out':i.p?fmt(i.p):'Price soon'}</div>${stockLine(i)}</article>`).join(''):'<p class="empty">No pieces match your search.</p>';
+  $('grid').innerHTML=list.length?list.map(i=>`<article class="card${gone(i)?' sold':''}"><div class="pic"><button class="zbtn" type="button" data-zoom="${esc(i.id)}" aria-label="See ${i.w?'larger photos':'a larger photo'} of ${esc(i.n)}">${pic(i)}${i.w&&!gone(i)?`<img class="alt" src="images/worn/${esc(i.w)}-sm.webp" alt="" loading="lazy" width="720" height="960">`:''}</button><span class="badge${gone(i)?' sold':i.best?' best':''}">${gone(i)?'Sold out':i.best?'Best seller':'Last chance'}</span>${canBuy(i)?`<button class="qadd" type="button" data-id="${esc(i.id)}">Add to bag</button>`:''}</div><div class="lab">${esc(i.t)}</div><h3>${esc(i.n)}</h3><div class="m">${esc(i.m)}</div><div class="pr">${gone(i)?'Sold out':i.p?fmt(i.p):'Price soon'}</div>${stockLine(i)}</article>`).join(''):'<p class="empty">No pieces match your search.</p>';
   $('cnt').textContent=list.length+(list.length===1?' product':' products');
   $('ctitle').textContent=filter==='All'?'Shop all':filter;
   document.querySelectorAll('#pills button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===filter));
@@ -379,9 +427,10 @@ async function load(){
     if(!r.ok)throw new Error(r.status);
     const d=await r.json();
     ship=d.shipping||null;tax=d.automaticTax===true;
-    items=d.products.map(x=>({id:x.id,n:x.name,t:x.collection,m:x.desc,p:x.price,stock:x.stock,best:x.best,sold:x.sold}));
+    items=d.products.map(x=>({id:x.id,n:x.name,t:x.collection,m:x.desc,p:x.price,stock:x.stock,best:x.best,sold:x.sold,w:safe(x.worn)}));
+    gallery=(Array.isArray(d.gallery)?d.gallery:[]).filter(g=>g&&safe(g.photo));
   }catch(e){$('grid').innerHTML='<p class="empty">The collection could not load. Please refresh the page.</p>';return}
-  drawGrid();
+  drawGrid();drawGallery();
   try{
     const r=await fetch('api/stock',{cache:'no-store'});
     const d=r.ok&&/json/.test(r.headers.get('content-type')||'')?await r.json():null;
@@ -403,11 +452,21 @@ function addToBag(id){
   openBag(true);
   if(full)$('cmsg').textContent=`All the ${i.n} we have left are already in your bag.`;
 }
-// Larger photo with the piece's details
-const zoom=$('zoom');let zId=null;
-function openZoom(id){
+// Larger photo with the piece's details. A piece with "worn" in products.json also gets its photo from the shoot.
+const zoom=$('zoom');let zId=null,zPhotos=[];
+function zPhoto(k){
+  const p=zPhotos[k];if(!p)return;
+  $('zImg').src=p.src;$('zImg').alt=p.alt;
+  $('zThumbs').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===k));
+}
+function openZoom(id,worn){
   const i=items.find(x=>x.id===id);if(!i)return;zId=id;
-  $('zImg').src=`images/${i.img||i.id}.webp`;$('zImg').alt=`${i.n} necklace on a black velvet bust`;
+  const g=i.w&&gallery.find(x=>x.photo===i.w);
+  zPhotos=[{src:`images/${i.img||i.id}.webp`,alt:`${i.n} necklace on a black velvet bust`,label:'Photo on a velvet bust'}];
+  if(i.w)zPhotos.push({src:`images/worn/${i.w}-sm.webp`,alt:g&&g.alt?g.alt:`${i.n} being worn`,label:'Photo of it being worn'});
+  $('zThumbs').hidden=zPhotos.length<2;
+  $('zThumbs').innerHTML=zPhotos.length<2?'':zPhotos.map((p,k)=>`<button type="button" data-k="${k}" aria-label="${esc(p.label)}" aria-pressed="false"><img src="${esc(p.src)}" alt="" width="54" height="72"></button>`).join('');
+  zPhoto(worn&&zPhotos.length>1?1:0);
   $('zCol').textContent=i.t;$('zName').textContent=i.n;$('zDesc').textContent=i.m;
   $('zPrice').textContent=gone(i)?'Sold out':i.p?fmt(i.p):'Price soon';
   $('zStock').innerHTML=stockLine(i);$('zAdd').hidden=!canBuy(i);
@@ -420,6 +479,40 @@ $('grid').addEventListener('click',e=>{
 $('zClose').addEventListener('click',()=>zoom.close());
 zoom.addEventListener('click',e=>{if(e.target===zoom)zoom.close()});
 $('zAdd').addEventListener('click',()=>{zoom.close();addToBag(zId)});
+$('zThumbs').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(b)zPhoto(+b.dataset.k)});
+
+// "Worn by the coven": photos from the shoot, listed under "gallery" in products.json.
+// A photo links to a piece when that piece has the photo as its "worn" photo, otherwise to the photo's collection.
+function drawGallery(){
+  $('worn').hidden=$('navWorn').hidden=!gallery.length;
+  $('gallery').innerHTML=gallery.map((g,n)=>`<button class="gtile" type="button" data-g="${n}" aria-haspopup="dialog"><img src="images/worn/${esc(g.photo)}-sm.webp" alt="${esc(g.alt||'A piece being worn')}" loading="lazy" width="720" height="960">${g.collection?`<span>${esc(g.collection)}</span>`:''}</button>`).join('');
+}
+const look=$('look');let gi=0;
+const lookPiece=g=>items.find(i=>i.w&&i.w===g.photo);
+const lookCol=g=>cols.find(c=>c.f!=='All'&&c.f===g.collection);
+function showLook(n){
+  if(!gallery.length)return;
+  gi=(n%gallery.length+gallery.length)%gallery.length;
+  const g=gallery[gi],p=lookPiece(g),c=lookCol(g);
+  $('lImg').src=`images/worn/${g.photo}.webp`;$('lImg').alt=g.alt||'A piece being worn';
+  $('lCount').textContent=`Photo ${gi+1} of ${gallery.length}`;
+  $('lName').textContent=p?p.n:c?c.n:'The final collection';
+  $('lDesc').textContent=p?p.m:c?c.d:'';
+  $('lShop').textContent=p?'See this piece':c?`Shop ${c.n}`:'Shop all';
+  $('lPrev').hidden=$('lNext').hidden=gallery.length<2;
+  if(gallery.length>1)new Image().src=`images/worn/${gallery[(gi+1)%gallery.length].photo}.webp`;
+}
+$('gallery').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;showLook(+b.dataset.g);try{look.showModal()}catch(err){look.setAttribute('open','')}});
+$('lPrev').addEventListener('click',()=>showLook(gi-1));
+$('lNext').addEventListener('click',()=>showLook(gi+1));
+$('lClose').addEventListener('click',()=>look.close());
+look.addEventListener('click',e=>{if(e.target===look)look.close()});
+look.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')showLook(gi-1);else if(e.key==='ArrowRight')showLook(gi+1)});
+$('lShop').addEventListener('click',()=>{
+  const g=gallery[gi],p=lookPiece(g),c=lookCol(g);look.close();
+  if(p)return openZoom(p.id,true);
+  setFilter(c?c.f:'All');$('shop').scrollIntoView();
+});
 $('lines').addEventListener('click',e=>{
   const b=e.target.closest('[data-q]');if(!b)return;
   const id=b.dataset.q,i=items.find(x=>x.id===id);
