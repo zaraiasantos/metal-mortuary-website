@@ -30,6 +30,12 @@ Each photo is named after its number in the shoot (`METAL_MORTUARY_70.jpg` becom
 - **Worn by the coven** (the homepage gallery): the `gallery` list at the bottom of `products.json`. Each entry has the `photo` number, the `collection` its Shop button filters to (`Sanguis`, `Golgotha & Vigil` or `Trinity`), and `alt`, a short description of the photo for people using screen readers. Order the list the way the photos should appear. The section, and its Lookbook link in the menu, only show while the list has photos in it.
 - **Second photo on a piece**: add `"worn": "070"` to that piece in `products.json`. Its card then switches to that photo when someone hovers over it, its larger view gets a thumbnail for it, and the gallery photo with the same number links straight to that piece. Only do this when the photo shows exactly that piece, chain included.
 
+## Other pages and files
+
+- `terms.html` and `privacy.html`: the terms of sale and the privacy policy. Change the "Last updated" date at the top whenever you edit one.
+- `404.html`: shown for any address that doesn't exist on the site, such as a mistyped link.
+- `icon.svg` and `apple-touch-icon.png`: the red cross shown in browser tabs and on phone home screens.
+
 ## How checkout works
 
 - Customers fill a bag on the site and press Checkout. The bag is kept in their browser.

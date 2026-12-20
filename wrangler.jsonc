@@ -8,7 +8,9 @@
   // Everything else is served as files from this folder, except what .assetsignore lists.
   "assets": {
     "directory": ".",
-    "binding": "ASSETS"
+    "binding": "ASSETS",
+    // Addresses that don't exist get 404.html instead of a blank page.
+    "not_found_handling": "404-page"
   },
   // Keeps the Worker's logs, so checkout errors show up in the dashboard.
   "observability": {
