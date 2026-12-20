@@ -86,6 +86,9 @@ async function checkout(request, env) {
   const tax = cat.automaticTax === true;
   if (tax) form.push(['automatic_tax[enabled]', 'true'], [`${rate}[tax_behavior]`, 'exclusive'], [`${rate}[tax_code]`, TAX_CODE_SHIPPING]);
   cat.shipping.countries.forEach((c, i) => form.push([`shipping_address_collection[allowed_countries][${i}]`, c]));
+  // The short note Stripe shows next to its Pay button: "checkoutNote" in products.json. Stripe takes up to 1,200 characters.
+  const note = typeof cat.checkoutNote === 'string' ? cat.checkoutNote.trim() : '';
+  if (note) form.push(['custom_text[submit][message]', note.slice(0, 1200)]);
   lines.forEach((l, i) => {
     const item = `line_items[${i}]`;
     form.push([`${item}[quantity]`, String(l.n)]);

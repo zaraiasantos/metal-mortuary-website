@@ -17,6 +17,8 @@ Shipping is set at the top of the file: `amount` is the flat charge per order an
 
 Sales tax is the `automaticTax` setting at the top of the file. Leave it `false` until Stripe Tax is set up in Stripe (Settings, then Tax, with at least one registration), because checkout fails if it is on before that. Once it is `true`, Stripe adds sales tax on top of the prices and shipping, based on the customer's address, in the places you are registered.
 
+`checkoutNote`, also at the top of the file, is a short line that Stripe's checkout page shows next to the Pay button. For now it says the order comes with a free pair of earrings. To show no note, set it to `""`.
+
 Each piece has two photos, named after its `id`: `images/<id>.webp` for the site and `images/checkout/<id>.jpg` for Stripe's checkout page.
 
 If you refund an order and the piece comes back to you, raise that piece's `stock` by the number returned so it goes back on sale.
@@ -42,7 +44,7 @@ Each photo is named after its number in the shoot (`METAL_MORTUARY_70.jpg` becom
 ## How checkout works
 
 - Customers fill a bag on the site and press Checkout. The bag is kept in their browser.
-- `worker.js` runs on Cloudflare as a Worker, with its settings in `wrangler.jsonc`. It checks stock and opens a Stripe Checkout page with the pieces, the $6 shipping and a US shipping address form. Cloudflare serves the page and photos by itself.
+- `worker.js` runs on Cloudflare as a Worker, with its settings in `wrangler.jsonc`. It checks stock and opens a Stripe Checkout page with the pieces, the $6 shipping, a US shipping address form and the `checkoutNote` line. Cloudflare serves the page and photos by itself.
 - Stock left is `stock` minus the pieces in paid and still-open checkouts. An unpaid checkout holds its pieces for about 30 minutes, then releases them.
 - After paying, Stripe sends the customer back to the site, which shows a thank-you message and empties the bag.
 - The old GitHub Pages address sends visitors on to the Cloudflare address.
@@ -55,7 +57,7 @@ Each photo is named after its number in the shoot (`METAL_MORTUARY_70.jpg` becom
 
 ## Free earrings with every order
 
-Every order comes with a free pair of earrings. The site says so in four places: the top bar (the `ann` list in `index.html`), the bag (the line with `class="gift"` in `index.html`), the FAQ (the `faqs` list in `index.html`) and the "Your order" section of `terms.html`. To end the offer, remove it from all four, and update the "Last updated" date in `terms.html`. The earrings don't appear in Stripe, so remember to pack a pair with each order.
+Every order comes with a free pair of earrings. The shop says so in five places: the top bar (the `ann` list in `index.html`), the bag (the line with `class="gift"` in `index.html`), the FAQ (the `faqs` list in `index.html`), the "Your order" section of `terms.html`, and Stripe's checkout page, next to the Pay button (`checkoutNote` in `products.json`). To end the offer, remove it from all five (set `checkoutNote` to `""`), and update the "Last updated" date in `terms.html`. Stripe shows the note while customers pay, but the earrings don't appear in your Stripe orders or on receipts, so remember to pack a pair with each order.
 
 ## One-time setup
 
