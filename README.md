@@ -28,12 +28,78 @@ If you refund an order and the piece comes back to you, raise that piece's `stoc
 
 ## Photos of the pieces being worn
 
-The site can show these in two places. Both are switched off for now: the `gallery` list in `products.json` is empty and no piece has `worn` set.
+The site can show these in two places. Right now only the homepage gallery is on, with the 58 photos from the "Final Product Photos" folder in Dropbox. No piece has `worn` set, because none of the photos shows one of the 15 pieces exactly: the three black crosses look like Trinity Noir and the white-backdrop crucifix with a red drop looks like Sanguis, but both hang on different chains.
 
-Each photo is named after its number in the shoot (`METAL_MORTUARY_70.jpg` becomes `070`) and is saved twice, cropped to 3:4: `images/worn/070.webp` at 1080×1440 for the large view and `images/worn/070-sm.webp` at 720×960 for the small tiles.
+Each photo is saved twice, cropped from 2:3 to 3:4: `images/worn/look-01.webp` at 1080×1440 for the large view and `images/worn/look-01-sm.webp` at 720×960 for the small tiles. The number was the photo's place in the gallery when it was added, and the table at the end of this section says which Dropbox file each one came from. Six files in that folder were the same photo saved twice, so those photos are on the site once each.
 
-- **Worn by the coven** (the homepage gallery): the `gallery` list at the bottom of `products.json`. Each entry has the `photo` number, the `collection` its Shop button filters to (`Sanguis`, `Golgotha & Vigil` or `Trinity`), and `alt`, a short description of the photo for people using screen readers. Order the list the way the photos should appear. The section, and its Lookbook link in the menu, only show while the list has photos in it.
-- **Second photo on a piece**: add `"worn": "070"` to that piece in `products.json`. Its card then switches to that photo when someone hovers over it, its larger view gets a thumbnail for it, and the gallery photo with the same number links straight to that piece. Only do this when the photo shows exactly that piece, chain included.
+- **Worn by the coven** (the homepage gallery, "Lookbook" in the menu): the `gallery` list at the bottom of `products.json`. Each entry has the `photo` name, `alt` (a short description of the photo for people using screen readers) and, if you want one, `collection`: the collection its Shop button filters to (`Sanguis`, `Golgotha & Vigil` or `Trinity`). Order the list the way the photos should appear. The first 12 show (8 on phones) and the rest wait behind a "See all" button. To take a photo off the site, delete its line from the list (and the comma before it, if it was the last line). The section, and its Lookbook link in the menu, only show while the list has photos in it.
+- **Photos of pieces you don't sell**: a photo with no `collection`, that no piece uses as its `worn` photo, says "The pieces in this photo aren't part of the final collection" in the large view, with a "Shop the final collection" button. The line under the gallery heading also says the pieces aren't part of the final collection, or "Not every piece worn here is part of the final collection" once some photos are linked to a piece or a collection.
+- **Second photo on a piece**: add `"worn": "look-01"` to that piece in `products.json`. Its card then switches to that photo when someone hovers over it, its larger view gets a thumbnail for it, and the gallery photo with the same name links straight to that piece. Only do this when the photo shows exactly that piece, chain included.
+
+<details><summary>Which Dropbox file each photo came from</summary>
+
+| Photo | File in "Final Product Photos" |
+|---|---|
+| look-01 | Photo Dec 20 2026, 1 02 39 PM (2).jpg |
+| look-02 | Photo Dec 20 2026, 1 02 39 PM (13).jpg |
+| look-03 | Photo Dec 20 2026, 1 02 39 PM (10).jpg |
+| look-04 | Photo Dec 20 2026, 2 10 09 PM (12).jpg |
+| look-05 | Photo Dec 20 2026, 1 02 39 PM (5).jpg |
+| look-06 | Photo Dec 20 2026, 1 02 39 PM.jpg |
+| look-07 | Photo Dec 20 2026, 2 10 09 PM (14).jpg |
+| look-08 | Photo Dec 20 2026, 1 02 39 PM (17).jpg (the same photo is also saved as "Photo Dec 20 2026, 2 10 09 PM (12) (1).jpg") |
+| look-09 | Photo Dec 20 2026, 2 10 09 PM (21) (1).jpg |
+| look-10 | Photo Dec 20 2026, 2 10 09 PM (16) (1).jpg |
+| look-11 | Photo Dec 20 2026, 1 02 39 PM (20).jpg |
+| look-12 | Photo Dec 20 2026, 2 10 09 PM (3).jpg |
+| look-13 | Photo Dec 20 2026, 1 02 39 PM (1).jpg |
+| look-14 | Photo Dec 20 2026, 1 02 39 PM (15).jpg |
+| look-15 | Photo Dec 20 2026, 2 10 09 PM (5).jpg |
+| look-16 | Photo Dec 20 2026, 1 02 39 PM (9).jpg |
+| look-17 | Photo Dec 20 2026, 1 02 39 PM (6).jpg (the same photo is also saved as "Photo Dec 20 2026, 1 02 39 PM (7).jpg") |
+| look-18 | Photo Dec 20 2026, 2 10 09 PM (8).jpg |
+| look-19 | Photo Dec 20 2026, 1 02 39 PM (4).jpg |
+| look-20 | Photo Dec 20 2026, 1 02 39 PM (12).jpg |
+| look-21 | Photo Dec 20 2026, 2 10 09 PM (13).jpg |
+| look-22 | Photo Dec 20 2026, 2 10 09 PM (23).jpg |
+| look-23 | Photo Dec 20 2026, 2 10 09 PM (1).jpg (the same photo is also saved as "Photo Dec 20 2026, 2 10 09 PM (4).jpg") |
+| look-24 | Photo Dec 20 2026, 2 10 09 PM.jpg |
+| look-25 | Photo Dec 20 2026, 1 02 39 PM (18).jpg |
+| look-26 | Photo Dec 20 2026, 2 10 09 PM (16).jpg (the same photo is also saved as "Photo Dec 20 2026, 2 10 09 PM (19).jpg") |
+| look-27 | Photo Dec 20 2026, 1 02 39 PM (11).jpg (the same photo is also saved as "Photo Dec 20 2026, 2 10 09 PM (13) (1).jpg") |
+| look-28 | Photo Dec 20 2026, 2 10 09 PM (18).jpg |
+| look-29 | Photo Dec 20 2026, 2 10 09 PM (10) (1).jpg |
+| look-30 | Photo Dec 20 2026, 1 02 39 PM (16).jpg |
+| look-31 | Photo Dec 20 2026, 2 10 09 PM (6).jpg |
+| look-32 | Photo Dec 20 2026, 2 10 09 PM (20).jpg |
+| look-33 | Photo Dec 20 2026, 1 02 39 PM (14).jpg |
+| look-34 | Photo Dec 20 2026, 2 10 09 PM (1) (1).jpg |
+| look-35 | Photo Dec 20 2026, 1 02 39 PM (19).jpg |
+| look-36 | Photo Dec 20 2026, 1 02 39 PM (3).jpg |
+| look-37 | Photo Dec 20 2026, 2 10 09 PM (15).jpg |
+| look-38 | Photo Dec 20 2026, 2 10 09 PM (7).jpg |
+| look-39 | Photo Dec 20 2026, 2 10 09 PM (17).jpg |
+| look-40 | Photo Dec 20 2026, 2 10 09 PM (9).jpg |
+| look-41 | Photo Dec 20 2026, 1 02 39 PM (8).jpg |
+| look-42 | Photo Dec 20 2026, 2 10 09 PM (21).jpg |
+| look-43 | Photo Dec 20 2026, 1 02 39 PM (3) (1).jpg |
+| look-44 | Photo Dec 20 2026, 1 02 39 PM (14) (1).jpg (the same photo is also saved as "Photo Dec 20 2026, 2 10 09 PM (11) (1).jpg") |
+| look-45 | Photo Dec 20 2026, 2 10 09 PM (11).jpg |
+| look-46 | Photo Dec 20 2026, 2 10 09 PM (2).jpg |
+| look-47 | Photo Dec 20 2026, 1 02 39 PM (11) (1).jpg |
+| look-48 | Photo Dec 20 2026, 2 10 09 PM (22).jpg |
+| look-49 | Photo Dec 20 2026, 2 10 09 PM (15) (1).jpg |
+| look-50 | Photo Dec 20 2026, 1 02 39 PM (20) (1).jpg |
+| look-51 | Photo Dec 20 2026, 2 10 09 PM (10).jpg |
+| look-52 | Photo Dec 20 2026, 2 10 09 PM (23) (1).jpg |
+| look-53 | Photo Dec 20 2026, 2 10 09 PM (20) (1).jpg |
+| look-54 | Photo Dec 20 2026, 1 02 39 PM (4) (1).jpg |
+| look-55 | Photo Dec 20 2026, 2 10 09 PM (14) (1).jpg |
+| look-56 | Photo Dec 20 2026, 2 10 09 PM (17) (1).jpg |
+| look-57 | Photo Dec 20 2026, 1 02 39 PM (1) (1).jpg |
+| look-58 | Photo Dec 20 2026, 2 10 09 PM (19) (1).jpg |
+
+</details>
 
 ## Other pages and files
 

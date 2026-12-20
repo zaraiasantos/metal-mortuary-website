@@ -6,7 +6,7 @@
 <link rel="canonical" href="https://metal-mortuary-website.zaraiasantos.workers.dev/">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Metal Mortuary</title>
-<meta name="claude:search" content="A storefront website for Metal Mortuary, a goth jewelry brand selling crucifix necklaces and chokers with enamel crosses and blood red drops. Visitors browse a product grid, filter, search, add pieces to a bag with a deal progress bar and check out with Stripe. White streetwear-style shop with a blackletter logo and spiked red-stone cross, a two-photo hero, a red last-chance band, a black deals band (buy 1, get 1 30% off, free shipping on 3+ pieces, free earrings) and a scrolling red announcement bar. Like a Shopify jewelry collection page.">
+<meta name="claude:search" content="A storefront website for Metal Mortuary, a goth jewelry brand selling crucifix necklaces and chokers with enamel crosses and blood red drops. Visitors browse a product grid, filter, search, add pieces to a bag with a deal progress bar and check out with Stripe. White streetwear-style shop with a blackletter logo, a two-photo hero, a red last-chance band, a black deals band (buy 1, get 1 30% off, free shipping on 3+, free earrings), a scrolling red announcement bar and a lookbook of 58 model photos on red velvet with a See all button. Like a Shopify jewelry collection page.">
 <meta name="description" content="Metal Mortuary: gothic crucifix necklaces and chokers. The final collection, with no restocks.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Metal Mortuary: the final collection">
@@ -268,6 +268,13 @@ html:has(#zoom[open]),html:has(#look[open]){overflow:hidden}
 .gtile:hover img{transform:scale(1.04)}
 .gtile span{position:absolute;left:0;right:0;bottom:0;padding:28px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.7));font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;text-align:left}
 .gtile:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+/* the first 12 photos (8 on phones) show until "See all" is pressed */
+.gallery:not(.all) .gtile:nth-child(n+13){display:none}
+@media(max-width:700px){.gallery:not(.all) .gtile:nth-child(n+9){display:none}}
+.gallery+.gmore{margin-top:-28px;padding-bottom:56px;text-align:center}
+@media(min-width:701px){.gmore.fits{display:none}}
+.btn.line{background:#fff;color:var(--ink)}
+.btn.line:hover{background:var(--red);border-color:var(--red);color:#fff}
 .card .pic .alt{position:absolute;inset:0;opacity:0;transition:opacity .35s,transform .5s}
 @media(hover:hover){.card:hover .pic .alt{opacity:1}}
 </style>
@@ -332,8 +339,9 @@ html:has(#zoom[open]),html:has(#look[open]){overflow:hidden}
 <section class="pad" id="worn" hidden>
   <div class="wrap">
     <div class="sec-h"><h2>Worn by the coven</h2></div>
-    <p class="gsub">From our Metal Mortuary shoot. Tap a photo to see it larger.</p>
+    <p class="gsub" id="gSub">From our Metal Mortuary shoot. Tap a photo to see it larger.</p>
     <div class="gallery" id="gallery"></div>
+    <div class="gmore" id="gMoreBox" hidden><button class="btn line" id="gMore" type="button" aria-controls="gallery" aria-expanded="false"></button></div>
   </div>
 </section>
 
@@ -673,10 +681,27 @@ $('zThumbs').addEventListener('click',e=>{const b=e.target.closest('button[data-
 
 // "Worn by the coven": photos from the shoot, listed under "gallery" in products.json.
 // A photo links to a piece when that piece has the photo as its "worn" photo, otherwise to the photo's collection.
+// A photo with neither shows pieces that aren't for sale, and the text says so.
 function drawGallery(){
   $('worn').hidden=$('navWorn').hidden=$('mWorn').hidden=!gallery.length;
   $('gallery').innerHTML=gallery.map((g,n)=>`<button class="gtile" type="button" data-g="${n}" aria-haspopup="dialog"><img src="images/worn/${esc(g.photo)}-sm.webp" alt="${esc(g.alt||'A piece being worn')}" loading="lazy" width="720" height="960">${g.collection?`<span>${esc(g.collection)}</span>`:''}</button>`).join('');
+  const own=gallery.filter(g=>!lookPiece(g)&&!lookCol(g)).length;
+  $('gSub').textContent=`From our Metal Mortuary shoot. ${own===gallery.length?'The pieces worn here aren’t part of the final collection. ':own?'Not every piece worn here is part of the final collection. ':''}Tap a photo to see it larger.`;
+  $('gMoreBox').hidden=gallery.length<=8;
+  $('gMoreBox').classList.toggle('fits',gallery.length<=12);
+  moreText();
 }
+function moreText(){
+  const all=$('gallery').classList.contains('all');
+  $('gMore').textContent=all?'Show fewer photos':`See all ${gallery.length} photos`;
+  $('gMore').setAttribute('aria-expanded',String(all));
+}
+$('gMore').addEventListener('click',()=>{
+  const tiles=[...$('gallery').children],shown=tiles.filter(t=>t.offsetParent!==null).length;
+  const all=$('gallery').classList.toggle('all');moreText();
+  if(all){if(tiles[shown])tiles[shown].focus({preventScroll:true})}
+  else $('gMore').scrollIntoView({block:'center'});
+});
 const look=$('look');let gi=0;
 const lookPiece=g=>items.find(i=>i.w&&i.w===g.photo);
 const lookCol=g=>cols.find(c=>c.f!=='All'&&c.f===g.collection);
@@ -686,9 +711,9 @@ function showLook(n){
   const g=gallery[gi],p=lookPiece(g),c=lookCol(g);
   $('lImg').src=`images/worn/${g.photo}.webp`;$('lImg').alt=g.alt||'A piece being worn';
   $('lCount').textContent=`Photo ${gi+1} of ${gallery.length}`;
-  $('lName').textContent=p?p.n:c?c.n:'The final collection';
-  $('lDesc').textContent=p?p.m:c?c.d:'';
-  $('lShop').textContent=p?'See this piece':c?`Shop ${c.n}`:'Shop all';
+  $('lName').textContent=p?p.n:c?c.n:'Worn by the coven';
+  $('lDesc').textContent=p?p.m:c?c.d:'The pieces in this photo aren’t part of the final collection.';
+  $('lShop').textContent=p?'See this piece':c?`Shop ${c.n}`:'Shop the final collection';
   $('lPrev').hidden=$('lNext').hidden=gallery.length<2;
   if(gallery.length>1)new Image().src=`images/worn/${gallery[(gi+1)%gallery.length].photo}.webp`;
 }
