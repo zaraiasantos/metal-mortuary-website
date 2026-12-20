@@ -1,7 +1,8 @@
-// Metal Mortuary checkout, run by Cloudflare Pages Functions.
+// Metal Mortuary checkout, run as a Cloudflare Worker (settings in wrangler.jsonc).
+// Cloudflare serves the page, products.json and the photos by itself. This code answers:
 //   GET  /api/stock     how many of each piece are left
 //   POST /api/checkout  opens a Stripe Checkout page for the pieces in the bag
-// Needs the secret STRIPE_SECRET_KEY, set in the Cloudflare Pages project settings.
+// Needs the secret STRIPE_SECRET_KEY, added in the Worker's settings in Cloudflare.
 //
 // Stock left = "stock" in products.json minus the pieces in this shop's paid and still-open
 // Stripe checkouts. An unpaid checkout holds its pieces until it expires (about 30 minutes).
@@ -10,27 +11,32 @@ const STORE = 'metal-mortuary';
 const HOLD_MINUTES = 31; // Stripe's shortest checkout lifetime is 30 minutes
 const MAX_PER_PIECE = 20;
 
-export async function onRequest({ request, env }) {
-  const path = new URL(request.url).pathname.replace(/\/+$/, '');
-  try {
-    if (path.endsWith('/api/stock') && request.method === 'GET') return await stock(request, env);
-    if (path.endsWith('/api/checkout') && request.method === 'POST') return await checkout(request, env);
-    return json({ error: 'Not found' }, 404);
-  } catch (err) {
-    console.error(err);
-    return json({ error: 'Something went wrong. Please try again in a moment.' }, 500);
-  }
-}
+export default {
+  async fetch(request, env) {
+    const path = new URL(request.url).pathname.replace(/\/+$/, '');
+    // Anything that isn't the checkout service goes back to the site's files (a missing page gets a 404).
+    if (!path.startsWith('/api/')) return env.ASSETS.fetch(request);
+    try {
+      if (path === '/api/stock' && request.method === 'GET') return await stock(request, env);
+      if (path === '/api/checkout' && request.method === 'POST') return await checkout(request, env);
+      return json({ error: 'Not found' }, 404);
+    } catch (err) {
+      console.error(err);
+      return json({ error: 'Something went wrong. Please try again in a moment.' }, 500);
+    }
+  },
+};
 
 async function stock(request, env) {
   const cat = await catalog(request, env);
   if (!ready(env, cat)) return json({ ready: false });
   const cache = typeof caches !== 'undefined' ? caches.default : null;
   const key = new Request(new URL('/api/stock', request.url).toString());
-  const hit = cache && (await cache.match(key));
+  // The short cache only saves Stripe calls. If it isn't available, every visit asks Stripe instead.
+  const hit = cache && (await cache.match(key).catch(() => null));
   if (hit) return hit;
   const res = json({ ready: true, left: remaining(cat.products, await taken(env)) }, 200, { 'Cache-Control': 'public, max-age=15' });
-  if (cache) await cache.put(key, res.clone());
+  if (cache) await cache.put(key, res.clone()).catch(() => {});
   return res;
 }
 

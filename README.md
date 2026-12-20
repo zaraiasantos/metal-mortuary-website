@@ -20,14 +20,23 @@ If you refund an order and the piece comes back to you, raise that piece's `stoc
 ## How checkout works
 
 - Customers fill a bag on the site and press Checkout. The bag is kept in their browser.
-- `functions/api/[[path]].js` runs on Cloudflare Pages. It checks stock and opens a Stripe Checkout page with the pieces, the $6 shipping and a US shipping address form.
+- `worker.js` runs on Cloudflare as a Worker, with its settings in `wrangler.jsonc`. It checks stock and opens a Stripe Checkout page with the pieces, the $6 shipping and a US shipping address form. Cloudflare serves the page and photos by itself.
 - Stock left is `stock` minus the pieces in paid and still-open checkouts. An unpaid checkout holds its pieces for about 30 minutes, then releases them.
 - After paying, Stripe sends the customer back to the site, which shows a thank-you message and empties the bag.
 - Without the checkout service (for example on GitHub Pages), the site still shows every piece, price and stock count, with "Online checkout opens soon".
+- `.assetsignore` lists the files Cloudflare keeps off the public site, such as `worker.js` and this README. If you add a private file, list it there too.
 
 ## One-time setup
 
-1. **Cloudflare Pages:** connect this GitHub repository as a Pages project. Use no framework and no build command, and set the build output directory to `/`.
-2. **Stripe key:** in Stripe, create a restricted key with *Checkout Sessions: Write*. In the Cloudflare project's settings, add it as an encrypted variable named `STRIPE_SECRET_KEY`, then redeploy. Never put the key in this repository.
+1. **Cloudflare:** in Workers & Pages, create an application from this GitHub repository. The Worker's name must match `name` in `wrangler.jsonc` (`metal-mortuary-website`). Leave the build command empty and set the deploy command to `npx wrangler deploy`. Each push to `main` then updates the site by itself.
+2. **Stripe key:** in Stripe, create a restricted key with *Checkout Sessions: Write*. In Cloudflare, open the Worker, then Settings, then Variables and Secrets, and add it with the type *Secret* and the name `STRIPE_SECRET_KEY`, then press Deploy. Never put the key in this repository.
 3. **Test first:** use a test-mode key and Stripe's test card `4242 4242 4242 4242` to place a pretend order. Then replace it with the live-mode key.
 4. **Receipts:** in Stripe's settings, turn on customer emails for successful payments.
+
+## Checking the checkout
+
+Open `/api/stock` on the site's address:
+
+- `{"ready":false}`: Cloudflare can't find the Stripe key. Check the secret's name and that you pressed Deploy.
+- `{"error":"Something went wrong..."}`: Stripe refused the key. The Worker's Logs in Cloudflare give the reason, for example a mistyped key or a missing permission.
+- `{"ready":true,"left":{...}}`: checkout is working, and these are the pieces left.

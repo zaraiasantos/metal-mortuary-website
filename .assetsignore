@@ -1,0 +1,11 @@
+# Files Cloudflare must not put on the public site.
+.git
+.github
+.gitignore
+.wrangler
+.dev.vars*
+.env*
+node_modules
+worker.js
+wrangler.jsonc
+README.md

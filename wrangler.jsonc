@@ -1,0 +1,17 @@
+// Cloudflare Workers settings. Cloudflare reads this file each time it builds the site from GitHub.
+{
+  // Must match the Worker's name in the Cloudflare dashboard.
+  "name": "metal-mortuary-website",
+  // The checkout service (/api/stock and /api/checkout).
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  // Everything else is served as files from this folder, except what .assetsignore lists.
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS"
+  },
+  // Keeps the Worker's logs, so checkout errors show up in the dashboard.
+  "observability": {
+    "enabled": true
+  }
+}

@@ -1,0 +1,5 @@
+# Local tools and secrets that must never be saved in the repository.
+.wrangler/
+node_modules/
+.dev.vars*
+.env*
