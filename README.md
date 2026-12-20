@@ -31,6 +31,10 @@ If you refund an order and the piece comes back to you, raise that piece's `stoc
 - Without the checkout service, the site still shows every piece, price and stock count, with "Online checkout opens soon".
 - `.assetsignore` lists the files Cloudflare keeps off the public site, such as `worker.js` and this README. If you add a private file, list it there too.
 
+## Policies
+
+`privacy.html` is the privacy policy and `terms.html` the terms of sale, linked from the footer. They repeat the shipping, returns and tax details from the FAQ in `index.html`, so if one of those changes, update all three and the "Last updated" dates.
+
 ## Email sign-ups
 
 The "Join the coven" box opens the visitor's own email app with a message to shopmetalmortuary@gmail.com, which they send to sign up. To collect sign-ups without that step, connect a mailing service such as Mailchimp or Klaviyo.

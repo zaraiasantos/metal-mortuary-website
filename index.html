@@ -171,6 +171,22 @@ body.open .scrim{opacity:1;pointer-events:auto}body.open .drawer{transform:none}
 #thanks{border:0;border-radius:16px;padding:32px 28px;max-width:min(440px,calc(100% - 32px));text-align:center;color:var(--ink)}
 #thanks::backdrop{background:rgba(0,0,0,.6)}
 #thanks p{color:var(--mute);margin:12px 0 22px}
+.badge{pointer-events:none}
+.zbtn{display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.zbtn:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
+#zoom{border:0;border-radius:16px;padding:0;max-width:calc(100% - 24px);max-height:calc(100% - 24px);overflow:auto;color:var(--ink)}
+#zoom::backdrop{background:rgba(0,0,0,.75)}
+html:has(#zoom[open]){overflow:hidden}
+.zwrap{display:grid;grid-template-columns:auto 320px}
+#zImg{display:block;width:auto;height:auto;max-width:calc(100vw - 368px);max-height:calc(100vh - 24px);background:#111}
+.zinfo{padding:32px 28px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.zinfo h2{font-size:28px;line-height:1.1}
+.zinfo .m{color:var(--mute);line-height:1.5;margin:0}
+.zinfo .pr{font-size:18px;font-weight:700}
+.zinfo .btn{margin-top:8px}
+.zx{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--ink);font-size:26px;line-height:1;cursor:pointer;box-shadow:0 1px 6px rgba(0,0,0,.25)}
+.zx:hover{background:var(--red);color:#fff}
+@media(max-width:760px){.zwrap{grid-template-columns:1fr}#zImg{max-width:100%;max-height:60vh;margin:auto}.zinfo{padding:18px 20px 22px}.zinfo h2{font-size:24px}}
 </style>
 </head>
 <body>
@@ -251,7 +267,7 @@ body.open .scrim{opacity:1;pointer-events:auto}body.open .drawer{transform:none}
     <div class="cols">
       <div><a class="logo" href="#top" style="color:var(--ink)">Metal Mortuary</a><p style="margin-top:10px">Gothic crucifix jewelry.</p></div>
       <div><h4>Shop</h4><ul id="fshop"></ul></div>
-      <div><h4>Help</h4><ul><li><a href="#care">Shipping</a></li><li><a href="#care">Returns</a></li><li><a href="#care">Jewelry care</a></li><li><a href="mailto:shopmetalmortuary@gmail.com">Contact us</a></li></ul></div>
+      <div><h4>Help</h4><ul><li><a href="#care">Shipping</a></li><li><a href="#care">Returns</a></li><li><a href="#care">Jewelry care</a></li><li><a href="privacy.html">Privacy policy</a></li><li><a href="terms.html">Terms of sale</a></li><li><a href="mailto:shopmetalmortuary@gmail.com">Contact us</a></li></ul></div>
       <div><h4>Follow</h4><ul><li><a href="https://www.instagram.com/shopmetalmortuary/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.tiktok.com/@shopmetalmortuary" target="_blank" rel="noopener">TikTok</a></li></ul></div>
     </div>
     <div class="fine"><span>© 2026 Metal Mortuary</span><span>Rest in pieces.</span></div>
@@ -275,6 +291,21 @@ body.open .scrim{opacity:1;pointer-events:auto}body.open .drawer{transform:none}
   <h2 id="thxH">Thank you for your order</h2>
   <p>Your payment went through. Orders are sent out within 1–3 days, and delivery takes 5–7 days. Keep an eye on your inbox for your receipt.</p>
   <button class="btn" id="thxClose" type="button">Keep browsing</button>
+</dialog>
+
+<dialog id="zoom" aria-labelledby="zName">
+  <button class="zx" id="zClose" type="button" aria-label="Close">&times;</button>
+  <div class="zwrap">
+    <img id="zImg" src="data:," alt="" width="720" height="960">
+    <div class="zinfo">
+      <div class="lab" id="zCol"></div>
+      <h2 id="zName"></h2>
+      <p class="m" id="zDesc"></p>
+      <div class="pr" id="zPrice"></div>
+      <div id="zStock"></div>
+      <button class="btn" id="zAdd" type="button">Add to bag</button>
+    </div>
+  </div>
 </dialog>
 
 <script>
@@ -320,7 +351,7 @@ function drawGrid(){
   let list=items.filter(i=>(filter==='All'||i.t===filter)&&(!q||(i.n+' '+i.m).toLowerCase().includes(q)));
   if(sort==='az')list=[...list].sort((a,b)=>a.n.localeCompare(b.n));
   if(sort==='za')list=[...list].sort((a,b)=>b.n.localeCompare(a.n));
-  $('grid').innerHTML=list.length?list.map(i=>`<article class="card${gone(i)?' sold':''}"><div class="pic">${pic(i)}<span class="badge${gone(i)?' sold':i.best?' best':''}">${gone(i)?'Sold out':i.best?'Best seller':'Last chance'}</span>${canBuy(i)?`<button class="qadd" type="button" data-id="${esc(i.id)}">Add to bag</button>`:''}</div><div class="lab">${esc(i.t)}</div><h3>${esc(i.n)}</h3><div class="m">${esc(i.m)}</div><div class="pr">${gone(i)?'Sold out':i.p?fmt(i.p):'Price soon'}</div>${stockLine(i)}</article>`).join(''):'<p class="empty">No pieces match your search.</p>';
+  $('grid').innerHTML=list.length?list.map(i=>`<article class="card${gone(i)?' sold':''}"><div class="pic"><button class="zbtn" type="button" data-zoom="${esc(i.id)}" aria-label="See a larger photo of ${esc(i.n)}">${pic(i)}</button><span class="badge${gone(i)?' sold':i.best?' best':''}">${gone(i)?'Sold out':i.best?'Best seller':'Last chance'}</span>${canBuy(i)?`<button class="qadd" type="button" data-id="${esc(i.id)}">Add to bag</button>`:''}</div><div class="lab">${esc(i.t)}</div><h3>${esc(i.n)}</h3><div class="m">${esc(i.m)}</div><div class="pr">${gone(i)?'Sold out':i.p?fmt(i.p):'Price soon'}</div>${stockLine(i)}</article>`).join(''):'<p class="empty">No pieces match your search.</p>';
   $('cnt').textContent=list.length+(list.length===1?' product':' products');
   $('ctitle').textContent=filter==='All'?'Shop all':filter;
   document.querySelectorAll('#pills button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===filter));
@@ -365,14 +396,30 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[data-f]');if(a
 $('sort').addEventListener('change',e=>{sort=e.target.value;drawGrid()});
 $('sBtn').addEventListener('click',()=>{const on=$('searchRow').classList.toggle('on');$('sBtn').setAttribute('aria-expanded',on);if(on)$('q').focus()});
 $('q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();drawGrid()});
-$('grid').addEventListener('click',e=>{
-  const b=e.target.closest('.qadd[data-id]');if(!b)return;
-  const i=items.find(x=>x.id===b.dataset.id);if(!i||!canBuy(i))return;
+function addToBag(id){
+  const i=items.find(x=>x.id===id);if(!i||!canBuy(i))return;
   const full=(bag[i.id]||0)>=leftOf(i);
   if(!full){bag[i.id]=(bag[i.id]||0)+1;save();drawBag()}
   openBag(true);
   if(full)$('cmsg').textContent=`All the ${i.n} we have left are already in your bag.`;
+}
+// Larger photo with the piece's details
+const zoom=$('zoom');let zId=null;
+function openZoom(id){
+  const i=items.find(x=>x.id===id);if(!i)return;zId=id;
+  $('zImg').src=`images/${i.img||i.id}.webp`;$('zImg').alt=`${i.n} necklace on a black velvet bust`;
+  $('zCol').textContent=i.t;$('zName').textContent=i.n;$('zDesc').textContent=i.m;
+  $('zPrice').textContent=gone(i)?'Sold out':i.p?fmt(i.p):'Price soon';
+  $('zStock').innerHTML=stockLine(i);$('zAdd').hidden=!canBuy(i);
+  try{zoom.showModal()}catch(e){zoom.setAttribute('open','')}
+}
+$('grid').addEventListener('click',e=>{
+  const b=e.target.closest('.qadd[data-id]');if(b)return addToBag(b.dataset.id);
+  const z=e.target.closest('[data-zoom]');if(z)openZoom(z.dataset.zoom);
 });
+$('zClose').addEventListener('click',()=>zoom.close());
+zoom.addEventListener('click',e=>{if(e.target===zoom)zoom.close()});
+$('zAdd').addEventListener('click',()=>{zoom.close();addToBag(zId)});
 $('lines').addEventListener('click',e=>{
   const b=e.target.closest('[data-q]');if(!b)return;
   const id=b.dataset.q,i=items.find(x=>x.id===id);
