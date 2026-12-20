@@ -12,6 +12,7 @@ Everything about the pieces lives in `products.json`, one piece per line:
 - `stock`: how many you had when the shop opened. The site subtracts orders by itself, so you don't change this when something sells.
 - `"best": true`: adds a Best seller badge. Only use it for pieces that really sell best.
 - `"sold": true`: marks a piece sold out by hand, for example if one gets damaged.
+- `pairs`: the two pieces, by `id`, suggested under "Pair it with", below the Add to bag button in this piece's larger view. Each is a piece in a matching color from another collection. If one of them is sold out or already in the bag, the site suggests another piece in stock, from a collection not shown yet where it can.
 
 Shipping is set at the top of the file: `amount` is the flat charge per order and `countries` lists two-letter country codes (`"US"`).
 

@@ -206,6 +206,21 @@ html:has(#zoom[open]),html:has(#look[open]){overflow:hidden}
 .zthumbs button{width:54px;height:72px;padding:0;border:2px solid transparent;border-radius:6px;overflow:hidden;background:#111}
 .zthumbs button[aria-pressed=true]{border-color:var(--ink)}
 .zthumbs img{width:100%;height:100%;object-fit:cover}
+/* "Pair it with": two more pieces under Add to bag in the larger view */
+.zpair{margin-top:14px;padding-top:16px;border-top:1px solid var(--line)}
+.zpair h3{margin:0 0 10px;font-size:12px;font-weight:700;color:var(--mute);letter-spacing:.06em}
+.zpair ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.zpair li{display:flex;align-items:center;gap:10px}
+.zpv{flex:1;display:flex;align-items:center;gap:12px;padding:0;border:0;background:none;text-align:left}
+.zpv img{flex:none;width:54px;height:72px;object-fit:cover;border-radius:6px;background:#111}
+.zpv b{display:block;font-size:14px;line-height:1.3}
+.zpv small{display:block;margin-top:2px;font-size:13px;color:var(--mute)}
+.zpv em{font-style:normal;font-weight:700;color:var(--red)}
+.zpv:hover b{text-decoration:underline}
+.zpa{flex:none;min-width:82px;min-height:40px;padding:0 16px;border:1px solid var(--ink);border-radius:999px;background:#fff;font-size:12px;font-weight:700;text-transform:uppercase}
+.zpa:hover{background:var(--red);border-color:var(--red);color:#fff}
+.zpa[aria-disabled=true]{background:var(--ink);border-color:var(--ink);color:#fff;cursor:default}
+.vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 .lpic{position:relative}
 .lnav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:var(--ink);font-size:28px;line-height:1;box-shadow:0 1px 6px rgba(0,0,0,.25)}
 .lnav:hover{background:var(--red);color:#fff}
@@ -355,6 +370,11 @@ html:has(#zoom[open]),html:has(#look[open]){overflow:hidden}
       <div class="pr" id="zPrice"></div>
       <div id="zStock"></div>
       <button class="btn" id="zAdd" type="button">Add to bag</button>
+      <section class="zpair" id="zPair" aria-labelledby="zPairH" hidden>
+        <h3 id="zPairH">Pair it with</h3>
+        <ul id="zPairs"></ul>
+      </section>
+      <p class="vh" id="zMsg" role="status"></p>
     </div>
   </div>
 </dialog>
@@ -454,7 +474,7 @@ async function load(){
     if(!r.ok)throw new Error(r.status);
     const d=await r.json();
     ship=d.shipping||null;tax=d.automaticTax===true;
-    items=d.products.map(x=>({id:x.id,n:x.name,t:x.collection,m:x.desc,p:x.price,stock:x.stock,best:x.best,sold:x.sold,w:safe(x.worn)}));
+    items=d.products.map(x=>({id:x.id,n:x.name,t:x.collection,m:x.desc,p:x.price,stock:x.stock,best:x.best,sold:x.sold,w:safe(x.worn),pairs:Array.isArray(x.pairs)?x.pairs.filter(v=>typeof v==='string'):[]}));
     gallery=(Array.isArray(d.gallery)?d.gallery:[]).filter(g=>g&&safe(g.photo));
   }catch(e){$('grid').innerHTML='<p class="empty">The collection could not load. Please refresh the page.</p>';return}
   drawGrid();drawGallery();
@@ -503,8 +523,41 @@ function openZoom(id,worn){
   $('zCol').textContent=i.t;$('zName').textContent=i.n;$('zDesc').textContent=i.m;
   $('zPrice').textContent=gone(i)?'Sold out':i.p?fmt(i.p):'Price soon';
   $('zStock').innerHTML=stockLine(i);$('zAdd').hidden=!canBuy(i);
+  drawPairs(i);$('zMsg').textContent='';
   try{zoom.showModal()}catch(e){zoom.setAttribute('open','')}
 }
+// "Pair it with": two more pieces under Add to bag. The piece's "pairs" in products.json come first. One that is
+// sold out or already in the bag is swapped for another piece, from a collection not shown yet where possible.
+function pairsFor(i){
+  const ok=x=>x.id!==i.id&&canBuy(x)&&!bag[x.id],out=[];
+  for(const id of i.pairs){const x=items.find(y=>y.id===id);if(x&&ok(x)&&!out.includes(x)&&out.length<2)out.push(x)}
+  const rank=x=>(x.t===i.t?2:0)+(out.some(y=>y.t===x.t)?1:0);
+  while(out.length<2){
+    const rest=items.filter(x=>ok(x)&&!out.includes(x));if(!rest.length)break;
+    out.push(rest.reduce((a,b)=>rank(b)<rank(a)?b:a));
+  }
+  return out;
+}
+function drawPairs(i){
+  const list=pairsFor(i);
+  $('zPair').hidden=!list.length;
+  $('zPairH').textContent=canBuy(i)?'Pair it with':'Still available';
+  $('zPairs').innerHTML=list.map(x=>{const n=leftOf(x);return `<li><button class="zpv" type="button" data-pair="${esc(x.id)}"><img src="images/${esc(x.id)}.webp" alt="" width="54" height="72" loading="lazy"><span><b>${esc(x.n)}</b><small>${fmt(x.p)} · ${n<=3?`<em>Only ${n} left</em>`:`${n} in stock`}</small></span></button><button class="zpa" type="button" data-add="${esc(x.id)}"><span>Add</span><span class="vh"> ${esc(x.n)} to bag</span></button></li>`}).join('');
+}
+$('zPairs').addEventListener('click',e=>{
+  const a=e.target.closest('button[data-add]');
+  if(a){
+    const x=items.find(y=>y.id===a.dataset.add);
+    if(!x||a.getAttribute('aria-disabled')==='true'||!canBuy(x)||(bag[x.id]||0)>=leftOf(x))return;
+    bag[x.id]=(bag[x.id]||0)+1;save();drawBag();
+    a.setAttribute('aria-disabled','true');a.firstChild.textContent='Added';a.lastChild.textContent=` ${x.n} to your bag`;
+    $('zMsg').textContent=`${x.n} is in your bag.`;
+    return;
+  }
+  // A tap on a suggested piece opens its own larger view.
+  const v=e.target.closest('button[data-pair]');
+  if(v){zoom.close();openZoom(v.dataset.pair)}
+});
 $('grid').addEventListener('click',e=>{
   const b=e.target.closest('.qadd[data-id]');if(b)return addToBag(b.dataset.id);
   const z=e.target.closest('[data-zoom]');if(z)openZoom(z.dataset.zoom);
