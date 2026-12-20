@@ -3,6 +3,7 @@
   "shipping": {"amount": 6, "countries": ["US"], "label": "US shipping"},
   "automaticTax": true,
   "checkoutNote": "Your order comes with a free pair of earrings.",
+  "promo": {"percentOff": 30},
   "products": [
     {"id": "sanguis", "name": "Sanguis", "collection": "Sanguis", "desc": "Crucifix figure on curb chain, red glass drop", "price": 25, "stock": 3, "pairs": ["golgotha-crimson", "trinity-crimson"]},
     {"id": "sanguis-antique", "name": "Sanguis Antique", "collection": "Sanguis", "desc": "Darkened antique finish, curb chain, red glass drop", "price": 25, "stock": 10, "pairs": ["golgotha-rust", "trinity-ember"]},

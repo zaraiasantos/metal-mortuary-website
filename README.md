@@ -20,6 +20,8 @@ Sales tax is the `automaticTax` setting at the top of the file. Leave it `false`
 
 `checkoutNote`, also at the top of the file, is a short line that Stripe's checkout page shows next to the Pay button. For now it says the order comes with a free pair of earrings. To show no note, set it to `""`.
 
+`promo`, also at the top of the file, is the promotion. See "Promotions" below.
+
 Each piece has two photos, named after its `id`: `images/<id>.webp` for the site and `images/checkout/<id>.jpg` for Stripe's checkout page.
 
 If you refund an order and the piece comes back to you, raise that piece's `stock` by the number returned so it goes back on sale.
@@ -45,7 +47,7 @@ Each photo is named after its number in the shoot (`METAL_MORTUARY_70.jpg` becom
 ## How checkout works
 
 - Customers fill a bag on the site and press Checkout. The bag is kept in their browser.
-- `worker.js` runs on Cloudflare as a Worker, with its settings in `wrangler.jsonc`. It checks stock and opens a Stripe Checkout page with the pieces, the $6 shipping, a US shipping address form and the `checkoutNote` line. Cloudflare serves the page and photos by itself.
+- `worker.js` runs on Cloudflare as a Worker, with its settings in `wrangler.jsonc`. It checks stock and opens a Stripe Checkout page with the pieces (less any promotion), the $6 shipping, a US shipping address form and the `checkoutNote` line. Cloudflare serves the page and photos by itself.
 - Stock left is `stock` minus the pieces in paid and still-open checkouts. An unpaid checkout holds its pieces for about 30 minutes, then releases them.
 - After paying, Stripe sends the customer back to the site, which shows a thank-you message and empties the bag.
 - The old GitHub Pages address sends visitors on to the Cloudflare address.
@@ -59,6 +61,14 @@ Each photo is named after its number in the shoot (`METAL_MORTUARY_70.jpg` becom
 ## Free earrings with every order
 
 Every order comes with a free pair of earrings. The shop says so in five places: the top bar (the `ann` list in `index.html`), the bag (the line with `class="gift"` in `index.html`), the FAQ (the `faqs` list in `index.html`), the "Your order" section of `terms.html`, and Stripe's checkout page, next to the Pay button (`checkoutNote` in `products.json`). To end the offer, remove it from all five (set `checkoutNote` to `""`), and update the "Last updated" date in `terms.html`. Stripe shows the note while customers pay, but the earrings don't appear in your Stripe orders or on receipts, so remember to pack a pair with each order.
+
+## Promotions
+
+The promotion is the `promo` setting at the top of `products.json`. `{"percentOff": 30}` means buy 1, get 1 30% off: in every pair of pieces in a bag, the lower-priced one is 30% off. Change the number to change the discount, for example `50` for buy 1, get 1 half price. To end the promotion, delete the `promo` line.
+
+While it's on, the site says so in the top bar, under the Add to bag button and in the FAQ. The bag shows what it saves, or how to get it, and its "Complete the look" piece shows its lower price when adding it would get the discount. At checkout, `worker.js` gives each discounted piece its own line at the lower price, named for example "Sanguis (30% off)", so Stripe's page and the receipt show the discount. Sales tax is worked out on the lower price. `index.html` and `worker.js` work out the discount the same way, so change both if the rule itself ever changes.
+
+The terms of sale describe promotions in general, so they don't need changing when the promotion does. If someone returns some of the pieces from an order that got the promotion, refund the difference between what they paid for the pieces and what the pieces they keep cost with the promotion. For two $25 pieces with one returned, that's $17.50.
 
 ## One-time setup
 

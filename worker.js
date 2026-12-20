@@ -89,17 +89,40 @@ async function checkout(request, env) {
   // The short note Stripe shows next to its Pay button: "checkoutNote" in products.json. Stripe takes up to 1,200 characters.
   const note = typeof cat.checkoutNote === 'string' ? cat.checkoutNote.trim() : '';
   if (note) form.push(['custom_text[submit][message]', note.slice(0, 1200)]);
-  lines.forEach((l, i) => {
+  priced(lines, promoPercent(cat)).forEach((r, i) => {
     const item = `line_items[${i}]`;
-    form.push([`${item}[quantity]`, String(l.n)]);
+    form.push([`${item}[quantity]`, String(r.n)]);
     form.push([`${item}[price_data][currency]`, cur]);
-    form.push([`${item}[price_data][unit_amount]`, String(Math.round(l.p.price * 100))]);
-    form.push([`${item}[price_data][product_data][name]`, l.p.name]);
-    form.push([`${item}[price_data][product_data][images][0]`, `${origin}/images/checkout/${l.p.id}.jpg`]);
+    form.push([`${item}[price_data][unit_amount]`, String(r.cents)]);
+    form.push([`${item}[price_data][product_data][name]`, r.name]);
+    form.push([`${item}[price_data][product_data][images][0]`, `${origin}/images/checkout/${r.p.id}.jpg`]);
     if (tax) form.push([`${item}[price_data][tax_behavior]`, 'exclusive'], [`${item}[price_data][product_data][tax_code]`, TAX_CODE_GOODS]);
   });
   const session = await stripe(env, 'POST', 'checkout/sessions', form);
   return json({ url: session.url });
+}
+
+// The promotion: "promo" in products.json, {"percentOff": 30} for buy 1, get 1 30% off. Anything else means none.
+function promoPercent(cat) {
+  const pct = cat.promo && cat.promo.percentOff;
+  return typeof pct === 'number' && pct > 0 && pct < 100 ? pct : 0;
+}
+
+// Stripe lines for the bag. With a promotion, in every pair of pieces the lower-priced one is pct% off:
+// the pieces are lined up from the highest price down, and every second one is discounted. A discounted piece
+// gets its own line at the lower price, named "(30% off)", so Stripe's page and the receipt show the discount.
+// index.html works out the same discount for the bag, so the two must stay in step.
+function priced(lines, pct) {
+  const units = lines.flatMap((l) => Array(l.n).fill(l.p)).sort((a, b) => b.price - a.price);
+  const off = {};
+  if (pct) for (let k = 1; k < units.length; k += 2) off[units[k].id] = (off[units[k].id] || 0) + 1;
+  const rows = [];
+  for (const { p, n } of lines) {
+    const cents = Math.round(p.price * 100), cut = off[p.id] || 0;
+    if (n > cut) rows.push({ p, n: n - cut, cents, name: p.name });
+    if (cut) rows.push({ p, n: cut, cents: Math.round((cents * (100 - pct)) / 100), name: `${p.name} (${pct}% off)` });
+  }
+  return rows;
 }
 
 // Pieces in this shop's paid ("complete") and still-open checkouts, by product id.
