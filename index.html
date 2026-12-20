@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>if(/\.github\.io$/.test(location.hostname))location.replace('https://metal-mortuary-website.zaraiasantos.workers.dev/'+location.hash)</script>
+<link rel="canonical" href="https://metal-mortuary-website.zaraiasantos.workers.dev/">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Metal Mortuary</title>
 <meta name="claude:search" content="A storefront website for Metal Mortuary, a goth jewelry brand selling crucifix necklaces and chokers with enamel crosses and blood-red drops. Visitors browse a four-column product grid, filter by collection, search, sort, add pieces to a bag and check out with Stripe. Clean white streetwear-style shop with a centred logo, a full-width two-photo hero, collection tiles, bold capital product names, a scrolling announcement bar with urgent last-chance, no-restock notices, and a blackletter logo. Like a modern online jewelry store or Shopify collection page.">
@@ -9,8 +11,8 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Metal Mortuary: the final collection">
 <meta property="og:description" content="Gothic crucifix necklaces and chokers. Last chance, no restocks.">
-<meta property="og:url" content="https://zaraiasantos.github.io/metal-mortuary-website/">
-<meta property="og:image" content="https://zaraiasantos.github.io/metal-mortuary-website/images/share.jpg">
+<meta property="og:url" content="https://metal-mortuary-website.zaraiasantos.workers.dev/">
+<meta property="og:image" content="https://metal-mortuary-website.zaraiasantos.workers.dev/images/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#c8102e">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0a'/%3E%3Cpath d='M14 5h4v7h7v4h-7v11h-4V16H7v-4h7z' fill='%23c8102e'/%3E%3C/svg%3E">
@@ -284,12 +286,11 @@ const cols=[
 ];
 const faqs=[
   ['Will you restock?','No. This is the last of our inventory and we will not be restocking. When a piece sells out, it will not come back.'],
-  ['How do I clean my silver?','Rub gently with the polishing cloth included in your box. Avoid silver dip on oxidised pieces: it strips the dark finish from the recesses.'],
-  ['Can I wear it in the shower?','Take it off for showers, swimming and the gym. Chlorine, salt water and sweat speed up tarnish.'],
+  ['How do I clean my jewelry?','Wipe it with a soft, dry cloth after wearing, and keep it somewhere dry.'],
+  ['Can I wear it in the shower?','Take it off for showers, swimming and the gym to keep the colors and finish looking their best.'],
   ['How much is shipping, and how long does it take?','Shipping is a flat $6 per order. Orders are sent out within 1–3 days, and delivery takes 5–7 days.'],
   ['Do you ship outside the United States?','Not at the moment. We ship within the United States only.'],
-  ['What is your return policy?','Return unworn pieces in their original box within 30 days for a full refund. Custom and engraved pieces are final sale.'],
-  ['Is it safe for sensitive skin?','Our silver is nickel-free. If you react to most metals, check each listing for the exact materials.']
+  ['What is your return policy?','You can return pieces within two weeks of receiving your order.']
 ];
 const $=i=>document.getElementById(i);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

@@ -2,6 +2,8 @@
 
 The shop for Metal Mortuary's final collection of gothic crucifix necklaces.
 
+Live at https://metal-mortuary-website.zaraiasantos.workers.dev
+
 ## Changing products
 
 Everything about the pieces lives in `products.json`, one piece per line:
@@ -23,7 +25,8 @@ If you refund an order and the piece comes back to you, raise that piece's `stoc
 - `worker.js` runs on Cloudflare as a Worker, with its settings in `wrangler.jsonc`. It checks stock and opens a Stripe Checkout page with the pieces, the $6 shipping and a US shipping address form. Cloudflare serves the page and photos by itself.
 - Stock left is `stock` minus the pieces in paid and still-open checkouts. An unpaid checkout holds its pieces for about 30 minutes, then releases them.
 - After paying, Stripe sends the customer back to the site, which shows a thank-you message and empties the bag.
-- Without the checkout service (for example on GitHub Pages), the site still shows every piece, price and stock count, with "Online checkout opens soon".
+- The old GitHub Pages address sends visitors on to the Cloudflare address.
+- Without the checkout service, the site still shows every piece, price and stock count, with "Online checkout opens soon".
 - `.assetsignore` lists the files Cloudflare keeps off the public site, such as `worker.js` and this README. If you add a private file, list it there too.
 
 ## One-time setup
