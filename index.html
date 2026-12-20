@@ -45,7 +45,7 @@ button{cursor:pointer}
 /* announcement */
 .bar{background:var(--red);color:#fff;overflow:hidden;white-space:nowrap;font-size:13px;font-weight:500;text-transform:uppercase;letter-spacing:.04em}
 .bar div{display:inline-flex;gap:48px;padding:9px 24px;animation:mq 28s linear infinite}
-.bar span::before{content:"✝";margin-right:12px;color:#fff}
+.bar span::before{content:"";display:inline-block;width:13px;height:15px;margin-right:12px;vertical-align:-2px;background:url(images/bar-cross.svg) center/contain no-repeat}
 @keyframes mq{to{transform:translateX(-50%)}}
 
 /* header */
