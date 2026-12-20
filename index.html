@@ -183,6 +183,7 @@ html:has(#zoom[open]),html:has(#look[open]){overflow:hidden}
 .zinfo{padding:32px 28px;display:flex;flex-direction:column;justify-content:center;gap:10px}
 .zinfo h2{font-size:28px;line-height:1.1}
 .zinfo .m{color:var(--mute);line-height:1.5;margin:0}
+.zinfo .zmat{font-size:14px;margin-top:-6px}
 .zinfo .pr{font-size:18px;font-weight:700}
 .zinfo .btn{margin-top:8px}
 .zx{position:absolute;z-index:2;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--ink);font-size:26px;line-height:1;cursor:pointer;box-shadow:0 1px 6px rgba(0,0,0,.25)}
@@ -196,6 +197,7 @@ html:has(#zoom[open]),html:has(#look[open]){overflow:hidden}
 .lnav:hover{background:var(--red);color:#fff}
 .lnav.prev{left:10px}.lnav.next{right:10px}
 @media(max-width:760px){.zwrap{grid-template-columns:1fr}.zimg{max-width:100%;max-height:60vh;margin:auto}.zinfo{padding:18px 20px 22px}.zinfo h2{font-size:24px}}
+@media(max-width:760px) and (max-height:700px){.zimg{max-height:calc(100vh - 310px)}}
 
 /* photos of the pieces being worn: homepage gallery and second photos on cards */
 .gsub{color:var(--mute);margin:8px 0 0}
@@ -318,7 +320,7 @@ html:has(#zoom[open]),html:has(#look[open]){overflow:hidden}
 
 <dialog id="thanks" aria-labelledby="thxH">
   <h2 id="thxH">Thank you for your order</h2>
-  <p>Your payment went through. Orders are sent out within 1–3 days, and delivery takes 5–7 days. Keep an eye on your inbox for your receipt.</p>
+  <p>Your payment went through. Orders are sent out within 1–3 days, and delivery takes 5–7 days. Keep an eye on your inbox for your receipt, and for a tracking number once your order ships.</p>
   <button class="btn" id="thxClose" type="button">Keep browsing</button>
 </dialog>
 
@@ -330,6 +332,7 @@ html:has(#zoom[open]),html:has(#look[open]){overflow:hidden}
       <div class="lab" id="zCol"></div>
       <h2 id="zName"></h2>
       <p class="m" id="zDesc"></p>
+      <p class="m zmat">Stainless steel chain, about 14–16 inches long</p>
       <div class="zthumbs" id="zThumbs" role="group" aria-label="Photos" hidden></div>
       <div class="pr" id="zPrice"></div>
       <div id="zStock"></div>
@@ -365,9 +368,11 @@ const cols=[
 ];
 const faqs=[
   ['Will you restock?','No. This is the last of our inventory and we will not be restocking. When a piece sells out, it will not come back.'],
+  ['What are the pieces made of?','The chains are stainless steel, and some of the charms are alloy metal.'],
+  ['How long are the chains?','About 14 to 16 inches, so they sit close to the neck. If you need the exact length of a piece, email us at shopmetalmortuary@gmail.com before you order.'],
   ['How do I clean my jewelry?','Wipe it with a soft, dry cloth after wearing, and keep it somewhere dry.'],
   ['Can I wear it in the shower?','Take it off for showers, swimming and the gym to keep the colors and finish looking their best.'],
-  ['How much is shipping, and how long does it take?','Shipping is a flat $6 per order. Orders are sent out within 1–3 days, and delivery takes 5–7 days.'],
+  ['How much is shipping, and how long does it take?','Shipping is a flat $6 per order. Orders are sent out within 1–3 days, and delivery takes 5–7 days. We email you a tracking number when your order ships.'],
   ['Do you ship outside the United States?','Not at the moment. We ship within the United States only.'],
   ['What is your return policy?','You can return pieces within two weeks of receiving your order, and we pay for the return shipping. We refund what you paid for the pieces, but not the original $6 shipping. To start a return, email shopmetalmortuary@gmail.com.'],
   ['Is checkout secure?','Yes. You pay on Stripe’s secure checkout page, so your card number never reaches us.']
