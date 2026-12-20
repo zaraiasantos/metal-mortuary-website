@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Metal Mortuary</title>
-<meta name="claude:search" content="A storefront website for Metal Mortuary, a goth jewelry brand selling silver rings, pendants, earrings and chokers. Visitors browse collections, filter pieces, add them to a bag and read about care and shipping. Dark candlelit design with blackletter type, an illustrated coffin, moon and silver jewelry, in oxblood and black. Like an online gothic boutique or alternative jewelry shop.">
+<meta name="claude:search" content="A storefront website for Metal Mortuary, a goth jewelry brand selling crucifix necklaces and chokers with enamel crosses and blood-red drops. Visitors browse three collections, filter pieces by line and read about care and shipping. Dark candlelit design with blackletter type and product photos on black velvet, in oxblood and black. Like an online gothic boutique or alternative jewelry shop.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Pirata+One&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
@@ -59,9 +59,9 @@ nav{display:flex;align-items:center;gap:20px;min-height:64px;padding-inline:max(
 
 /* collections */
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px;margin-top:36px}
-.col{position:relative;border:1px solid var(--line);background:linear-gradient(180deg,var(--bg2),var(--bg));padding:24px;border-radius:120px 120px 4px 4px;text-align:center;text-decoration:none;transition:border-color .2s}
+.col{position:relative;border:1px solid var(--line);background:linear-gradient(180deg,var(--bg2),var(--bg));padding:14px 14px 22px;border-radius:120px 120px 4px 4px;text-align:center;text-decoration:none;transition:border-color .2s}
 .col:hover{border-color:var(--red)}
-.col svg{width:150px;height:150px;margin:8px auto 12px}
+.col img{width:100%;aspect-ratio:1;object-fit:cover;object-position:center 65%;border-radius:110px 110px 2px 2px;margin-bottom:14px}
 .col span{color:var(--mute)}
 .head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
 .head p{color:var(--mute);max-width:34em;margin:0}
@@ -74,8 +74,8 @@ nav{display:flex;align-items:center;gap:20px;min-height:64px;padding-inline:max(
 .filters select{margin-left:auto;min-height:44px;background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:0 12px;border-radius:2px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:22px}
 .card{background:var(--bg);border:1px solid var(--line);display:flex;flex-direction:column}
-.card .pic{aspect-ratio:1;background:radial-gradient(circle at 50% 40%,#2c1a26,#120c11 70%);display:grid;place-items:center;position:relative}
-.card .pic svg{width:72%;height:72%}
+.card .pic{aspect-ratio:3/4;overflow:hidden;background:radial-gradient(circle at 50% 40%,#2c1a26,#120c11 70%);display:grid;place-items:center;position:relative}
+.card .pic img{width:100%;height:100%;object-fit:cover;transition:transform .4s}.card:hover .pic img{transform:scale(1.04)}
 .tag{position:absolute;top:12px;left:12px;background:var(--red);color:#fff;font-size:13px;padding:2px 10px;border-radius:2px}
 .card .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:4px;flex:1}
 .card h3{font-size:24px}
@@ -127,8 +127,10 @@ body.open .scrim{opacity:1;pointer-events:auto}body.open .drawer{transform:none}
 .x{width:44px;height:44px;background:none;border:1px solid var(--line);color:var(--ink);font-size:22px;border-radius:2px}
 #items{flex:1;overflow:auto;padding:8px 20px}
 .it{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
-.it .pic{width:64px;height:64px;background:#120c11;display:grid;place-items:center}
-.it .pic svg{width:80%;height:80%}
+.it .pic{width:64px;height:80px;background:#120c11;overflow:hidden}
+.it .pic img{width:100%;height:100%;object-fit:cover}
+.add:disabled{opacity:.6;cursor:default}.add:disabled:hover{background:transparent;color:var(--ink)}
+.soon{color:var(--mute);font-size:16px}
 .qty{display:flex;align-items:center;gap:6px;margin-top:4px}
 .qty button{width:32px;height:32px;background:none;border:1px solid var(--line);color:var(--ink);border-radius:2px}
 .empty{color:var(--mute);text-align:center;padding:40px 0}
@@ -152,7 +154,7 @@ body.open .scrim{opacity:1;pointer-events:auto}body.open .drawer{transform:none}
   <div class="wrap">
     <div>
       <h1>Metal Mortuary</h1>
-      <p class="lede">Gothic jewelry cast in sterling silver and blackened steel. Coffins, serpents, thorns and bones, made to be worn every day and buried with you.</p>
+      <p class="lede">Gothic crucifix necklaces and chokers in antique silver tones, finished with enamel crosses and blood-red drops. Made to be worn every day and buried with you.</p>
       <div class="cta"><a class="btn" href="#shop">Shop the crypt</a><a class="btn ghost" href="#collections">Browse collections</a></div>
     </div>
     <svg class="art" viewBox="0 0 500 500" role="img" aria-label="Illustration of an open silver coffin locket hanging beneath a crescent moon, with a skull ring and candles">
@@ -218,7 +220,7 @@ body.open .scrim{opacity:1;pointer-events:auto}body.open .drawer{transform:none}
 
 <section class="band" id="collections">
   <div class="wrap">
-    <div class="head"><h2>Collections</h2><p>Four lines, each named for something you'd find in an old cemetery.</p></div>
+    <div class="head"><h2>Collections</h2><p>Three lines of crucifix necklaces: a lone figure, a figure flanked by crosses, or three crosses in a row.</p></div>
     <div class="cols" id="cols"></div>
   </div>
 </section>
@@ -232,7 +234,7 @@ body.open .scrim{opacity:1;pointer-events:auto}body.open .drawer{transform:none}
       </select>
     </div>
     <div class="grid" id="grid"></div>
-    <p class="note">Product names, prices and details shown are sample content.</p>
+    <p class="note">Prices are coming soon.</p>
   </div>
 </section>
 
@@ -287,7 +289,7 @@ body.open .scrim{opacity:1;pointer-events:auto}body.open .drawer{transform:none}
 <footer class="band" style="padding-block:44px">
   <div class="wrap">
     <div><a class="logo" href="#top" style="font-size:26px">Metal Mortuary</a><p style="margin-top:10px">Gothic jewelry in silver and steel.</p></div>
-    <div><h4>Shop</h4><ul><li><a href="#shop">Rings</a></li><li><a href="#shop">Necklaces</a></li><li><a href="#shop">Earrings</a></li><li><a href="#shop">Chokers</a></li></ul></div>
+    <div><h4>Shop</h4><ul><li><a href="#shop">Sanguis</a></li><li><a href="#shop">Golgotha &amp; Vigil</a></li><li><a href="#shop">Trinity</a></li></ul></div>
     <div><h4>Help</h4><ul><li><a href="#care">Shipping</a></li><li><a href="#care">Returns</a></li><li><a href="#care">Ring sizing</a></li><li><a href="#care">Jewelry care</a></li></ul></div>
     <div><h4>Follow</h4><ul><li><a href="#top">Instagram</a></li><li><a href="#top">TikTok</a></li><li><a href="#top">Pinterest</a></li></ul></div>
     <div class="fine"><span>© 2026 Metal Mortuary</span><span>Rest in pieces.</span></div>
@@ -324,22 +326,29 @@ const art={
 };
 
 const cols=[
-  {n:'Ossuary',d:'Skulls & bones',a:'skull',f:'Rings'},
-  {n:'Nightwing',d:'Bats & ravens',a:'bat',f:'Earrings'},
-  {n:'Briar',d:'Thorns & serpents',a:'thorn',f:'Chokers'},
-  {n:'Requiem',d:'Coffins & crosses',a:'coffin',f:'Necklaces'}
+  {n:'Sanguis',d:'A single crucifix figure with a blood drop',img:'sanguis',f:'Sanguis'},
+  {n:'Golgotha & Vigil',d:'The figure flanked by two crosses',img:'golgotha-crimson',f:'Golgotha & Vigil'},
+  {n:'Trinity',d:'Three enamel crosses on heavy chain',img:'trinity-crimson',f:'Trinity'}
 ];
 const items=[
-  {id:'c1',n:'Coffin locket',t:'Necklaces',m:'Sterling silver, opens',p:118,a:'coffin',tag:'Bestseller'},
-  {id:'r1',n:'Memento ring',t:'Rings',m:'Oxidised silver skull',p:96,a:'skull'},
-  {id:'e1',n:'Nightwing drops',t:'Earrings',m:'Bat wings, garnet glass',p:74,a:'bat',tag:'New'},
-  {id:'r2',n:'Ouroboros band',t:'Rings',m:'Coiled serpent, ruby eye',p:88,a:'serpent'},
-  {id:'k1',n:'Briar choker',t:'Chokers',m:'Thorn chain, blood drop',p:132,a:'thorn'},
-  {id:'c2',n:'Raven skull pendant',t:'Necklaces',m:'Silver on 24" chain',p:104,a:'raven'},
-  {id:'c3',n:'Sanctum cross',t:'Necklaces',m:'Gothic cross, garnet',p:82,a:'cross'},
-  {id:'e2',n:'Wolf moon hoops',t:'Earrings',m:'Crescent & star',p:68,a:'moon',tag:'New'},
-  {id:'k2',n:'Widow web choker',t:'Chokers',m:'Velvet band, silver web',p:58,a:'spider'}
+  {id:'sanguis',n:'Sanguis',t:'Sanguis',m:'Crucifix figure on curb chain, red glass drop'},
+  {id:'sanguis-antique',n:'Sanguis Antique',t:'Sanguis',m:'Darkened antique finish, curb chain, red glass drop'},
+  {id:'sanguis-petite',n:'Sanguis Petite',t:'Sanguis',m:'Smaller figure on fine curb chain, red glass drop'},
+  {id:'golgotha-silver',n:'Golgotha Silver',t:'Golgotha & Vigil',m:'Figure with two sunburst crosses, cable chain'},
+  {id:'golgotha-noir',n:'Golgotha Noir',t:'Golgotha & Vigil',m:'Figure with two black sunburst crosses'},
+  {id:'golgotha-rust',n:'Golgotha Rust',t:'Golgotha & Vigil',m:'Figure with two rust-red sunburst crosses'},
+  {id:'golgotha-crimson',n:'Golgotha Crimson',t:'Golgotha & Vigil',m:'Figure with two red enamel sunburst crosses'},
+  {id:'vigil-noir',n:'Vigil Noir',t:'Golgotha & Vigil',m:'Figure with two black enamel flared crosses'},
+  {id:'vigil-crimson',n:'Vigil Crimson',t:'Golgotha & Vigil',m:'Figure with two red enamel crosses, knotted chain'},
+  {id:'trinity-bone',n:'Trinity Bone',t:'Trinity',m:'Three white enamel crosses, cable chain'},
+  {id:'trinity-ivory',n:'Trinity Ivory',t:'Trinity',m:'Three cream enamel flared crosses, knotted chain'},
+  {id:'trinity-crimson',n:'Trinity Crimson',t:'Trinity',m:'Three red enamel crosses, knotted chain'},
+  {id:'trinity-noir',n:'Trinity Noir',t:'Trinity',m:'Three black enamel crosses, bead-link chain'},
+  {id:'trinity-noir-flared',n:'Trinity Noir Flared',t:'Trinity',m:'Three black enamel flared crosses, knotted chain'},
+  {id:'trinity-ember',n:'Trinity Ember',t:'Trinity',m:'Two black crosses around one red, knotted chain'}
 ];
+const pic=i=>`<img src="images/${i.img||i.id}.webp" alt="${i.n} necklace on a black velvet bust" loading="lazy" width="720" height="960">`;
+const price=i=>i.p?fmt(i.p):'<span class="soon">Price soon</span>';
 const fmt=n=>'$'+n.toFixed(0);
 const $=i=>document.getElementById(i);
 
@@ -348,25 +357,25 @@ document.body.insertAdjacentHTML('beforeend',`<svg width="0" height="0" style="p
 let filter='All',sort='feat',bag={};
 try{bag=JSON.parse(localStorage.getItem('mm-bag'))||{}}catch(e){}
 
-$('cols').innerHTML=cols.map(c=>`<a class="col" href="#shop" data-f="${c.f}">${art[c.a]}<h3>${c.n}</h3><span>${c.d}</span></a>`).join('');
+$('cols').innerHTML=cols.map(c=>`<a class="col" href="#shop" data-f="${c.f}">${pic(c)}<h3>${c.n}</h3><span>${c.d}</span></a>`).join('');
 
-const types=['All','Rings','Necklaces','Earrings','Chokers'];
+const types=['All',...cols.map(c=>c.f)];
 $('filters').insertAdjacentHTML('afterbegin',types.map(t=>`<button type="button" data-t="${t}" aria-pressed="${t===filter}">${t}</button>`).join(''));
 
 function drawGrid(){
   let list=items.filter(i=>filter==='All'||i.t===filter);
   if(sort==='low')list=[...list].sort((a,b)=>a.p-b.p);
   if(sort==='high')list=[...list].sort((a,b)=>b.p-a.p);
-  $('grid').innerHTML=list.map(i=>`<article class="card"><div class="pic">${i.tag?`<span class="tag">${i.tag}</span>`:''}${art[i.a]}</div><div class="body"><h3>${i.n}</h3><div class="meta">${i.m}</div><div class="row"><span class="price">${fmt(i.p)}</span><button class="add" data-id="${i.id}">Add to bag</button></div></div></article>`).join('');
+  $('grid').innerHTML=list.map(i=>`<article class="card"><div class="pic">${pic(i)}</div><div class="body"><h3>${i.n}</h3><div class="meta">${i.m}</div><div class="row"><span class="price">${price(i)}</span>${i.p?`<button class="add" data-id="${i.id}">Add to bag</button>`:'<button class="add" disabled>Coming soon</button>'}</div></div></article>`).join('');
   document.querySelectorAll('#filters button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===filter));
 }
 function save(){try{localStorage.setItem('mm-bag',JSON.stringify(bag))}catch(e){}}
 function drawBag(){
-  const ids=Object.keys(bag).filter(k=>bag[k]>0&&items.find(i=>i.id===k));
+  const ids=Object.keys(bag).filter(k=>bag[k]>0&&items.find(i=>i.id===k&&i.p));
   const n=ids.reduce((s,k)=>s+bag[k],0);
   const sub=ids.reduce((s,k)=>s+bag[k]*items.find(i=>i.id===k).p,0);
   $('count').textContent=n;
-  $('items').innerHTML=ids.length?ids.map(k=>{const i=items.find(x=>x.id===k);return `<div class="it"><div class="pic">${art[i.a]}</div><div><div>${i.n}</div><div class="qty"><button data-q="${k}" data-d="-1" aria-label="One fewer">−</button><span>${bag[k]}</span><button data-q="${k}" data-d="1" aria-label="One more">+</button></div></div><div class="price">${fmt(i.p*bag[k])}</div></div>`}).join(''):'<p class="empty">Your bag is as empty as a fresh grave.</p>';
+  $('items').innerHTML=ids.length?ids.map(k=>{const i=items.find(x=>x.id===k);return `<div class="it"><div class="pic">${pic(i)}</div><div><div>${i.n}</div><div class="qty"><button data-q="${k}" data-d="-1" aria-label="One fewer">−</button><span>${bag[k]}</span><button data-q="${k}" data-d="1" aria-label="One more">+</button></div></div><div class="price">${fmt(i.p*bag[k])}</div></div>`}).join(''):'<p class="empty">Your bag is as empty as a fresh grave.</p>';
   $('sub').textContent=fmt(sub);
   $('ship').textContent=sub>=80?'Free shipping unlocked':`Add ${fmt(80-sub)} more for free shipping`;
   $('checkout').disabled=!ids.length;
