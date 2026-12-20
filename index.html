@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Metal Mortuary</title>
-<meta name="claude:search" content="A storefront website for Metal Mortuary, a goth jewelry brand selling crucifix necklaces and chokers with enamel crosses and blood-red drops. Visitors browse a four-column product grid, filter by collection, search, sort and open a bag drawer. Clean white streetwear-style shop with bold capital product names, a scrolling announcement bar with urgent last-chance, no-restock notices, and a blackletter logo. Like a modern online jewelry store or Shopify collection page.">
+<meta name="claude:search" content="A storefront website for Metal Mortuary, a goth jewelry brand selling crucifix necklaces and chokers with enamel crosses and blood-red drops. Visitors browse a four-column product grid, filter by collection, search, sort and open a bag drawer. Clean white streetwear-style shop with a centred logo, a full-width two-photo hero, collection tiles, bold capital product names, a scrolling announcement bar with urgent last-chance, no-restock notices, and a blackletter logo. Like a modern online jewelry store or Shopify collection page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Archivo:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -37,11 +37,11 @@ button{cursor:pointer}
 
 /* header */
 header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
-.top{display:flex;align-items:center;gap:20px;min-height:64px}
-.logo{font-family:"UnifrakturMaguntia",serif;font-size:30px;text-decoration:none;white-space:nowrap}
-.main{display:flex;gap:24px;margin-left:24px;font-weight:600;text-transform:uppercase;font-size:14px}
+.top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;min-height:76px}
+.logo{font-family:"UnifrakturMaguntia",serif;font-size:clamp(28px,4vw,40px);text-align:center;text-decoration:none;white-space:nowrap}
+.main{display:flex;gap:24px;font-weight:600;text-transform:uppercase;font-size:14px}
 .main a{text-decoration:none}.main a:hover{text-decoration:underline}
-.icons{margin-left:auto;display:flex;gap:4px;align-items:center}
+.icons{justify-self:end;display:flex;gap:4px;align-items:center}
 .ic{width:44px;height:44px;display:grid;place-items:center;background:none;border:0;border-radius:99px;position:relative}
 .ic:hover{background:var(--soft)}
 .ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8}
@@ -53,12 +53,13 @@ header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid 
 #searchRow{display:none;padding-bottom:12px}
 #searchRow.on{display:block}
 #q{width:100%;min-height:48px;padding:0 18px;border:1px solid var(--ink);border-radius:999px;background:#fff}
-@media(max-width:760px){.main{display:none}}
+@media(max-width:760px){.main{display:none}.top{grid-template-columns:1fr auto}.logo{text-align:left}}
+.pills{padding-top:4px}
 
 /* collection head */
-.chead{padding-block:36px 18px;display:grid;gap:8px}
+.chead{padding-block:8px 18px;display:grid;gap:8px}
 .chead p{color:var(--mute);max-width:46em;margin:0}
-.final{margin-top:14px;display:flex;gap:16px;align-items:center;padding:20px 24px;background:var(--red);color:#fff;border-radius:12px}
+.final{display:flex;gap:16px;align-items:center;justify-content:center;position:relative;z-index:1;padding-block:18px;background:var(--red);color:#fff;text-align:left}
 .final strong{display:block;font-size:clamp(22px,3vw,30px);font-weight:800;text-transform:uppercase;line-height:1.1;margin-bottom:4px}
 .final span{font-size:16px}
 .dot{flex:none;width:14px;height:14px;border-radius:99px;background:#fff;box-shadow:0 0 0 0 rgba(255,255,255,.7);animation:pulse 1.6s infinite}
@@ -81,21 +82,30 @@ header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid 
 .card:hover .qadd,.qadd:focus-visible{opacity:1;transform:none}
 .qadd:disabled{cursor:default}
 @media(hover:none){.qadd{opacity:1;transform:none}}
+.lab{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em;margin-bottom:-6px}
 .card h3{font-size:15px;font-weight:800;letter-spacing:0}
 .card .m{color:var(--mute);font-size:14px;line-height:1.4}
 .card .pr{font-size:14px;font-weight:600}
 .empty{grid-column:1/-1;text-align:center;color:var(--mute);padding:60px 0}
 
 /* category tiles */
-.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding-block:24px 64px}
-@media(max-width:700px){.tiles{grid-template-columns:1fr}}
-.tile{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:4/5;text-decoration:none;color:#fff;background:#111}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding-block:24px 56px}
+@media(max-width:900px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tile{position:relative;border-radius:4px;overflow:hidden;aspect-ratio:3/4;text-decoration:none;color:#fff;background:#111}
 .tile img{width:100%;height:100%;object-fit:cover;object-position:center 60%;transition:transform .5s}
 .tile:hover img{transform:scale(1.04)}
 .tile div{position:absolute;inset:auto 0 0 0;padding:22px;background:linear-gradient(transparent,rgba(0,0,0,.75))}
-.tile h3{font-size:24px}
+.tile h3{font-size:clamp(17px,2vw,22px)}
 .tile span{font-size:14px;opacity:.85}
-.sec-h{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:48px}
+.sec-h{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;padding-top:56px}
+.hero{position:relative;display:grid;grid-template-columns:1fr 1fr;background:#000;height:min(82vh,760px);min-height:520px;grid-template-rows:100%;overflow:hidden}
+.hero img{width:100%;height:100%;object-fit:cover;object-position:center 60%}
+.hcopy{position:absolute;inset:auto 0 0 0;padding:clamp(24px,5vw,64px) max(4vw,16px);color:#fff;text-align:center;background:linear-gradient(transparent,rgba(0,0,0,.8))}
+.hcopy h1{font-size:clamp(36px,6vw,72px)}
+.hcopy p{margin:10px auto 22px;font-size:18px;color:#e6e6e6}
+.hcopy .btn{background:#fff;color:var(--ink);border-color:#fff}
+.hcopy .btn:hover{background:var(--red);border-color:var(--red);color:#fff}
+@media(max-width:700px){.hero{height:auto;min-height:0;grid-template-rows:auto;grid-template-columns:1fr 1fr}.tile span{display:none}.tile div{padding:14px}.hero img{aspect-ratio:3/4;height:auto}.hcopy{position:static;grid-column:1/-1;background:#000}}
 
 /* faq + join */
 .faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:5vw;border-top:1px solid var(--line);padding-block:56px}
@@ -149,26 +159,43 @@ body.open .scrim{opacity:1;pointer-events:auto}body.open .drawer{transform:none}
 <header class="pad">
   <div class="wrap">
     <div class="top">
-      <a class="logo" href="#top">Metal Mortuary</a>
       <nav class="main" aria-label="Main"><a href="#shop">Shop all</a><a href="#collections">Collections</a><a href="#care">Care &amp; FAQ</a></nav>
+      <a class="logo" href="#top">Metal Mortuary</a>
       <div class="icons">
         <button class="ic" id="sBtn" aria-label="Search" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
         <button class="ic" id="bagBtn" aria-label="Open bag"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6Z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><b id="count">0</b></button>
       </div>
     </div>
     <div id="searchRow"><input id="q" type="search" placeholder="Search necklaces" aria-label="Search products"></div>
-    <div class="pills" id="pills" role="group" aria-label="Filter by collection"></div>
   </div>
 </header>
 
 <main id="top">
+<section class="hero">
+  <img src="images/trinity-crimson.webp" alt="Trinity Crimson necklace with three red enamel crosses">
+  <img src="images/golgotha-crimson.webp" alt="Golgotha Crimson necklace with a crucifix figure and two red crosses">
+  <div class="hcopy">
+    <h1>The final collection</h1>
+    <p>The last of our crucifix necklaces. No restocks, ever.</p>
+    <a class="btn" href="#shop">Shop now</a>
+  </div>
+</section>
+<div class="final pad"><span class="dot" aria-hidden="true"></span><div><strong>Last chance. No restocks.</strong><span>This is the last of our inventory. When a piece sells out, it is gone forever.</span></div></div>
+
+<section class="pad" id="collections">
+  <div class="wrap">
+    <div class="sec-h"><h2>Shop by collection</h2></div>
+    <div class="tiles" id="tiles"></div>
+  </div>
+</section>
+
 <section class="pad" id="shop">
   <div class="wrap">
     <div class="chead">
-      <h1 id="ctitle">Shop all</h1>
+      <h2 id="ctitle">Shop all</h2>
       <p>Crucifix necklaces and chokers in antique silver tones, with enamel crosses and blood-red drops.</p>
-      <div class="final"><span class="dot" aria-hidden="true"></span><div><strong>Last chance. No restocks.</strong><span>This is the last of our inventory. When a piece sells out, it is gone forever. Do not wait on the one you want.</span></div></div>
     </div>
+    <div class="pills" id="pills" role="group" aria-label="Filter by collection"></div>
     <div class="tools">
       <span id="cnt"></span>
       <label class="sortw" for="sort">Sort
@@ -176,13 +203,6 @@ body.open .scrim{opacity:1;pointer-events:auto}body.open .drawer{transform:none}
       </label>
     </div>
     <div class="grid" id="grid"></div>
-  </div>
-</section>
-
-<section class="pad" id="collections">
-  <div class="wrap">
-    <div class="sec-h"><h2>Shop by collection</h2></div>
-    <div class="tiles" id="tiles"></div>
   </div>
 </section>
 
@@ -231,6 +251,7 @@ body.open .scrim{opacity:1;pointer-events:auto}body.open .drawer{transform:none}
 <script>
 {
 const cols=[
+  {n:'Shop all',d:'Every piece in the final collection',img:'trinity-noir',f:'All'},
   {n:'Sanguis',d:'A single crucifix figure with a blood drop',img:'sanguis',f:'Sanguis'},
   {n:'Golgotha & Vigil',d:'The figure flanked by two crosses',img:'golgotha-crimson',f:'Golgotha & Vigil'},
   {n:'Trinity',d:'Three enamel crosses on heavy chain',img:'trinity-crimson',f:'Trinity'}
@@ -271,7 +292,7 @@ $('mq').innerHTML=[...ann,...ann].map(a=>`<span>${esc(a)}</span>`).join('');
 let filter='All',sort='feat',q='',bag={};
 try{bag=JSON.parse(localStorage.getItem('mm-bag'))||{}}catch(e){}
 
-const types=['All',...cols.map(c=>c.f)];
+const types=['All',...cols.filter(c=>c.f!=='All').map(c=>c.f)];
 $('pills').innerHTML=types.map(t=>`<button type="button" data-t="${esc(t)}" aria-pressed="false">${t==='All'?'Shop all':esc(t)}</button>`).join('');
 $('tiles').innerHTML=cols.map(c=>`<a class="tile" href="#shop" data-f="${esc(c.f)}">${pic(c)}<div><h3>${esc(c.n)}</h3><span>${esc(c.d)}</span></div></a>`).join('');
 $('fshop').innerHTML=types.map(t=>`<li><a href="#shop" data-f="${esc(t)}">${t==='All'?'Shop all':esc(t)}</a></li>`).join('');
@@ -281,7 +302,7 @@ function drawGrid(){
   let list=items.filter(i=>(filter==='All'||i.t===filter)&&(!q||(i.n+' '+i.m).toLowerCase().includes(q)));
   if(sort==='az')list=[...list].sort((a,b)=>a.n.localeCompare(b.n));
   if(sort==='za')list=[...list].sort((a,b)=>b.n.localeCompare(a.n));
-  $('grid').innerHTML=list.length?list.map(i=>`<article class="card"><div class="pic">${pic(i)}<span class="badge">Last chance</span>${i.p?`<button class="qadd" data-id="${esc(i.id)}">Get it before it is gone</button>`:'<button class="qadd" disabled>Price soon</button>'}</div><h3>${esc(i.n)}</h3><div class="m">${esc(i.m)}</div><div class="pr">${i.p?fmt(i.p):'Price soon'}</div></article>`).join(''):'<p class="empty">No pieces match your search.</p>';
+  $('grid').innerHTML=list.length?list.map(i=>`<article class="card"><div class="pic">${pic(i)}<span class="badge">Last chance</span>${i.p?`<button class="qadd" data-id="${esc(i.id)}">Get it before it is gone</button>`:'<button class="qadd" disabled>Price soon</button>'}</div><div class="lab">${esc(i.t)}</div><h3>${esc(i.n)}</h3><div class="m">${esc(i.m)}</div><div class="pr">${i.p?fmt(i.p):'Price soon'}</div></article>`).join(''):'<p class="empty">No pieces match your search.</p>';
   $('cnt').textContent=list.length+(list.length===1?' product':' products');
   $('ctitle').textContent=filter==='All'?'Shop all':filter;
   document.querySelectorAll('#pills button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===filter));
