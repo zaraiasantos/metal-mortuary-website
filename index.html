@@ -97,6 +97,9 @@ header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid 
 .card h3{font-size:15px;font-weight:800;letter-spacing:0}
 .card .m{color:var(--mute);font-size:14px;line-height:1.4}
 .card .pr{font-size:14px;font-weight:600}
+.stk{font-size:13px;color:var(--mute);margin-top:-6px}
+.stk.low{color:var(--red);font-weight:700}
+.badge.best{background:#fff;color:var(--ink)}
 .empty{grid-column:1/-1;text-align:center;color:var(--mute);padding:60px 0}
 
 /* category tiles */
@@ -233,7 +236,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 
 <dialog id="thanks" aria-labelledby="thxH">
   <h2 id="thxH">Thank you for your order</h2>
-  <p>Your payment went through. Keep an eye on your inbox for your receipt.</p>
+  <p>Your payment went through. Orders are sent out within 1–3 days, and delivery takes 5–7 days. Keep an eye on your inbox for your receipt.</p>
   <button class="btn" id="thxClose" type="button">Keep browsing</button>
 </dialog>
 
@@ -245,7 +248,8 @@ const cols=[
   {n:'Golgotha & Vigil',d:'The figure flanked by two crosses',img:'golgotha-crimson',f:'Golgotha & Vigil'},
   {n:'Trinity',d:'Three enamel crosses on heavy chain',img:'trinity-crimson',f:'Trinity'}
 ];
-// Each piece: p = price in dollars, link = its Stripe payment link, sold = true once it sells out.
+// Each piece: p = price in dollars, link = its Stripe payment link, sold = true once it sells out,
+// stock = how many are really left (3 or fewer shows "Only N left"; 0 means sold out), best = true for a real best seller.
 // A piece shows "Buy now" only when it has both a price and a link and is not sold out.
 const items=[
   {id:'sanguis',n:'Sanguis',t:'Sanguis',m:'Crucifix figure on curb chain, red glass drop'},
@@ -268,7 +272,7 @@ const faqs=[
   ['Will you restock?','No. This is the last of our inventory and we will not be restocking. When a piece sells out, it will not come back.'],
   ['How do I clean my silver?','Rub gently with the polishing cloth included in your box. Avoid silver dip on oxidised pieces: it strips the dark finish from the recesses.'],
   ['Can I wear it in the shower?','Take it off for showers, swimming and the gym. Chlorine, salt water and sweat speed up tarnish.'],
-  ['How long does shipping take?','Orders ship within 2 to 4 business days. Shipping is free on orders over $80.'],
+  ['How long does shipping take?','Orders are sent out within 1–3 days, and delivery takes 5–7 days.'],
   ['What is your return policy?','Return unworn pieces in their original box within 30 days for a full refund. Custom and engraved pieces are final sale.'],
   ['Is it safe for sensitive skin?','Our silver is nickel-free. If you react to most metals, check each listing for the exact materials.']
 ];
@@ -276,11 +280,13 @@ const $=i=>document.getElementById(i);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>'$'+(n%1?n.toFixed(2):n.toFixed(0));
 const pic=i=>`<img src="images/${i.img||i.id}.webp" alt="${esc(i.n)} necklace on a black velvet bust" loading="lazy" width="720" height="960">`;
-const ann=['Last chance: final stock','No restocks, ever','When it is gone, it is gone for good','Get yours before it sells out'];
+const ann=['Last chance: final stock','No restocks, ever','Ships within 1–3 days','When it is gone, it is gone for good','Get yours before it sells out'];
 $('mq').innerHTML=[...ann,...ann].map(a=>`<span>${esc(a)}</span>`).join('');
 
 let filter='All',sort='feat',q='';
-const buyable=i=>!i.sold&&i.p&&i.link;
+const gone=i=>i.sold||i.stock===0;
+const buyable=i=>!gone(i)&&i.p&&i.link;
+const stockLine=i=>gone(i)||!(i.stock>0)?'':i.stock<=3?`<div class="stk low">Only ${i.stock} left</div>`:`<div class="stk">${i.stock} in stock</div>`;
 
 const types=['All',...cols.filter(c=>c.f!=='All').map(c=>c.f)];
 $('pills').innerHTML=types.map(t=>`<button type="button" data-t="${esc(t)}" aria-pressed="false">${t==='All'?'Shop all':esc(t)}</button>`).join('');
@@ -292,7 +298,7 @@ function drawGrid(){
   let list=items.filter(i=>(filter==='All'||i.t===filter)&&(!q||(i.n+' '+i.m).toLowerCase().includes(q)));
   if(sort==='az')list=[...list].sort((a,b)=>a.n.localeCompare(b.n));
   if(sort==='za')list=[...list].sort((a,b)=>b.n.localeCompare(a.n));
-  $('grid').innerHTML=list.length?list.map(i=>`<article class="card${i.sold?' sold':''}"><div class="pic">${pic(i)}<span class="badge${i.sold?' sold':''}">${i.sold?'Sold out':'Last chance'}</span>${buyable(i)?`<a class="qadd" href="${esc(i.link)}" rel="noopener">Buy now</a>`:''}</div><div class="lab">${esc(i.t)}</div><h3>${esc(i.n)}</h3><div class="m">${esc(i.m)}</div><div class="pr">${i.sold?'Sold out':i.p?fmt(i.p):'Price soon'}</div></article>`).join(''):'<p class="empty">No pieces match your search.</p>';
+  $('grid').innerHTML=list.length?list.map(i=>`<article class="card${gone(i)?' sold':''}"><div class="pic">${pic(i)}<span class="badge${gone(i)?' sold':i.best?' best':''}">${gone(i)?'Sold out':i.best?'Best seller':'Last chance'}</span>${buyable(i)?`<a class="qadd" href="${esc(i.link)}" rel="noopener">Buy now</a>`:''}</div><div class="lab">${esc(i.t)}</div><h3>${esc(i.n)}</h3><div class="m">${esc(i.m)}</div><div class="pr">${gone(i)?'Sold out':i.p?fmt(i.p):'Price soon'}</div>${stockLine(i)}</article>`).join(''):'<p class="empty">No pieces match your search.</p>';
   $('cnt').textContent=list.length+(list.length===1?' product':' products');
   $('ctitle').textContent=filter==='All'?'Shop all':filter;
   document.querySelectorAll('#pills button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===filter));
