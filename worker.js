@@ -70,6 +70,8 @@ async function checkout(request, env) {
   const origin = new URL(request.url).origin;
   const cur = String(cat.currency || 'usd').toLowerCase();
   const rate = 'shipping_options[0][shipping_rate_data]';
+  const label = cat.shipping.label || 'Shipping';
+  const free = shipsFree(cat, lines.reduce((t, l) => t + l.n, 0));
   const form = [
     ['mode', 'payment'],
     ['success_url', `${origin}/#thanks`],
@@ -78,8 +80,8 @@ async function checkout(request, env) {
     ['metadata[store]', STORE],
     ['metadata[items]', lines.map((l) => `${l.p.id}:${l.n}`).join(',')],
     [`${rate}[type]`, 'fixed_amount'],
-    [`${rate}[display_name]`, cat.shipping.label || 'Shipping'],
-    [`${rate}[fixed_amount][amount]`, String(Math.round(cat.shipping.amount * 100))],
+    [`${rate}[display_name]`, free ? `Free ${label}` : label],
+    [`${rate}[fixed_amount][amount]`, free ? '0' : String(Math.round(cat.shipping.amount * 100))],
     [`${rate}[fixed_amount][currency]`, cur],
   ];
   // Stripe Tax: works out and adds US sales tax from the shipping address. Prices are before tax.
@@ -100,6 +102,13 @@ async function checkout(request, env) {
   });
   const session = await stripe(env, 'POST', 'checkout/sessions', form);
   return json({ url: session.url });
+}
+
+// Free shipping: "freeFromPieces" in products.json's "shipping", for example 3 for free shipping on 3 or more pieces.
+// It has to be a whole number from 2 up; leave it out for none. index.html reads the same setting for the bag.
+function shipsFree(cat, pieces) {
+  const from = cat.shipping && cat.shipping.freeFromPieces;
+  return Number.isInteger(from) && from > 1 && pieces >= from;
 }
 
 // The promotion: "promo" in products.json, {"percentOff": 30} for buy 1, get 1 30% off. Anything else means none.

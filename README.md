@@ -14,7 +14,7 @@ Everything about the pieces lives in `products.json`, one piece per line:
 - `"sold": true`: marks a piece sold out by hand, for example if one gets damaged.
 - `pairs`: the two pieces, by `id`, suggested under "Pair it with", below the Add to bag button in this piece's larger view. Each is a piece in a matching color from another collection. If one of them is sold out or already in the bag, the site suggests another piece in stock, from a collection not shown yet where it can. The bag uses the same lists for its one suggestion, under "Complete the look": the first piece from the pairs of the pieces in the bag, starting with the one added last.
 
-Shipping is set at the top of the file: `amount` is the flat charge per order and `countries` lists two-letter country codes (`"US"`).
+Shipping is set at the top of the file: `amount` is the flat charge per order and `countries` lists two-letter country codes (`"US"`). `freeFromPieces` gives free shipping to orders with at least that many pieces: `3` means 3 or more pieces ship free. It has to be a whole number from 2 up. To end free shipping, delete `"freeFromPieces": 3, ` from that line. See "Promotions" below.
 
 Sales tax is the `automaticTax` setting at the top of the file. Leave it `false` until Stripe Tax is set up in Stripe (Settings, then Tax, with at least one registration), because checkout fails if it is on before that. Once it is `true`, Stripe adds sales tax on top of the prices and shipping, based on the customer's address, in the places you are registered.
 
@@ -47,7 +47,7 @@ Each photo is named after its number in the shoot (`METAL_MORTUARY_70.jpg` becom
 ## How checkout works
 
 - Customers fill a bag on the site and press Checkout. The bag is kept in their browser.
-- `worker.js` runs on Cloudflare as a Worker, with its settings in `wrangler.jsonc`. It checks stock and opens a Stripe Checkout page with the pieces (less any promotion), the $6 shipping, a US shipping address form and the `checkoutNote` line. Cloudflare serves the page and photos by itself.
+- `worker.js` runs on Cloudflare as a Worker, with its settings in `wrangler.jsonc`. It checks stock and opens a Stripe Checkout page with the pieces (less any promotion), the $6 shipping (free for 3 or more pieces), a US shipping address form and the `checkoutNote` line. Cloudflare serves the page and photos by itself.
 - Stock left is `stock` minus the pieces in paid and still-open checkouts. An unpaid checkout holds its pieces for about 30 minutes, then releases them.
 - After paying, Stripe sends the customer back to the site, which shows a thank-you message and empties the bag.
 - The old GitHub Pages address sends visitors on to the Cloudflare address.
@@ -69,6 +69,8 @@ The promotion is the `promo` setting at the top of `products.json`. `{"percentOf
 While it's on, the site says so in the top bar, under the Add to bag button and in the FAQ. The bag shows what it saves, or how to get it, and its "Complete the look" piece shows its lower price when adding it would get the discount. At checkout, `worker.js` gives each discounted piece its own line at the lower price, named for example "Sanguis (30% off)", so Stripe's page and the receipt show the discount. Sales tax is worked out on the lower price. `index.html` and `worker.js` work out the discount the same way, so change both if the rule itself ever changes.
 
 The terms of sale describe promotions in general, so they don't need changing when the promotion does. If someone returns some of the pieces from an order that got the promotion, refund the difference between what they paid for the pieces and what the pieces they keep cost with the promotion. For two $25 pieces with one returned, that's $17.50.
+
+Free shipping is the `freeFromPieces` setting in `shipping`, also at the top of `products.json`. While it's on, the site says so in the top bar, under the Add to bag button and in the FAQ, and the bag says how many more pieces get it, or that the shipping is free. At checkout, Stripe's page shows the shipping as "Free US shipping" at $0. `index.html` and `worker.js` both read the setting, so they always agree. If someone returns pieces from an order that shipped free, refund it the same way as any other order: the shipping isn't taken off the refund.
 
 ## One-time setup
 

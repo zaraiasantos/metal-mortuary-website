@@ -1,6 +1,6 @@
 {
   "currency": "usd",
-  "shipping": {"amount": 6, "countries": ["US"], "label": "US shipping"},
+  "shipping": {"amount": 6, "freeFromPieces": 3, "countries": ["US"], "label": "US shipping"},
   "automaticTax": true,
   "checkoutNote": "Your order comes with a free pair of earrings.",
   "promo": {"percentOff": 30},

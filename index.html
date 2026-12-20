@@ -182,6 +182,9 @@ html:has(#menu[open]){overflow:hidden}
 .tot small{color:var(--mute);font-size:13px}
 .tot .gift{color:var(--ink);font-weight:600}
 .tot .promo{color:var(--red);font-weight:700}
+/* The empty checkout message takes no room until it has something to say. */
+.tot #cmsg:empty{margin-top:-10px}
+@media(max-width:480px){.tot{gap:8px;padding-top:14px}.tot #cmsg:empty{margin-top:-8px}}
 #cmsg{color:var(--red);font-weight:600}
 .btn:disabled{opacity:.45;cursor:default}
 #thanks{border:0;border-radius:16px;padding:32px 28px;max-width:min(440px,calc(100% - 32px));text-align:center;color:var(--ink)}
@@ -219,7 +222,7 @@ html:has(#zoom[open]),html:has(#look[open]){overflow:hidden}
 .zpv small{display:block;margin-top:2px;font-size:13px;color:var(--mute)}
 .zpv em{font-style:normal;font-weight:700;color:var(--red)}
 .zpv .now{font-weight:700;color:var(--red)}
-.zinfo .zpromo{margin:-2px 0 0;text-align:center;font-size:13px;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:.06em}
+.zinfo .zpromo{margin:-2px 0 0;text-align:center;font-size:13px;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:.06em;line-height:1.6;white-space:pre-line}
 .zpv:hover b{text-decoration:underline}
 .zpa{flex:none;min-width:82px;min-height:40px;padding:0 16px;border:1px solid var(--ink);border-radius:999px;background:#fff;font-size:12px;font-weight:700;text-transform:uppercase}
 .zpa:hover{background:var(--red);border-color:var(--red);color:#fff}
@@ -430,7 +433,7 @@ const pic=i=>`<img src="images/${i.img||i.id}.webp" alt="${esc(i.n)} necklace on
 const ann=['Last chance: final stock','A free pair of earrings with every order','No restocks, ever','Ships within 1–3 days','When it is gone, it is gone for good','Get yours before it sells out'];
 
 // Products, prices and starting stock live in products.json, shared with the checkout code.
-let items=[],gallery=[],ship=null,tax=false,promo=0,left={},ready=false,filter='All',sort='feat',q='',bag={};
+let items=[],gallery=[],ship=null,tax=false,promo=0,freeN=0,left={},ready=false,filter='All',sort='feat',q='',bag={};
 // Photo names become file paths (images/worn/NAME.webp), so only plain names are accepted.
 const safe=v=>typeof v==='string'&&/^[\w-]+$/.test(v)?v:'';
 try{bag=JSON.parse(localStorage.getItem('mm-bag'))||{}}catch(e){}
@@ -448,13 +451,18 @@ $('fshop').innerHTML=types.map(t=>`<li><a href="#shop" data-f="${esc(t)}">${t===
 $('mCols').innerHTML=types.filter(t=>t!=='All').map(t=>`<li><a href="#shop" data-f="${esc(t)}">${esc(t)}</a></li>`).join('');
 // The promotion: "promo" in products.json, {"percentOff": 30} for buy 1, get 1 30% off. While it is on, the top bar,
 // the FAQ, the larger view and the bag mention it, and worker.js takes the discount off at checkout.
+// Free shipping: "freeFromPieces" in products.json's "shipping", for example 3 for free shipping on 3 or more pieces.
+// The top bar, the FAQ, the larger view and the bag mention it, and worker.js takes the shipping off at checkout.
 const deal=()=>`Buy 1, get 1 ${promo}% off`;
 function drawText(){
-  const a=promo?[deal(),...ann]:ann;
+  const a=[...(promo?[deal()]:[]),...(freeN?[`Free shipping on ${freeN} or more pieces`]:[]),...ann];
   $('mq').innerHTML=[...a,...a].map(x=>`<span>${esc(x)}</span>`).join('');
   $('mq').style.animationDuration=`${Math.round(28*a.length/ann.length)}s`;
-  const f=[...faqs];
-  if(promo)f.splice(2,0,['Are there any deals right now?',`Yes: buy 1, get 1 ${promo}% off. For every two pieces in your bag, one of them is ${promo}% off, and it comes off automatically at checkout, with no code needed. If you return one piece of a pair, we refund the discounted price.`]);
+  const f=faqs.map(([s,b])=>[s,freeN&&s.startsWith('How much is shipping')?b.replace('per order.',`per order, and free when you order ${freeN} or more pieces.`):b]);
+  const dl=[];
+  if(promo)dl.push(`Yes: buy 1, get 1 ${promo}% off. For every two pieces in your bag, one of them is ${promo}% off, and it comes off automatically at checkout, with no code needed. If you return one piece of a pair, we refund the discounted price.`);
+  if(freeN)dl.push(promo?`Shipping is also free when you order ${freeN} or more pieces.`:`Yes: shipping is free when you order ${freeN} or more pieces.`);
+  if(dl.length)f.splice(2,0,['Are there any deals right now?',dl.join(' ')]);
   $('faqs').innerHTML=f.map(([s,b])=>`<details><summary>${esc(s)}</summary><p>${esc(b)}</p></details>`).join('');
 }
 drawText();
@@ -492,10 +500,16 @@ function drawBag(){
   const pick=ids.length?bagPick(ids):null;
   if(pick)$('lines').insertAdjacentHTML('beforeend',`<section class="zpair bpair" aria-labelledby="bPairH"><h4 id="bPairH">Complete the look</h4><ul>${pairRow(pick,costC({...bag,[pick.id]:1})-pay)}</ul></section>`);
   $('sub').textContent=fmt(pay/100);
-  // The promotion under the subtotal: what it saves, or how to get it.
-  const pn=!promo||!n?'':cut?`You save ${fmt(cut/100)} with buy 1, get 1 ${promo}% off.${n%2?` Add one more piece and get another ${promo}% off.`:''}`:`Add one more piece and get one ${promo}% off.`;
+  // Under the subtotal, in red: what the deals give this bag, then what one more piece would get.
+  const fs=freeN>0&&n>=freeN,us=ship&&String(ship.countries)==='US'?' within the US':'';
+  const sv=cut?`You save ${fmt(cut/100)} with buy 1, get 1 ${promo}% off`:'';
+  const has=sv&&fs?`${sv}, and your shipping is free.`:sv?sv+'.':fs?'Your shipping is free.':'';
+  const fn=n>0&&!(promo&&n%2)&&freeN>0&&n<freeN;
+  const nx=promo&&n%2?`Add one more piece and get ${n>1?'another':'one'} ${promo}% off.`:fn?`Add ${freeN-n>1?`${freeN-n} more pieces`:'one more piece'} for free shipping.`:'';
+  const pn=n?[has,nx].filter(Boolean).join(' '):'';
   $('promoNote').textContent=pn;$('promoNote').hidden=!pn;
-  $('shipNote').textContent=ship&&Number.isFinite(ship.amount)?(ship.amount?`Plus ${fmt(ship.amount)} flat shipping${String(ship.countries)==='US'?' within the US':''}, added at checkout.`:'Free shipping.')+(tax?' Sales tax is worked out at checkout.':''):'';
+  // The shipping line, in grey. It gives the free shipping rule unless the red line already does.
+  $('shipNote').textContent=ship&&Number.isFinite(ship.amount)?(!ship.amount||fs?`Free shipping${us}.`:`Plus ${fmt(ship.amount)} flat shipping${us}, added at checkout.${freeN&&!fn?` Free shipping on ${freeN} or more pieces.`:''}`)+(tax?' Sales tax is worked out at checkout.':''):'';
   $('checkout').disabled=!ids.length;
 }
 function openBag(o){document.body.classList.toggle('open',o);$('drawer').inert=!o;$('cmsg').textContent=$('bMsg').textContent='';if(o)$('close').focus();else $('bagBtn').focus()}
@@ -505,7 +519,8 @@ async function load(){
     if(!r.ok)throw new Error(r.status);
     const d=await r.json();
     ship=d.shipping||null;tax=d.automaticTax===true;
-    const pc=d.promo&&d.promo.percentOff;promo=typeof pc==='number'&&pc>0&&pc<100?pc:0;if(promo)drawText();
+    const fp=ship&&ship.freeFromPieces;freeN=Number.isInteger(fp)&&fp>1?fp:0;
+    const pc=d.promo&&d.promo.percentOff;promo=typeof pc==='number'&&pc>0&&pc<100?pc:0;if(promo||freeN)drawText();
     items=d.products.map(x=>({id:x.id,n:x.name,t:x.collection,m:x.desc,p:x.price,stock:x.stock,best:x.best,sold:x.sold,w:safe(x.worn),pairs:Array.isArray(x.pairs)?x.pairs.filter(v=>typeof v==='string'):[]}));
     gallery=(Array.isArray(d.gallery)?d.gallery:[]).filter(g=>g&&safe(g.photo));
   }catch(e){$('grid').innerHTML='<p class="empty">The collection could not load. Please refresh the page.</p>';return}
@@ -555,7 +570,8 @@ function openZoom(id,worn){
   $('zCol').textContent=i.t;$('zName').textContent=i.n;$('zDesc').textContent=i.m;
   $('zPrice').textContent=gone(i)?'Sold out':i.p?fmt(i.p):'Price soon';
   $('zStock').innerHTML=stockLine(i);$('zAdd').hidden=!canBuy(i);
-  $('zPromo').textContent=promo?deal():'';$('zPromo').hidden=!(promo&&canBuy(i));
+  const zl=[promo?deal():'',freeN?`Free shipping on ${freeN}+ pieces`:''].filter(Boolean);
+  $('zPromo').textContent=zl.join('\n');$('zPromo').hidden=!(zl.length&&canBuy(i));
   drawPairs(i);$('zMsg').textContent='';
   try{zoom.showModal()}catch(e){zoom.setAttribute('open','')}
 }
