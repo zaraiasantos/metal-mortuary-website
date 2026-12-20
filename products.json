@@ -19,14 +19,5 @@
     {"id": "trinity-noir-flared", "name": "Trinity Noir Flared", "collection": "Trinity", "desc": "Three black enamel flared crosses, knotted chain", "price": 25, "stock": 2},
     {"id": "trinity-ember", "name": "Trinity Ember", "collection": "Trinity", "desc": "Two black crosses around one red, knotted chain", "price": 25, "stock": 10}
   ],
-  "gallery": [
-    {"photo": "070", "collection": "Trinity", "alt": "Model with platinum hair and a studded choker wearing three black crucifixes on a chain"},
-    {"photo": "358", "collection": "Sanguis", "alt": "Model with red hair wearing a crucifix figure necklace with a red drop"},
-    {"photo": "460", "collection": "Trinity", "alt": "Model with orange hair wearing three crucifixes under a heavy chain choker"},
-    {"photo": "068", "collection": "Trinity", "alt": "Close-up of three black crucifixes on a chain, worn with black lace gloves"},
-    {"photo": "040", "collection": "Trinity", "alt": "Model in black latex gloves dangling a crucifix on a chain over their face"},
-    {"photo": "445", "collection": "Trinity", "alt": "Model with orange hair wearing three crucifixes, a friend resting on their shoulder"},
-    {"photo": "360", "collection": "Sanguis", "alt": "Close-up of a crucifix figure necklace with a red drop, worn over a chest tattoo"},
-    {"photo": "056", "collection": "Trinity", "alt": "Model with platinum hair and lace gloves wearing three black crucifixes"}
-  ]
+  "gallery": []
 }

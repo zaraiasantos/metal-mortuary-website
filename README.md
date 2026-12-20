@@ -23,9 +23,11 @@ If you refund an order and the piece comes back to you, raise that piece's `stoc
 
 ## Photos of the pieces being worn
 
-These come from the shoot in the METAL MORTUARY folder in Dropbox. Each one is named after its photo number (`METAL_MORTUARY_70.jpg` becomes `070`) and is saved twice, cropped to 3:4: `images/worn/070.webp` at 1080×1440 for the large view and `images/worn/070-sm.webp` at 720×960 for the small tiles.
+The site can show these in two places. Both are switched off for now: the `gallery` list in `products.json` is empty and no piece has `worn` set.
 
-- **Worn by the coven** (the homepage gallery): the `gallery` list at the bottom of `products.json`. Each entry has the `photo` number, the `collection` its Shop button filters to (`Sanguis`, `Golgotha & Vigil` or `Trinity`), and `alt`, a short description of the photo for people using screen readers. Order the list the way the photos should appear. Remove the list to hide the section.
+Each photo is named after its number in the shoot (`METAL_MORTUARY_70.jpg` becomes `070`) and is saved twice, cropped to 3:4: `images/worn/070.webp` at 1080×1440 for the large view and `images/worn/070-sm.webp` at 720×960 for the small tiles.
+
+- **Worn by the coven** (the homepage gallery): the `gallery` list at the bottom of `products.json`. Each entry has the `photo` number, the `collection` its Shop button filters to (`Sanguis`, `Golgotha & Vigil` or `Trinity`), and `alt`, a short description of the photo for people using screen readers. Order the list the way the photos should appear. The section, and its Lookbook link in the menu, only show while the list has photos in it.
 - **Second photo on a piece**: add `"worn": "070"` to that piece in `products.json`. Its card then switches to that photo when someone hovers over it, its larger view gets a thumbnail for it, and the gallery photo with the same number links straight to that piece. Only do this when the photo shows exactly that piece, chain included.
 
 ## How checkout works
