@@ -141,6 +141,7 @@ details p{color:var(--mute);margin:10px 0 0}
 .join .btn{background:#fff;color:var(--ink);border-color:#fff}
 .join .btn:hover{background:var(--red);border-color:var(--red);color:#fff}
 #msg{min-height:1.5em;margin-top:14px;color:#ddd}
+#msg a{color:#fff;text-decoration:underline}
 
 footer{padding-block:48px 28px;font-size:14px;color:var(--mute)}
 footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:28px}
@@ -250,8 +251,8 @@ body.open .scrim{opacity:1;pointer-events:auto}body.open .drawer{transform:none}
     <div class="cols">
       <div><a class="logo" href="#top" style="color:var(--ink)">Metal Mortuary</a><p style="margin-top:10px">Gothic crucifix jewelry.</p></div>
       <div><h4>Shop</h4><ul id="fshop"></ul></div>
-      <div><h4>Help</h4><ul><li><a href="#care">Shipping</a></li><li><a href="#care">Returns</a></li><li><a href="#care">Jewelry care</a></li></ul></div>
-      <div><h4>Follow</h4><ul><li><a href="#top">Instagram</a></li><li><a href="#top">TikTok</a></li><li><a href="#top">Pinterest</a></li></ul></div>
+      <div><h4>Help</h4><ul><li><a href="#care">Shipping</a></li><li><a href="#care">Returns</a></li><li><a href="#care">Jewelry care</a></li><li><a href="mailto:shopmetalmortuary@gmail.com">Contact us</a></li></ul></div>
+      <div><h4>Follow</h4><ul><li><a href="https://www.instagram.com/shopmetalmortuary/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.tiktok.com/@shopmetalmortuary" target="_blank" rel="noopener">TikTok</a></li></ul></div>
     </div>
     <div class="fine"><span>© 2026 Metal Mortuary</span><span>Rest in pieces.</span></div>
   </div>
@@ -290,7 +291,7 @@ const faqs=[
   ['Can I wear it in the shower?','Take it off for showers, swimming and the gym to keep the colors and finish looking their best.'],
   ['How much is shipping, and how long does it take?','Shipping is a flat $6 per order. Orders are sent out within 1–3 days, and delivery takes 5–7 days.'],
   ['Do you ship outside the United States?','Not at the moment. We ship within the United States only.'],
-  ['What is your return policy?','You can return pieces within two weeks of receiving your order.']
+  ['What is your return policy?','You can return pieces within two weeks of receiving your order, and we pay for the return shipping. To start a return, email shopmetalmortuary@gmail.com.']
 ];
 const $=i=>document.getElementById(i);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -300,7 +301,7 @@ const ann=['Last chance: final stock','No restocks, ever','Ships within 1–3 da
 $('mq').innerHTML=[...ann,...ann].map(a=>`<span>${esc(a)}</span>`).join('');
 
 // Products, prices and starting stock live in products.json, shared with the checkout code.
-let items=[],ship=null,left={},ready=false,filter='All',sort='feat',q='',bag={};
+let items=[],ship=null,tax=false,left={},ready=false,filter='All',sort='feat',q='',bag={};
 try{bag=JSON.parse(localStorage.getItem('mm-bag'))||{}}catch(e){}
 const save=()=>{try{localStorage.setItem('mm-bag',JSON.stringify(bag))}catch(e){}};
 const known=i=>Number.isInteger(i.stock);
@@ -337,7 +338,7 @@ function drawBag(){
   $('count').textContent=n;
   $('lines').innerHTML=ids.length?ids.map(id=>{const i=items.find(x=>x.id===id);return `<div class="it"><img src="images/${esc(id)}.webp" alt="" width="64" height="84"><div><b>${esc(i.n)}</b><div class="qty"><button type="button" data-q="${esc(id)}" data-d="-1" aria-label="One fewer ${esc(i.n)}">−</button><span>${bag[id]}</span><button type="button" data-q="${esc(id)}" data-d="1" aria-label="One more ${esc(i.n)}"${bag[id]>=leftOf(i)?' disabled':''}>+</button></div></div><div>${fmt(i.p*bag[id])}</div></div>`}).join(''):'<p class="dempty">Your bag is as empty as a fresh grave.</p>';
   $('sub').textContent=fmt(sub);
-  $('shipNote').textContent=ship&&Number.isFinite(ship.amount)?(ship.amount?`Plus ${fmt(ship.amount)} flat shipping${String(ship.countries)==='US'?' within the US':''}, added at checkout.`:'Free shipping.'):'';
+  $('shipNote').textContent=ship&&Number.isFinite(ship.amount)?(ship.amount?`Plus ${fmt(ship.amount)} flat shipping${String(ship.countries)==='US'?' within the US':''}, added at checkout.`:'Free shipping.')+(tax?' Sales tax is worked out at checkout.':''):'';
   $('checkout').disabled=!ids.length;
 }
 function openBag(o){document.body.classList.toggle('open',o);$('drawer').inert=!o;$('cmsg').textContent='';if(o)$('close').focus();else $('bagBtn').focus()}
@@ -346,7 +347,7 @@ async function load(){
     const r=await fetch('products.json',{cache:'no-cache'});
     if(!r.ok)throw new Error(r.status);
     const d=await r.json();
-    ship=d.shipping||null;
+    ship=d.shipping||null;tax=d.automaticTax===true;
     items=d.products.map(x=>({id:x.id,n:x.name,t:x.collection,m:x.desc,p:x.price,stock:x.stock,best:x.best,sold:x.sold}));
   }catch(e){$('grid').innerHTML='<p class="empty">The collection could not load. Please refresh the page.</p>';return}
   drawGrid();
@@ -398,7 +399,11 @@ $('checkout').addEventListener('click',async()=>{
 $('form').addEventListener('submit',e=>{
   e.preventDefault();
   const v=$('email').value.trim();
-  $('msg').textContent=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)?'Sign-ups are not connected yet. Link a mailing service such as Mailchimp or Klaviyo to collect emails.':'Please enter a valid email address.';
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){$('msg').textContent='Please enter a valid email address.';return}
+  // No mailing service: the sign-up is an email to the shop, sent from the visitor's own email app.
+  const mail='mailto:shopmetalmortuary@gmail.com?subject='+encodeURIComponent('Sign me up')+'&body='+encodeURIComponent('Please add me to the Metal Mortuary list: '+v);
+  $('msg').innerHTML=`Your email app should open with a message to us. Press send to finish signing up. If it didn't open, email <a href="${esc(mail)}">shopmetalmortuary@gmail.com</a> with the subject "Sign me up".`;
+  location.href=mail;
 });
 const thx=$('thanks');
 function showThanks(){if(location.hash!=='#thanks')return;bag={};save();drawBag();try{thx.showModal()}catch(e){thx.setAttribute('open','')}}

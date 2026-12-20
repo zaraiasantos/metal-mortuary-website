@@ -10,6 +10,8 @@
 const STORE = 'metal-mortuary';
 const HOLD_MINUTES = 31; // Stripe's shortest checkout lifetime is 30 minutes
 const MAX_PER_PIECE = 20;
+const TAX_CODE_GOODS = 'txcd_99999999'; // Stripe's "General - Tangible Goods"
+const TAX_CODE_SHIPPING = 'txcd_92010001'; // Stripe's "Shipping"
 
 export default {
   async fetch(request, env) {
@@ -80,6 +82,9 @@ async function checkout(request, env) {
     [`${rate}[fixed_amount][amount]`, String(Math.round(cat.shipping.amount * 100))],
     [`${rate}[fixed_amount][currency]`, cur],
   ];
+  // Stripe Tax: works out and adds US sales tax from the shipping address. Prices are before tax.
+  const tax = cat.automaticTax === true;
+  if (tax) form.push(['automatic_tax[enabled]', 'true'], [`${rate}[tax_behavior]`, 'exclusive'], [`${rate}[tax_code]`, TAX_CODE_SHIPPING]);
   cat.shipping.countries.forEach((c, i) => form.push([`shipping_address_collection[allowed_countries][${i}]`, c]));
   lines.forEach((l, i) => {
     const item = `line_items[${i}]`;
@@ -88,6 +93,7 @@ async function checkout(request, env) {
     form.push([`${item}[price_data][unit_amount]`, String(Math.round(l.p.price * 100))]);
     form.push([`${item}[price_data][product_data][name]`, l.p.name]);
     form.push([`${item}[price_data][product_data][images][0]`, `${origin}/images/checkout/${l.p.id}.jpg`]);
+    if (tax) form.push([`${item}[price_data][tax_behavior]`, 'exclusive'], [`${item}[price_data][product_data][tax_code]`, TAX_CODE_GOODS]);
   });
   const session = await stripe(env, 'POST', 'checkout/sessions', form);
   return json({ url: session.url });

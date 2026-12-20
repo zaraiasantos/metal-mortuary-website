@@ -15,6 +15,8 @@ Everything about the pieces lives in `products.json`, one piece per line:
 
 Shipping is set at the top of the file: `amount` is the flat charge per order and `countries` lists two-letter country codes (`"US"`).
 
+Sales tax is the `automaticTax` setting at the top of the file. Leave it `false` until Stripe Tax is set up in Stripe (Settings, then Tax, with at least one registration), because checkout fails if it is on before that. Once it is `true`, Stripe adds sales tax on top of the prices and shipping, based on the customer's address, in the places you are registered.
+
 Each piece has two photos, named after its `id`: `images/<id>.webp` for the site and `images/checkout/<id>.jpg` for Stripe's checkout page.
 
 If you refund an order and the piece comes back to you, raise that piece's `stock` by the number returned so it goes back on sale.
@@ -28,6 +30,10 @@ If you refund an order and the piece comes back to you, raise that piece's `stoc
 - The old GitHub Pages address sends visitors on to the Cloudflare address.
 - Without the checkout service, the site still shows every piece, price and stock count, with "Online checkout opens soon".
 - `.assetsignore` lists the files Cloudflare keeps off the public site, such as `worker.js` and this README. If you add a private file, list it there too.
+
+## Email sign-ups
+
+The "Join the coven" box opens the visitor's own email app with a message to shopmetalmortuary@gmail.com, which they send to sign up. To collect sign-ups without that step, connect a mailing service such as Mailchimp or Klaviyo.
 
 ## One-time setup
 
