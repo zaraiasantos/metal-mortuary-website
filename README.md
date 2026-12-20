@@ -50,10 +50,6 @@ Each photo is named after its number in the shoot (`METAL_MORTUARY_70.jpg` becom
 
 `privacy.html` is the privacy policy and `terms.html` the terms of sale, linked from the footer. They repeat the shipping, returns and tax details from the FAQ in `index.html`, so if one of those changes, update all three and the "Last updated" dates.
 
-## Email sign-ups
-
-The "Join the coven" box opens the visitor's own email app with a message to shopmetalmortuary@gmail.com, which they send to sign up. To collect sign-ups without that step, connect a mailing service such as Mailchimp or Klaviyo.
-
 ## One-time setup
 
 1. **Cloudflare:** in Workers & Pages, create an application from this GitHub repository. The Worker's name must match `name` in `wrangler.jsonc` (`metal-mortuary-website`). Leave the build command empty and set the deploy command to `npx wrangler deploy`. Each push to `main` then updates the site by itself.

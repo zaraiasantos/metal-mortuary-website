@@ -138,12 +138,6 @@ summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-cont
 summary::after{content:"+";font-size:22px;font-weight:400}
 details[open] summary::after{content:"−"}
 details p{color:var(--mute);margin:10px 0 0}
-.join{background:var(--ink);color:#fff;text-align:center;padding-block:64px}
-.join p{color:#bdbdbd;max-width:34em;margin:12px auto 24px}
-.join form{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;max-width:520px;margin:auto}
-.join input{flex:1 1 240px;min-height:48px;padding:0 20px;border-radius:999px;border:1px solid #444;background:#151515;color:#fff}
-.join .btn{background:#fff;color:var(--ink);border-color:#fff}
-.join .btn:hover{background:var(--red);border-color:var(--red);color:#fff}
 #msg{min-height:1.5em;margin-top:14px;color:#ddd}
 #msg a{color:#fff;text-decoration:underline}
 
@@ -299,16 +293,6 @@ html:has(#zoom[open]),html:has(#look[open]){overflow:hidden}
     <div id="faqs"></div>
   </div>
 </section>
-
-<section class="join pad" id="join">
-  <h2>Join the coven</h2>
-  <p>This is our final collection, and it will not be restocked. Sign up to hear from us about what comes next.</p>
-  <form id="form" novalidate>
-    <input id="email" type="email" placeholder="Email address" aria-label="Email address" autocomplete="email">
-    <button class="btn" type="submit">Sign up</button>
-  </form>
-  <div id="msg" role="status"></div>
-</section>
 </main>
 
 <footer class="pad">
@@ -343,7 +327,6 @@ html:has(#zoom[open]),html:has(#look[open]){overflow:hidden}
       <li><a href="#shop" data-f="All">Shop all</a><ul class="msub" id="mCols"></ul></li>
       <li id="mWorn" hidden><a href="#worn">Lookbook</a></li>
       <li><a href="#care">Care &amp; FAQ</a></li>
-      <li><a href="#join">Join the coven</a></li>
     </ul>
   </nav>
   <div class="mfoot"><a href="https://www.instagram.com/shopmetalmortuary/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@shopmetalmortuary" target="_blank" rel="noopener">TikTok</a><a href="mailto:shopmetalmortuary@gmail.com">Contact us</a></div>
@@ -580,15 +563,6 @@ $('checkout').addEventListener('click',async()=>{
     if(d.error)msg=d.error;
   }catch(e){msg='Checkout could not start. Check your connection and try again.'}
   b.textContent='Checkout';drawBag();$('cmsg').textContent=msg;
-});
-$('form').addEventListener('submit',e=>{
-  e.preventDefault();
-  const v=$('email').value.trim();
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){$('msg').textContent='Please enter a valid email address.';return}
-  // No mailing service: the sign-up is an email to the shop, sent from the visitor's own email app.
-  const mail='mailto:shopmetalmortuary@gmail.com?subject='+encodeURIComponent('Sign me up')+'&body='+encodeURIComponent('Please add me to the Metal Mortuary list: '+v);
-  $('msg').innerHTML=`Your email app should open with a message to us. Press send to finish signing up. If it didn't open, email <a href="${esc(mail)}">shopmetalmortuary@gmail.com</a> with the subject "Sign me up".`;
-  location.href=mail;
 });
 const thx=$('thanks');
 function showThanks(){if(location.hash!=='#thanks')return;bag={};save();drawBag();try{thx.showModal()}catch(e){thx.setAttribute('open','')}}
