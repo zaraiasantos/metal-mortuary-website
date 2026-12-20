@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metal Mortuary</title>
+<meta name="claude:search" content="A storefront website for Metal Mortuary, a goth jewelry brand selling silver rings, pendants, earrings and chokers. Visitors browse collections, filter pieces, add them to a bag and read about care and shipping. Dark candlelit design with blackletter type, an illustrated coffin, moon and silver jewelry, in oxblood and black. Like an online gothic boutique or alternative jewelry shop.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Pirata+One&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d0a0e;--bg2:#17111a;--ox:#4a0a16;--ox2:#2a060d;--red:#e0254a;--ink:#ece6ea;--mute:#b3a6b0;--line:#3a2c38;--silver:#d9d9e0}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "EB Garamond",Georgia,serif;overflow-x:clip}
+img,svg{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:"Pirata One","UnifrakturMaguntia",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+h2{font-size:clamp(34px,5vw,52px)}
+h3{font-size:26px}
+p{margin:0 0 1em}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+button,input,select{font:inherit;font-size:16px}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border:1px solid var(--silver);background:var(--silver);color:#0d0a0e;text-decoration:none;font-weight:600;border-radius:2px}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:hover{background:var(--red);border-color:var(--red);color:#fff}
+
+/* nav */
+header{position:sticky;top:0;z-index:20;background:rgba(13,10,14,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;gap:20px;min-height:64px;padding-inline:max(5vw,16px);max-width:1340px;margin-inline:auto}
+.logo{font-family:"UnifrakturMaguntia",serif;font-size:28px;text-decoration:none;white-space:nowrap;margin-right:auto}
+.links{display:flex;gap:22px}
+.links a{text-decoration:none;color:var(--mute)}
+.links a:hover{color:var(--ink)}
+.bagbtn{min-height:44px;padding:0 16px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:2px;display:flex;gap:8px;align-items:center}
+.bagbtn b{background:var(--red);color:#fff;border-radius:99px;min-width:22px;height:22px;font-size:13px;display:grid;place-items:center;padding:0 6px}
+@media(max-width:760px){.links{display:none}}
+
+/* hero */
+.hero{position:relative;background:radial-gradient(ellipse at 70% 30%,#3a0d1c 0%,#1a0b14 45%,var(--bg) 80%);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:4vw;align-items:center;min-height:min(78vh,720px)}
+.hero h1{font-family:"UnifrakturMaguntia",serif;font-size:clamp(52px,8vw,96px);line-height:.95;margin-bottom:20px}
+.hero p.lede{font-size:20px;color:var(--mute);max-width:30em}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.hero .art{width:100%;aspect-ratio:1/1}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr;min-height:0}.hero .art{max-width:520px;margin-inline:auto;order:-1}}
+
+/* strip */
+.strip{background:var(--ox);border-block:1px solid #6a1424}
+.strip .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px 40px}
+.strip div div{display:flex;flex-direction:column}
+.strip strong{font-family:"Pirata One",serif;font-size:24px;font-weight:400}
+.strip span{color:#e8c9d0}
+
+/* collections */
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px;margin-top:36px}
+.col{position:relative;border:1px solid var(--line);background:linear-gradient(180deg,var(--bg2),var(--bg));padding:24px;border-radius:120px 120px 4px 4px;text-align:center;text-decoration:none;transition:border-color .2s}
+.col:hover{border-color:var(--red)}
+.col svg{width:150px;height:150px;margin:8px auto 12px}
+.col span{color:var(--mute)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.head p{color:var(--mute);max-width:34em;margin:0}
+
+/* shop */
+.shop{background:var(--bg2)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:28px 0 24px}
+.filters button{min-height:44px;padding:0 18px;border:1px solid var(--line);background:transparent;color:var(--mute);border-radius:99px}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filters select{margin-left:auto;min-height:44px;background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:0 12px;border-radius:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:22px}
+.card{background:var(--bg);border:1px solid var(--line);display:flex;flex-direction:column}
+.card .pic{aspect-ratio:1;background:radial-gradient(circle at 50% 40%,#2c1a26,#120c11 70%);display:grid;place-items:center;position:relative}
+.card .pic svg{width:72%;height:72%}
+.tag{position:absolute;top:12px;left:12px;background:var(--red);color:#fff;font-size:13px;padding:2px 10px;border-radius:2px}
+.card .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:4px;flex:1}
+.card h3{font-size:24px}
+.card .meta{color:var(--mute);font-size:15px}
+.card .row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:12px}
+.price{font-size:20px;font-weight:600}
+.add{min-height:44px;padding:0 16px;background:transparent;border:1px solid var(--silver);color:var(--ink);border-radius:2px}
+.add:hover{background:var(--silver);color:var(--bg)}
+.note{color:var(--mute);font-size:14px;margin-top:20px}
+
+/* craft */
+.craft .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5vw;align-items:center}
+.steps{display:grid;gap:14px;margin-top:24px}
+.step{display:grid;grid-template-columns:56px 1fr;gap:16px;align-items:start}
+.step svg{width:56px;height:56px}
+.step h3{font-size:22px;margin-bottom:2px}
+.step p{color:var(--mute);margin:0}
+@media(max-width:820px){.craft .wrap{grid-template-columns:1fr}}
+
+/* care + faq */
+.faq{background:var(--ox2)}
+.faq .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:5vw}
+details{border-bottom:1px solid #5a1a28;padding:14px 0}
+summary{cursor:pointer;font-size:20px;list-style:none;display:flex;justify-content:space-between;gap:12px;min-height:32px;align-items:center}
+summary::after{content:"+";font-size:26px;color:var(--red)}
+details[open] summary::after{content:"−"}
+details p{color:#dccbd2;margin:10px 0 0}
+@media(max-width:820px){.faq .wrap{grid-template-columns:1fr}}
+
+/* newsletter */
+.coven{text-align:center;background:radial-gradient(ellipse at 50% 100%,#3a0d1c,var(--bg) 70%)}
+.coven p{color:var(--mute);max-width:34em;margin:14px auto 24px}
+.coven form{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;max-width:520px;margin:auto}
+.coven input{flex:1 1 240px;min-height:48px;padding:0 16px;background:var(--bg);border:1px solid var(--line);color:var(--ink);border-radius:2px}
+#msg{min-height:1.6em;margin-top:14px;color:var(--silver)}
+
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:15px}
+footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:28px}
+footer h4{font-family:"Pirata One",serif;font-weight:400;font-size:20px;color:var(--ink);margin:0 0 8px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+footer a{text-decoration:none}footer a:hover{color:var(--ink)}
+.fine{grid-column:1/-1;border-top:1px solid var(--line);padding-top:18px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+/* bag drawer */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .25s;z-index:30}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:var(--bg2);border-left:1px solid var(--line);z-index:31;transform:translateX(100%);transition:transform .3s;display:flex;flex-direction:column}
+body.open .scrim{opacity:1;pointer-events:auto}body.open .drawer{transform:none}
+.drawer header{position:static;display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:none;backdrop-filter:none}
+.x{width:44px;height:44px;background:none;border:1px solid var(--line);color:var(--ink);font-size:22px;border-radius:2px}
+#items{flex:1;overflow:auto;padding:8px 20px}
+.it{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.it .pic{width:64px;height:64px;background:#120c11;display:grid;place-items:center}
+.it .pic svg{width:80%;height:80%}
+.qty{display:flex;align-items:center;gap:6px;margin-top:4px}
+.qty button{width:32px;height:32px;background:none;border:1px solid var(--line);color:var(--ink);border-radius:2px}
+.empty{color:var(--mute);text-align:center;padding:40px 0}
+.tot{padding:18px 20px;border-top:1px solid var(--line);display:grid;gap:12px}
+.tot div{display:flex;justify-content:space-between;font-size:20px}
+.tot small{color:var(--mute)}
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <a class="logo" href="#top">Metal Mortuary</a>
+    <div class="links"><a href="#collections">Collections</a><a href="#shop">Shop</a><a href="#craft">The craft</a><a href="#care">Care &amp; FAQ</a></div>
+    <button class="bagbtn" id="bagBtn" aria-label="Open bag">Bag <b id="count">0</b></button>
+  </nav>
+</header>
+
+<main id="top">
+<section class="hero band">
+  <div class="wrap">
+    <div>
+      <h1>Metal Mortuary</h1>
+      <p class="lede">Gothic jewelry cast in sterling silver and blackened steel. Coffins, serpents, thorns and bones, made to be worn every day and buried with you.</p>
+      <div class="cta"><a class="btn" href="#shop">Shop the crypt</a><a class="btn ghost" href="#collections">Browse collections</a></div>
+    </div>
+    <svg class="art" viewBox="0 0 500 500" role="img" aria-label="Illustration of an open silver coffin locket hanging beneath a crescent moon, with a skull ring and candles">
+      <defs>
+        <linearGradient id="ag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#9a9aa6"/><stop offset=".7" stop-color="#e6e6ee"/><stop offset="1" stop-color="#5d5d68"/></linearGradient>
+        <linearGradient id="ag2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfcfd8"/><stop offset="1" stop-color="#4a4a54"/></linearGradient>
+        <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffb36b" stop-opacity=".55"/><stop offset="1" stop-color="#ffb36b" stop-opacity="0"/></radialGradient>
+        <radialGradient id="moon" cx=".4" cy=".4" r=".7"><stop offset="0" stop-color="#fff6f0"/><stop offset="1" stop-color="#c9b8c4"/></radialGradient>
+      </defs>
+      <!-- gothic arch window -->
+      <path d="M90 470V200Q90 60 250 30Q410 60 410 200V470Z" fill="#1c0c16" stroke="#3d1a2c" stroke-width="3"/>
+      <path d="M120 470V210Q120 95 250 62Q380 95 380 210V470Z" fill="#240e1b"/>
+      <!-- moon -->
+      <circle cx="320" cy="140" r="54" fill="url(#moon)"/>
+      <circle cx="344" cy="124" r="50" fill="#240e1b"/>
+      <!-- chain -->
+      <g fill="none" stroke="url(#ag2)" stroke-width="4">
+        <path d="M150 40Q200 150 250 170Q300 150 350 40" stroke-dasharray="10 5"/>
+      </g>
+      <!-- coffin locket -->
+      <g transform="translate(250 175)">
+        <circle cx="0" cy="0" r="9" fill="none" stroke="url(#ag)" stroke-width="5"/>
+        <path d="M-44 20L44 20L64 80L36 230L-36 230L-64 80Z" fill="url(#ag)" stroke="#2b2b33" stroke-width="2"/>
+        <path d="M-34 32L34 32L50 82L28 216L-28 216L-50 82Z" fill="#2a1520"/>
+        <path d="M-34 32L34 32L50 82L28 216L-28 216L-50 82Z" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="2"/>
+        <!-- cross inlay -->
+        <path d="M-6 58h12v40h28v12h-28v80h-12v-80h-28v-12h28Z" fill="url(#ag)"/>
+        <!-- garnet -->
+        <circle cx="0" cy="104" r="11" fill="#c0122f" stroke="#ffd0d8" stroke-width="1.5"/>
+        <circle cx="-3" cy="100" r="3" fill="#fff" opacity=".7"/>
+      </g>
+      <!-- candles -->
+      <g>
+        <circle cx="150" cy="350" r="60" fill="url(#glow)"/>
+        <rect x="138" y="362" width="24" height="108" fill="#e9e1e3"/><rect x="138" y="362" width="8" height="108" fill="#fff" opacity=".6"/>
+        <path d="M150 326q12 18 0 36q-12-18 0-36" fill="#ffcf6b"/>
+        <circle cx="365" cy="380" r="52" fill="url(#glow)"/>
+        <rect x="355" y="392" width="20" height="78" fill="#e9e1e3"/>
+        <path d="M365 360q10 16 0 32q-10-16 0-32" fill="#ffcf6b"/>
+      </g>
+      <!-- skull ring on ledge -->
+      <rect x="70" y="466" width="360" height="14" fill="#3a1d2c"/>
+      <g transform="translate(250 430)">
+        <ellipse cx="0" cy="34" rx="70" ry="8" fill="#000" opacity=".5"/>
+        <ellipse cx="0" cy="18" rx="48" ry="16" fill="none" stroke="url(#ag)" stroke-width="10"/>
+        <path d="M-26 -2Q-26 -38 0 -38Q26 -38 26 -2Q26 10 16 12V22H-16V12Q-26 10 -26 -2Z" fill="url(#ag)" stroke="#2b2b33" stroke-width="1.5"/>
+        <ellipse cx="-10" cy="-6" rx="7" ry="8" fill="#1a0d14"/><ellipse cx="10" cy="-6" rx="7" ry="8" fill="#1a0d14"/>
+        <path d="M0 4l-4 7h8Z" fill="#1a0d14"/>
+        <path d="M-10 16v6M-3 16v6M4 16v6M11 16v6" stroke="#2b2b33" stroke-width="1.5"/>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<section class="strip band" style="padding-block:28px">
+  <div class="wrap">
+    <div><strong>Solid 925 silver</strong><span>Nickel-free, hallmarked pieces</span></div>
+    <div><strong>Hand finished</strong><span>Oxidised by hand in small batches</span></div>
+    <div><strong>Free shipping</strong><span>On orders over $80</span></div>
+    <div><strong>30-day returns</strong><span>Unworn pieces, no questions</span></div>
+  </div>
+</section>
+
+<section class="band" id="collections">
+  <div class="wrap">
+    <div class="head"><h2>Collections</h2><p>Four lines, each named for something you'd find in an old cemetery.</p></div>
+    <div class="cols" id="cols"></div>
+  </div>
+</section>
+
+<section class="shop band" id="shop">
+  <div class="wrap">
+    <div class="head"><h2>The crypt</h2><p>Every piece ships in a black coffin box with a polishing cloth.</p></div>
+    <div class="filters" id="filters" role="group" aria-label="Filter by type">
+      <select id="sort" aria-label="Sort pieces">
+        <option value="feat">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option>
+      </select>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="note">Product names, prices and details shown are sample content.</p>
+  </div>
+</section>
+
+<section class="craft band" id="craft">
+  <div class="wrap">
+    <svg viewBox="0 0 400 400" role="img" aria-label="Illustration of a silver serpent ring coiled around a bone">
+      <defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#8d8d99"/><stop offset="1" stop-color="#e4e4ec"/></linearGradient></defs>
+      <circle cx="200" cy="200" r="190" fill="#1d0f18"/>
+      <circle cx="200" cy="200" r="150" fill="none" stroke="#3d1a2c" stroke-width="2" stroke-dasharray="4 8"/>
+      <path d="M90 300L310 100" stroke="#e8dfd6" stroke-width="26" stroke-linecap="round"/>
+      <circle cx="84" cy="292" r="20" fill="#e8dfd6"/><circle cx="98" cy="314" r="20" fill="#e8dfd6"/>
+      <circle cx="302" cy="86" r="20" fill="#e8dfd6"/><circle cx="324" cy="104" r="20" fill="#e8dfd6"/>
+      <path d="M90 300L310 100" stroke="#b9ad9f" stroke-width="6" stroke-linecap="round" opacity=".5" transform="translate(4 6)"/>
+      <g fill="none" stroke="url(#sg)" stroke-width="18" stroke-linecap="round">
+        <ellipse cx="200" cy="200" rx="80" ry="34" transform="rotate(-42 200 200)"/>
+      </g>
+      <path d="M248 140q34-24 52-6q-8 22-40 20z" fill="url(#sg)" stroke="#33333c" stroke-width="2"/>
+      <circle cx="282" cy="140" r="4" fill="#e0254a"/>
+      <path d="M300 134l14-4m-14 4l12 6" stroke="#e0254a" stroke-width="2"/>
+    </svg>
+    <div>
+      <h2>From wax to grave</h2>
+      <p style="color:var(--mute);margin-top:14px">Each design starts as a hand-carved wax model. It's cast in recycled sterling silver, then darkened and polished back so the details read like old carvings.</p>
+      <div class="steps" id="steps"></div>
+    </div>
+  </div>
+</section>
+
+<section class="faq band" id="care">
+  <div class="wrap">
+    <div>
+      <h2>Care &amp; questions</h2>
+      <p style="color:#dccbd2;margin-top:14px">Silver darkens over time. On our pieces that's the point, but here's how to keep the shine where you want it.</p>
+    </div>
+    <div id="faqs"></div>
+  </div>
+</section>
+
+<section class="coven band" id="join">
+  <div class="wrap">
+    <h2>Join the coven</h2>
+    <p>New drops land on the new moon. Sign up to hear first and get early access to limited pieces.</p>
+    <form id="form" novalidate>
+      <input id="email" type="email" placeholder="your@email.com" aria-label="Email address" autocomplete="email" required>
+      <button class="btn" type="submit">Sign up</button>
+    </form>
+    <div id="msg" role="status"></div>
+  </div>
+</section>
+</main>
+
+<footer class="band" style="padding-block:44px">
+  <div class="wrap">
+    <div><a class="logo" href="#top" style="font-size:26px">Metal Mortuary</a><p style="margin-top:10px">Gothic jewelry in silver and steel.</p></div>
+    <div><h4>Shop</h4><ul><li><a href="#shop">Rings</a></li><li><a href="#shop">Necklaces</a></li><li><a href="#shop">Earrings</a></li><li><a href="#shop">Chokers</a></li></ul></div>
+    <div><h4>Help</h4><ul><li><a href="#care">Shipping</a></li><li><a href="#care">Returns</a></li><li><a href="#care">Ring sizing</a></li><li><a href="#care">Jewelry care</a></li></ul></div>
+    <div><h4>Follow</h4><ul><li><a href="#top">Instagram</a></li><li><a href="#top">TikTok</a></li><li><a href="#top">Pinterest</a></li></ul></div>
+    <div class="fine"><span>© 2026 Metal Mortuary</span><span>Rest in pieces.</span></div>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Shopping bag" aria-hidden="true">
+  <header><h3>Your bag</h3><button class="x" id="close" aria-label="Close bag">×</button></header>
+  <div id="items"></div>
+  <div class="tot">
+    <div><span>Subtotal</span><span id="sub">$0</span></div>
+    <small id="ship">Add $80 for free shipping</small>
+    <button class="btn" id="checkout">Checkout</button>
+    <small id="cmsg" role="status"></small>
+  </div>
+</aside>
+
+<script>
+{
+const S='url(#jg)';
+const defs='<defs><linearGradient id="jg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#8f8f9b"/><stop offset=".7" stop-color="#e8e8ef"/><stop offset="1" stop-color="#55555f"/></linearGradient></defs>';
+const svg=b=>`<svg viewBox="0 0 100 100" aria-hidden="true">${b}</svg>`;
+const art={
+  coffin:svg(`<path d="M50 4v10" stroke="${S}" stroke-width="2"/><circle cx="50" cy="16" r="3" fill="none" stroke="${S}" stroke-width="2"/><path d="M38 20h24l8 18-10 56H40L30 38Z" fill="${S}" stroke="#222" stroke-width="1"/><path d="M47 34h6v12h10v6H53v26h-6V52H37v-6h10Z" fill="#2a1520"/>`),
+  skull:svg(`<ellipse cx="50" cy="70" rx="30" ry="12" fill="none" stroke="${S}" stroke-width="7"/><path d="M28 44Q28 14 50 14Q72 14 72 44Q72 54 62 56V66H38V56Q28 54 28 44Z" fill="${S}" stroke="#222"/><ellipse cx="41" cy="40" rx="6" ry="7" fill="#1a0d14"/><ellipse cx="59" cy="40" rx="6" ry="7" fill="#1a0d14"/><path d="M50 48l-3 6h6Z" fill="#1a0d14"/>`),
+  bat:svg(`<path d="M30 8v14M70 8v14" stroke="${S}" stroke-width="2"/><g fill="${S}" stroke="#222"><path d="M30 24q-4 10-18 12q6 6 4 14q8-4 14 2q6-6 14-2q-2-8 4-14q-14-2-18-12Z"/><path d="M70 24q-4 10-18 12q6 6 4 14q8-4 14 2q6-6 14-2q-2-8 4-14q-14-2-18-12Z"/></g><circle cx="30" cy="70" r="7" fill="#c0122f"/><circle cx="70" cy="70" r="7" fill="#c0122f"/><path d="M30 50v13M70 50v13" stroke="${S}" stroke-width="2"/>`),
+  serpent:svg(`<ellipse cx="50" cy="56" rx="32" ry="26" fill="none" stroke="${S}" stroke-width="9"/><path d="M70 36q16-14 24 0q-4 10-20 8z" fill="${S}" stroke="#222"/><circle cx="84" cy="36" r="2.5" fill="#e0254a"/><path d="M26 74q-10 8-4 16" fill="none" stroke="${S}" stroke-width="5" stroke-linecap="round"/>`),
+  thorn:svg(`<path d="M10 30Q50 70 90 30" fill="none" stroke="${S}" stroke-width="5"/>${[20,32,44,56,68,80].map((x,i)=>{const y=30+40*((x-10)/80)*(1-(x-10)/80)*2;return `<path d="M${x} ${y}l-4 -9l7 5Z" fill="${S}"/><path d="M${x} ${y}l4 9l-7 -5Z" fill="${S}"/>`}).join('')}<path d="M50 50v14" stroke="${S}" stroke-width="2"/><path d="M50 64l-8 10 8 18 8-18Z" fill="#c0122f" stroke="#ffd0d8" stroke-width="1"/>`),
+  raven:svg(`<path d="M50 4v12" stroke="${S}" stroke-width="2"/><path d="M36 22Q50 14 64 22Q70 36 60 48L88 86L52 58Q40 58 34 46Q30 34 36 22Z" fill="${S}" stroke="#222"/><circle cx="48" cy="32" r="6" fill="#1a0d14"/><circle cx="48" cy="32" r="2" fill="#e0254a"/>`),
+  cross:svg(`<path d="M20 6Q50 30 80 6" fill="none" stroke="${S}" stroke-width="2" stroke-dasharray="4 2"/><path d="M44 24h12v16h16v12H56v40H44V52H28V40h16Z" fill="${S}" stroke="#222"/><circle cx="50" cy="46" r="5" fill="#c0122f"/>`),
+  moon:svg(`<path d="M50 4v14" stroke="${S}" stroke-width="2"/><path d="M62 22a34 34 0 1 0 0 64a28 28 0 1 1 0-64Z" fill="${S}" stroke="#222"/><path d="M60 46l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z" fill="#c0122f"/>`),
+  spider:svg(`<circle cx="50" cy="50" r="40" fill="none" stroke="${S}" stroke-width="2"/>${[0,45,90,135].map(a=>`<path d="M50 10v80" stroke="${S}" stroke-width="1.5" transform="rotate(${a} 50 50)"/>`).join('')}<circle cx="50" cy="50" r="26" fill="none" stroke="${S}" stroke-width="1.5"/><circle cx="50" cy="50" r="13" fill="none" stroke="${S}" stroke-width="1.5"/><ellipse cx="50" cy="56" rx="7" ry="9" fill="#1a0d14" stroke="${S}" stroke-width="2"/><circle cx="50" cy="45" r="4" fill="#1a0d14" stroke="${S}" stroke-width="2"/>`)
+};
+
+const cols=[
+  {n:'Ossuary',d:'Skulls & bones',a:'skull',f:'Rings'},
+  {n:'Nightwing',d:'Bats & ravens',a:'bat',f:'Earrings'},
+  {n:'Briar',d:'Thorns & serpents',a:'thorn',f:'Chokers'},
+  {n:'Requiem',d:'Coffins & crosses',a:'coffin',f:'Necklaces'}
+];
+const items=[
+  {id:'c1',n:'Coffin locket',t:'Necklaces',m:'Sterling silver, opens',p:118,a:'coffin',tag:'Bestseller'},
+  {id:'r1',n:'Memento ring',t:'Rings',m:'Oxidised silver skull',p:96,a:'skull'},
+  {id:'e1',n:'Nightwing drops',t:'Earrings',m:'Bat wings, garnet glass',p:74,a:'bat',tag:'New'},
+  {id:'r2',n:'Ouroboros band',t:'Rings',m:'Coiled serpent, ruby eye',p:88,a:'serpent'},
+  {id:'k1',n:'Briar choker',t:'Chokers',m:'Thorn chain, blood drop',p:132,a:'thorn'},
+  {id:'c2',n:'Raven skull pendant',t:'Necklaces',m:'Silver on 24" chain',p:104,a:'raven'},
+  {id:'c3',n:'Sanctum cross',t:'Necklaces',m:'Gothic cross, garnet',p:82,a:'cross'},
+  {id:'e2',n:'Wolf moon hoops',t:'Earrings',m:'Crescent & star',p:68,a:'moon',tag:'New'},
+  {id:'k2',n:'Widow web choker',t:'Chokers',m:'Velvet band, silver web',p:58,a:'spider'}
+];
+const fmt=n=>'$'+n.toFixed(0);
+const $=i=>document.getElementById(i);
+
+document.body.insertAdjacentHTML('beforeend',`<svg width="0" height="0" style="position:absolute">${defs}</svg>`);
+
+let filter='All',sort='feat',bag={};
+try{bag=JSON.parse(localStorage.getItem('mm-bag'))||{}}catch(e){}
+
+$('cols').innerHTML=cols.map(c=>`<a class="col" href="#shop" data-f="${c.f}">${art[c.a]}<h3>${c.n}</h3><span>${c.d}</span></a>`).join('');
+
+const types=['All','Rings','Necklaces','Earrings','Chokers'];
+$('filters').insertAdjacentHTML('afterbegin',types.map(t=>`<button type="button" data-t="${t}" aria-pressed="${t===filter}">${t}</button>`).join(''));
+
+function drawGrid(){
+  let list=items.filter(i=>filter==='All'||i.t===filter);
+  if(sort==='low')list=[...list].sort((a,b)=>a.p-b.p);
+  if(sort==='high')list=[...list].sort((a,b)=>b.p-a.p);
+  $('grid').innerHTML=list.map(i=>`<article class="card"><div class="pic">${i.tag?`<span class="tag">${i.tag}</span>`:''}${art[i.a]}</div><div class="body"><h3>${i.n}</h3><div class="meta">${i.m}</div><div class="row"><span class="price">${fmt(i.p)}</span><button class="add" data-id="${i.id}">Add to bag</button></div></div></article>`).join('');
+  document.querySelectorAll('#filters button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===filter));
+}
+function save(){try{localStorage.setItem('mm-bag',JSON.stringify(bag))}catch(e){}}
+function drawBag(){
+  const ids=Object.keys(bag).filter(k=>bag[k]>0&&items.find(i=>i.id===k));
+  const n=ids.reduce((s,k)=>s+bag[k],0);
+  const sub=ids.reduce((s,k)=>s+bag[k]*items.find(i=>i.id===k).p,0);
+  $('count').textContent=n;
+  $('items').innerHTML=ids.length?ids.map(k=>{const i=items.find(x=>x.id===k);return `<div class="it"><div class="pic">${art[i.a]}</div><div><div>${i.n}</div><div class="qty"><button data-q="${k}" data-d="-1" aria-label="One fewer">−</button><span>${bag[k]}</span><button data-q="${k}" data-d="1" aria-label="One more">+</button></div></div><div class="price">${fmt(i.p*bag[k])}</div></div>`}).join(''):'<p class="empty">Your bag is as empty as a fresh grave.</p>';
+  $('sub').textContent=fmt(sub);
+  $('ship').textContent=sub>=80?'Free shipping unlocked':`Add ${fmt(80-sub)} more for free shipping`;
+  $('checkout').disabled=!ids.length;
+}
+function openBag(o){document.body.classList.toggle('open',o);$('drawer').setAttribute('aria-hidden',!o);if(o)$('close').focus();$('cmsg').textContent=''}
+
+$('filters').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(b){filter=b.dataset.t;drawGrid()}});
+$('sort').addEventListener('change',e=>{sort=e.target.value;drawGrid()});
+$('cols').addEventListener('click',e=>{const a=e.target.closest('.col');if(a){filter=a.dataset.f;drawGrid()}});
+$('grid').addEventListener('click',e=>{const b=e.target.closest('.add');if(!b)return;bag[b.dataset.id]=(bag[b.dataset.id]||0)+1;save();drawBag();b.textContent='Added';setTimeout(()=>b.textContent='Add to bag',1200)});
+$('items').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;bag[b.dataset.q]=Math.max(0,(bag[b.dataset.q]||0)+ +b.dataset.d);if(!bag[b.dataset.q])delete bag[b.dataset.q];save();drawBag()});
+$('bagBtn').addEventListener('click',()=>openBag(true));
+$('close').addEventListener('click',()=>openBag(false));
+$('scrim').addEventListener('click',()=>openBag(false));
+addEventListener('keydown',e=>{if(e.key==='Escape')openBag(false)});
+$('checkout').addEventListener('click',()=>{$('cmsg').textContent='Checkout is not connected yet. Link a payment provider such as Shopify or Stripe to take orders.'});
+
+const steps=[
+  {h:'Carved',p:'Every design begins as a wax model carved by hand.',a:'skull'},
+  {h:'Cast',p:'Poured in recycled 925 sterling silver.',a:'coffin'},
+  {h:'Blackened',p:'Oxidised, then polished back to bring out the detail.',a:'moon'}
+];
+$('steps').innerHTML=steps.map(s=>`<div class="step">${art[s.a]}<div><h3>${s.h}</h3><p>${s.p}</p></div></div>`).join('');
+
+const faqs=[
+  ['How do I clean my silver?','Rub gently with the polishing cloth included in your box. Avoid silver dip on oxidised pieces: it strips the dark finish from the recesses.'],
+  ['Can I wear it in the shower?','Take it off for showers, swimming and the gym. Chlorine, salt water and sweat speed up tarnish.'],
+  ['How do I find my ring size?','Wrap a strip of paper around your finger, mark where it overlaps, and measure the length in millimetres. Compare it with a standard ring size chart, or measure a ring you already own across the inside.'],
+  ['How long does shipping take?','Orders ship within 2 to 4 business days. Shipping is free on orders over $80.'],
+  ['What is your return policy?','Return unworn pieces in their original box within 30 days for a full refund. Custom and engraved pieces are final sale.'],
+  ['Is it safe for sensitive skin?','Our silver is nickel-free. If you react to most metals, check each listing for the exact materials.']
+];
+$('faqs').innerHTML=faqs.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+
+$('form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=$('email').value.trim();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){$('msg').textContent='That address looks cursed. Try again?';return}
+  $('msg').textContent='Sign-ups are not connected yet. Link a mailing service such as Mailchimp or Klaviyo to collect emails.';
+});
+
+drawGrid();drawBag();
+}
+</script>
+</body>
+</html>
