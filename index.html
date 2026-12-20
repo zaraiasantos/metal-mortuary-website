@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Metal Mortuary</title>
-<meta name="claude:search" content="A storefront website for Metal Mortuary, a goth jewelry brand selling crucifix necklaces and chokers with enamel crosses and blood-red drops. Visitors browse a four-column product grid, filter by collection, search, sort and buy each piece through its own checkout link. Clean white streetwear-style shop with a centred logo, a full-width two-photo hero, collection tiles, bold capital product names, a scrolling announcement bar with urgent last-chance, no-restock notices, and a blackletter logo. Like a modern online jewelry store or Shopify collection page.">
+<meta name="claude:search" content="A storefront website for Metal Mortuary, a goth jewelry brand selling crucifix necklaces and chokers with enamel crosses and blood-red drops. Visitors browse a four-column product grid, filter by collection, search, sort, add pieces to a bag and check out with Stripe. Clean white streetwear-style shop with a centred logo, a full-width two-photo hero, collection tiles, bold capital product names, a scrolling announcement bar with urgent last-chance, no-restock notices, and a blackletter logo. Like a modern online jewelry store or Shopify collection page.">
 <meta name="description" content="Metal Mortuary: gothic crucifix necklaces and chokers. The final collection, with no restocks.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Metal Mortuary: the final collection">
@@ -54,6 +54,8 @@ header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid 
 .ic{width:44px;height:44px;display:grid;place-items:center;background:none;border:0;border-radius:99px;position:relative}
 .ic:hover{background:var(--soft)}
 .ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8}
+.ic b{position:absolute;top:4px;right:2px;background:var(--ink);color:#fff;font-size:11px;min-width:18px;height:18px;border-radius:99px;display:grid;place-items:center;padding:0 4px}
+[hidden]{display:none!important}
 .pills{display:flex;gap:8px;overflow-x:auto;padding-bottom:12px;scrollbar-width:none}
 .pills button{flex:none;min-height:40px;padding:0 18px;border:1px solid var(--line);background:#fff;border-radius:999px;font-size:14px;font-weight:600}
 .pills button:hover{border-color:var(--ink)}
@@ -145,6 +147,24 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 .fine{border-top:1px solid var(--line);margin-top:36px;padding-top:18px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
+.soon{margin-top:6px;font-weight:600}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .25s;z-index:30}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:#fff;z-index:31;transform:translateX(100%);transition:transform .3s;display:flex;flex-direction:column}
+body.open .scrim{opacity:1;pointer-events:auto}body.open .drawer{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:12px 12px 12px 20px;border-bottom:1px solid var(--line)}
+.dh h3{font-size:18px}
+#lines{flex:1;overflow:auto;padding:4px 20px}
+.it{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.it img{width:64px;height:84px;object-fit:cover;border-radius:6px}
+.qty{display:flex;align-items:center;gap:8px;margin-top:6px}
+.qty button{width:36px;height:36px;border:1px solid var(--line);background:#fff;border-radius:99px;font-size:18px;line-height:1}
+.qty button:disabled{opacity:.35;cursor:default}
+.dempty{color:var(--mute);text-align:center;padding:48px 0}
+.tot{padding:18px 20px calc(18px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);display:grid;gap:10px}
+.tot div{display:flex;justify-content:space-between;font-weight:700}
+.tot small{color:var(--mute);font-size:13px}
+#cmsg{color:var(--red);font-weight:600}
+.btn:disabled{opacity:.45;cursor:default}
 #thanks{border:0;border-radius:16px;padding:32px 28px;max-width:min(440px,calc(100% - 32px));text-align:center;color:var(--ink)}
 #thanks::backdrop{background:rgba(0,0,0,.6)}
 #thanks p{color:var(--mute);margin:12px 0 22px}
@@ -161,6 +181,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
       <a class="logo" href="#top">Metal Mortuary</a>
       <div class="icons">
         <button class="ic" id="sBtn" aria-label="Search" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+        <button class="ic" id="bagBtn" type="button" aria-label="Open bag" hidden><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6Z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><b id="count">0</b></button>
       </div>
     </div>
     <div id="searchRow"><input id="q" type="search" placeholder="Search necklaces" aria-label="Search products"></div>
@@ -191,6 +212,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
     <div class="chead">
       <h2 id="ctitle">Shop all</h2>
       <p>Crucifix necklaces and chokers in antique silver tones, with enamel crosses and blood-red drops.</p>
+      <p class="soon" id="soon" hidden>Online checkout opens soon.</p>
     </div>
     <div class="pills" id="pills" role="group" aria-label="Filter by collection"></div>
     <div class="tools">
@@ -199,7 +221,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
         <select id="sort"><option value="feat">Featured</option><option value="az">Name, A to Z</option><option value="za">Name, Z to A</option></select>
       </label>
     </div>
-    <div class="grid" id="grid"></div>
+    <div class="grid" id="grid"><p class="empty">Loading the collection…</p></div>
   </div>
 </section>
 
@@ -234,6 +256,18 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 </footer>
 
 
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Your bag" inert>
+  <div class="dh"><h3>Your bag</h3><button class="ic" id="close" type="button" aria-label="Close bag"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div id="lines"></div>
+  <div class="tot">
+    <div><span>Subtotal</span><span id="sub">$0</span></div>
+    <small id="shipNote"></small>
+    <button class="btn" id="checkout" type="button">Checkout</button>
+    <small id="cmsg" role="status"></small>
+  </div>
+</aside>
+
 <dialog id="thanks" aria-labelledby="thxH">
   <h2 id="thxH">Thank you for your order</h2>
   <p>Your payment went through. Orders are sent out within 1–3 days, and delivery takes 5–7 days. Keep an eye on your inbox for your receipt.</p>
@@ -248,31 +282,12 @@ const cols=[
   {n:'Golgotha & Vigil',d:'The figure flanked by two crosses',img:'golgotha-crimson',f:'Golgotha & Vigil'},
   {n:'Trinity',d:'Three enamel crosses on heavy chain',img:'trinity-crimson',f:'Trinity'}
 ];
-// Each piece: p = price in dollars, link = its Stripe payment link, sold = true once it sells out,
-// stock = how many are really left (3 or fewer shows "Only N left"; 0 means sold out), best = true for a real best seller.
-// A piece shows "Buy now" only when it has both a price and a link and is not sold out.
-const items=[
-  {id:'sanguis',n:'Sanguis',t:'Sanguis',m:'Crucifix figure on curb chain, red glass drop'},
-  {id:'sanguis-antique',n:'Sanguis Antique',t:'Sanguis',m:'Darkened antique finish, curb chain, red glass drop'},
-  {id:'sanguis-petite',n:'Sanguis Petite',t:'Sanguis',m:'Smaller figure on fine curb chain, red glass drop'},
-  {id:'golgotha-silver',n:'Golgotha Silver',t:'Golgotha & Vigil',m:'Figure with two sunburst crosses, cable chain'},
-  {id:'golgotha-noir',n:'Golgotha Noir',t:'Golgotha & Vigil',m:'Figure with two black sunburst crosses'},
-  {id:'golgotha-rust',n:'Golgotha Rust',t:'Golgotha & Vigil',m:'Figure with two rust-red sunburst crosses'},
-  {id:'golgotha-crimson',n:'Golgotha Crimson',t:'Golgotha & Vigil',m:'Figure with two red enamel sunburst crosses'},
-  {id:'vigil-noir',n:'Vigil Noir',t:'Golgotha & Vigil',m:'Figure with two black enamel flared crosses'},
-  {id:'vigil-crimson',n:'Vigil Crimson',t:'Golgotha & Vigil',m:'Figure with two red enamel crosses, knotted chain'},
-  {id:'trinity-bone',n:'Trinity Bone',t:'Trinity',m:'Three white enamel crosses, cable chain'},
-  {id:'trinity-ivory',n:'Trinity Ivory',t:'Trinity',m:'Three cream enamel flared crosses, knotted chain'},
-  {id:'trinity-crimson',n:'Trinity Crimson',t:'Trinity',m:'Three red enamel crosses, knotted chain'},
-  {id:'trinity-noir',n:'Trinity Noir',t:'Trinity',m:'Three black enamel crosses, bead-link chain'},
-  {id:'trinity-noir-flared',n:'Trinity Noir Flared',t:'Trinity',m:'Three black enamel flared crosses, knotted chain'},
-  {id:'trinity-ember',n:'Trinity Ember',t:'Trinity',m:'Two black crosses around one red, knotted chain'}
-];
 const faqs=[
   ['Will you restock?','No. This is the last of our inventory and we will not be restocking. When a piece sells out, it will not come back.'],
   ['How do I clean my silver?','Rub gently with the polishing cloth included in your box. Avoid silver dip on oxidised pieces: it strips the dark finish from the recesses.'],
   ['Can I wear it in the shower?','Take it off for showers, swimming and the gym. Chlorine, salt water and sweat speed up tarnish.'],
-  ['How long does shipping take?','Orders are sent out within 1–3 days, and delivery takes 5–7 days.'],
+  ['How much is shipping, and how long does it take?','Shipping is a flat $6 per order. Orders are sent out within 1–3 days, and delivery takes 5–7 days.'],
+  ['Do you ship outside the United States?','Not at the moment. We ship within the United States only.'],
   ['What is your return policy?','Return unworn pieces in their original box within 30 days for a full refund. Custom and engraved pieces are final sale.'],
   ['Is it safe for sensitive skin?','Our silver is nickel-free. If you react to most metals, check each listing for the exact materials.']
 ];
@@ -283,10 +298,15 @@ const pic=i=>`<img src="images/${i.img||i.id}.webp" alt="${esc(i.n)} necklace on
 const ann=['Last chance: final stock','No restocks, ever','Ships within 1–3 days','When it is gone, it is gone for good','Get yours before it sells out'];
 $('mq').innerHTML=[...ann,...ann].map(a=>`<span>${esc(a)}</span>`).join('');
 
-let filter='All',sort='feat',q='';
-const gone=i=>i.sold||i.stock===0;
-const buyable=i=>!gone(i)&&i.p&&i.link;
-const stockLine=i=>gone(i)||!(i.stock>0)?'':i.stock<=3?`<div class="stk low">Only ${i.stock} left</div>`:`<div class="stk">${i.stock} in stock</div>`;
+// Products, prices and starting stock live in products.json, shared with the checkout code.
+let items=[],ship=null,left={},ready=false,filter='All',sort='feat',q='',bag={};
+try{bag=JSON.parse(localStorage.getItem('mm-bag'))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem('mm-bag',JSON.stringify(bag))}catch(e){}};
+const known=i=>Number.isInteger(i.stock);
+const leftOf=i=>known(i)?(i.id in left?left[i.id]:i.stock):null;
+const gone=i=>i.sold||leftOf(i)===0;
+const canBuy=i=>ready&&!gone(i)&&i.p>0&&known(i);
+const stockLine=i=>{const n=leftOf(i);return gone(i)||!(n>0)?'':n<=3?`<div class="stk low">Only ${n} left</div>`:`<div class="stk">${n} in stock</div>`};
 
 const types=['All',...cols.filter(c=>c.f!=='All').map(c=>c.f)];
 $('pills').innerHTML=types.map(t=>`<button type="button" data-t="${esc(t)}" aria-pressed="false">${t==='All'?'Shop all':esc(t)}</button>`).join('');
@@ -298,10 +318,43 @@ function drawGrid(){
   let list=items.filter(i=>(filter==='All'||i.t===filter)&&(!q||(i.n+' '+i.m).toLowerCase().includes(q)));
   if(sort==='az')list=[...list].sort((a,b)=>a.n.localeCompare(b.n));
   if(sort==='za')list=[...list].sort((a,b)=>b.n.localeCompare(a.n));
-  $('grid').innerHTML=list.length?list.map(i=>`<article class="card${gone(i)?' sold':''}"><div class="pic">${pic(i)}<span class="badge${gone(i)?' sold':i.best?' best':''}">${gone(i)?'Sold out':i.best?'Best seller':'Last chance'}</span>${buyable(i)?`<a class="qadd" href="${esc(i.link)}" rel="noopener">Buy now</a>`:''}</div><div class="lab">${esc(i.t)}</div><h3>${esc(i.n)}</h3><div class="m">${esc(i.m)}</div><div class="pr">${gone(i)?'Sold out':i.p?fmt(i.p):'Price soon'}</div>${stockLine(i)}</article>`).join(''):'<p class="empty">No pieces match your search.</p>';
+  $('grid').innerHTML=list.length?list.map(i=>`<article class="card${gone(i)?' sold':''}"><div class="pic">${pic(i)}<span class="badge${gone(i)?' sold':i.best?' best':''}">${gone(i)?'Sold out':i.best?'Best seller':'Last chance'}</span>${canBuy(i)?`<button class="qadd" type="button" data-id="${esc(i.id)}">Add to bag</button>`:''}</div><div class="lab">${esc(i.t)}</div><h3>${esc(i.n)}</h3><div class="m">${esc(i.m)}</div><div class="pr">${gone(i)?'Sold out':i.p?fmt(i.p):'Price soon'}</div>${stockLine(i)}</article>`).join(''):'<p class="empty">No pieces match your search.</p>';
   $('cnt').textContent=list.length+(list.length===1?' product':' products');
   $('ctitle').textContent=filter==='All'?'Shop all':filter;
   document.querySelectorAll('#pills button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===filter));
+}
+// Keep the bag to pieces that can still be bought, in amounts that are still left.
+function fitBag(){
+  if(!ready)return;
+  for(const id of Object.keys(bag)){const i=items.find(x=>x.id===id);const n=i&&canBuy(i)?Math.min(bag[id]|0,leftOf(i)):0;if(n>0)bag[id]=n;else delete bag[id]}
+  save();
+}
+function drawBag(){
+  const ids=Object.keys(bag).filter(id=>items.some(x=>x.id===id));
+  const n=ids.reduce((t,id)=>t+bag[id],0);
+  const sub=ids.reduce((t,id)=>t+bag[id]*items.find(x=>x.id===id).p,0);
+  $('count').textContent=n;
+  $('lines').innerHTML=ids.length?ids.map(id=>{const i=items.find(x=>x.id===id);return `<div class="it"><img src="images/${esc(id)}.webp" alt="" width="64" height="84"><div><b>${esc(i.n)}</b><div class="qty"><button type="button" data-q="${esc(id)}" data-d="-1" aria-label="One fewer ${esc(i.n)}">−</button><span>${bag[id]}</span><button type="button" data-q="${esc(id)}" data-d="1" aria-label="One more ${esc(i.n)}"${bag[id]>=leftOf(i)?' disabled':''}>+</button></div></div><div>${fmt(i.p*bag[id])}</div></div>`}).join(''):'<p class="dempty">Your bag is as empty as a fresh grave.</p>';
+  $('sub').textContent=fmt(sub);
+  $('shipNote').textContent=ship&&Number.isFinite(ship.amount)?(ship.amount?`Plus ${fmt(ship.amount)} flat shipping${String(ship.countries)==='US'?' within the US':''}, added at checkout.`:'Free shipping.'):'';
+  $('checkout').disabled=!ids.length;
+}
+function openBag(o){document.body.classList.toggle('open',o);$('drawer').inert=!o;$('cmsg').textContent='';if(o)$('close').focus();else $('bagBtn').focus()}
+async function load(){
+  try{
+    const r=await fetch('products.json',{cache:'no-cache'});
+    if(!r.ok)throw new Error(r.status);
+    const d=await r.json();
+    ship=d.shipping||null;
+    items=d.products.map(x=>({id:x.id,n:x.name,t:x.collection,m:x.desc,p:x.price,stock:x.stock,best:x.best,sold:x.sold}));
+  }catch(e){$('grid').innerHTML='<p class="empty">The collection could not load. Please refresh the page.</p>';return}
+  drawGrid();
+  try{
+    const r=await fetch('api/stock',{cache:'no-store'});
+    const d=r.ok&&/json/.test(r.headers.get('content-type')||'')?await r.json():null;
+    if(d&&d.ready){ready=true;left=d.left||{};$('bagBtn').hidden=false;fitBag();drawGrid();drawBag()}
+  }catch(e){}
+  $('soon').hidden=ready;
 }
 function setFilter(f){filter=f;drawGrid()}
 
@@ -310,17 +363,49 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[data-f]');if(a
 $('sort').addEventListener('change',e=>{sort=e.target.value;drawGrid()});
 $('sBtn').addEventListener('click',()=>{const on=$('searchRow').classList.toggle('on');$('sBtn').setAttribute('aria-expanded',on);if(on)$('q').focus()});
 $('q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();drawGrid()});
+$('grid').addEventListener('click',e=>{
+  const b=e.target.closest('.qadd[data-id]');if(!b)return;
+  const i=items.find(x=>x.id===b.dataset.id);if(!i||!canBuy(i))return;
+  const full=(bag[i.id]||0)>=leftOf(i);
+  if(!full){bag[i.id]=(bag[i.id]||0)+1;save();drawBag()}
+  openBag(true);
+  if(full)$('cmsg').textContent=`All the ${i.n} we have left are already in your bag.`;
+});
+$('lines').addEventListener('click',e=>{
+  const b=e.target.closest('[data-q]');if(!b)return;
+  const id=b.dataset.q,i=items.find(x=>x.id===id);
+  bag[id]=Math.max(0,Math.min((bag[id]||0)+ +b.dataset.d,i?leftOf(i):0));
+  if(!bag[id])delete bag[id];
+  save();drawBag();
+});
+$('bagBtn').addEventListener('click',()=>openBag(true));
+$('close').addEventListener('click',()=>openBag(false));
+$('scrim').addEventListener('click',()=>openBag(false));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('open'))openBag(false)});
+$('checkout').addEventListener('click',async()=>{
+  const b=$('checkout');b.disabled=true;b.textContent='Opening checkout…';$('cmsg').textContent='';
+  let msg='Checkout could not start. Please try again.';
+  try{
+    const r=await fetch('api/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:bag})});
+    const d=await r.json().catch(()=>({}));
+    if(r.ok&&d.url){location.href=d.url;return}
+    if(d.left){left=d.left;fitBag();drawGrid()}
+    if(d.error)msg=d.error;
+  }catch(e){msg='Checkout could not start. Check your connection and try again.'}
+  b.textContent='Checkout';drawBag();$('cmsg').textContent=msg;
+});
 $('form').addEventListener('submit',e=>{
   e.preventDefault();
   const v=$('email').value.trim();
   $('msg').textContent=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)?'Sign-ups are not connected yet. Link a mailing service such as Mailchimp or Klaviyo to collect emails.':'Please enter a valid email address.';
 });
 const thx=$('thanks');
-function showThanks(){if(location.hash!=='#thanks')return;try{thx.showModal()}catch(e){thx.setAttribute('open','')}}
+function showThanks(){if(location.hash!=='#thanks')return;bag={};save();drawBag();try{thx.showModal()}catch(e){thx.setAttribute('open','')}}
 thx.addEventListener('close',()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}});
 $('thxClose').addEventListener('click',()=>{try{thx.close()}catch(e){thx.removeAttribute('open')}});
 addEventListener('hashchange',showThanks);
-drawGrid();showThanks();
+addEventListener('claude:export',e=>e.detail.setRows('#grid',items.map(i=>({Name:i.n,Collection:i.t,Description:i.m,Price:i.p?fmt(i.p):'Price soon',Left:leftOf(i)??''}))));
+load();showThanks();
 }
 </script>
 </body>

@@ -1,0 +1,149 @@
+// Metal Mortuary checkout, run by Cloudflare Pages Functions.
+//   GET  /api/stock     how many of each piece are left
+//   POST /api/checkout  opens a Stripe Checkout page for the pieces in the bag
+// Needs the secret STRIPE_SECRET_KEY, set in the Cloudflare Pages project settings.
+//
+// Stock left = "stock" in products.json minus the pieces in this shop's paid and still-open
+// Stripe checkouts. An unpaid checkout holds its pieces until it expires (about 30 minutes).
+
+const STORE = 'metal-mortuary';
+const HOLD_MINUTES = 31; // Stripe's shortest checkout lifetime is 30 minutes
+const MAX_PER_PIECE = 20;
+
+export async function onRequest({ request, env }) {
+  const path = new URL(request.url).pathname.replace(/\/+$/, '');
+  try {
+    if (path.endsWith('/api/stock') && request.method === 'GET') return await stock(request, env);
+    if (path.endsWith('/api/checkout') && request.method === 'POST') return await checkout(request, env);
+    return json({ error: 'Not found' }, 404);
+  } catch (err) {
+    console.error(err);
+    return json({ error: 'Something went wrong. Please try again in a moment.' }, 500);
+  }
+}
+
+async function stock(request, env) {
+  const cat = await catalog(request, env);
+  if (!ready(env, cat)) return json({ ready: false });
+  const cache = typeof caches !== 'undefined' ? caches.default : null;
+  const key = new Request(new URL('/api/stock', request.url).toString());
+  const hit = cache && (await cache.match(key));
+  if (hit) return hit;
+  const res = json({ ready: true, left: remaining(cat.products, await taken(env)) }, 200, { 'Cache-Control': 'public, max-age=15' });
+  if (cache) await cache.put(key, res.clone());
+  return res;
+}
+
+async function checkout(request, env) {
+  const cat = await catalog(request, env);
+  if (!ready(env, cat)) return json({ error: "Checkout isn't open yet. Please try again soon." }, 503);
+
+  const body = await request.json().catch(() => null);
+  const bag = body && body.items && typeof body.items === 'object' ? body.items : {};
+  const lines = [];
+  for (const [id, qty] of Object.entries(bag)) {
+    const p = cat.products.find((x) => x.id === id);
+    const n = Number(qty);
+    if (!p || !Number.isInteger(n) || n < 1 || n > MAX_PER_PIECE) {
+      return json({ error: 'Something in your bag could not be found. Please refresh the page.' }, 400);
+    }
+    if (!forSale(p)) return json({ error: `${p.name} isn't for sale right now.` }, 400);
+    lines.push({ p, n });
+  }
+  if (!lines.length) return json({ error: 'Your bag is empty.' }, 400);
+
+  const left = remaining(cat.products, await taken(env));
+  const short = lines.filter((l) => l.n > (left[l.p.id] || 0));
+  if (short.length) {
+    const what = short.map((l) => (left[l.p.id] ? `only ${left[l.p.id]} ${l.p.name} left` : `${l.p.name} just sold out`));
+    return json({ error: `Sorry, ${what.join(' and ')}. We've updated your bag.`, left }, 409);
+  }
+
+  const origin = new URL(request.url).origin;
+  const cur = String(cat.currency || 'usd').toLowerCase();
+  const rate = 'shipping_options[0][shipping_rate_data]';
+  const form = [
+    ['mode', 'payment'],
+    ['success_url', `${origin}/#thanks`],
+    ['cancel_url', `${origin}/#shop`],
+    ['expires_at', String(Math.floor(Date.now() / 1000) + HOLD_MINUTES * 60)],
+    ['metadata[store]', STORE],
+    ['metadata[items]', lines.map((l) => `${l.p.id}:${l.n}`).join(',')],
+    [`${rate}[type]`, 'fixed_amount'],
+    [`${rate}[display_name]`, cat.shipping.label || 'Shipping'],
+    [`${rate}[fixed_amount][amount]`, String(Math.round(cat.shipping.amount * 100))],
+    [`${rate}[fixed_amount][currency]`, cur],
+  ];
+  cat.shipping.countries.forEach((c, i) => form.push([`shipping_address_collection[allowed_countries][${i}]`, c]));
+  lines.forEach((l, i) => {
+    const item = `line_items[${i}]`;
+    form.push([`${item}[quantity]`, String(l.n)]);
+    form.push([`${item}[price_data][currency]`, cur]);
+    form.push([`${item}[price_data][unit_amount]`, String(Math.round(l.p.price * 100))]);
+    form.push([`${item}[price_data][product_data][name]`, l.p.name]);
+    form.push([`${item}[price_data][product_data][images][0]`, `${origin}/images/checkout/${l.p.id}.jpg`]);
+  });
+  const session = await stripe(env, 'POST', 'checkout/sessions', form);
+  return json({ url: session.url });
+}
+
+// Pieces in this shop's paid ("complete") and still-open checkouts, by product id.
+async function taken(env) {
+  const out = {};
+  for (const status of ['complete', 'open']) {
+    let after = '';
+    do {
+      const query = [['status', status], ['limit', '100']];
+      if (after) query.push(['starting_after', after]);
+      const page = await stripe(env, 'GET', 'checkout/sessions', query);
+      for (const s of page.data) {
+        if (!s.metadata || s.metadata.store !== STORE) continue;
+        for (const part of String(s.metadata.items || '').split(',')) {
+          const [id, n] = part.split(':');
+          if (id) out[id] = (out[id] || 0) + (parseInt(n, 10) || 0);
+        }
+      }
+      after = page.has_more && page.data.length ? page.data[page.data.length - 1].id : '';
+    } while (after);
+  }
+  return out;
+}
+
+function remaining(products, used) {
+  const left = {};
+  for (const p of products) if (forSale(p)) left[p.id] = Math.max(0, p.stock - (used[p.id] || 0));
+  return left;
+}
+
+const forSale = (p) => p.price > 0 && Number.isInteger(p.stock) && !p.sold;
+
+const ready = (env, cat) =>
+  Boolean(env.STRIPE_SECRET_KEY && cat.shipping && Number.isFinite(cat.shipping.amount) && Array.isArray(cat.shipping.countries) && cat.shipping.countries.length);
+
+async function catalog(request, env) {
+  const res = await env.ASSETS.fetch(new URL('/products.json', request.url).toString());
+  if (!res.ok) throw new Error(`products.json: HTTP ${res.status}`);
+  return res.json();
+}
+
+async function stripe(env, method, path, pairs) {
+  const qs = new URLSearchParams(pairs).toString();
+  const res = await fetch(`https://api.stripe.com/v1/${path}${method === 'GET' ? `?${qs}` : ''}`, {
+    method,
+    headers: {
+      Authorization: `Bearer ${env.STRIPE_SECRET_KEY}`,
+      ...(method === 'POST' ? { 'Content-Type': 'application/x-www-form-urlencoded' } : {}),
+    },
+    body: method === 'POST' ? qs : undefined,
+  });
+  const data = await res.json();
+  if (!res.ok) throw new Error(`Stripe ${path}: ${(data.error && data.error.message) || res.status}`);
+  return data;
+}
+
+function json(data, status = 200, headers = {}) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', ...headers },
+  });
+}
