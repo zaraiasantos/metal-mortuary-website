@@ -4,20 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Metal Mortuary</title>
-<meta name="claude:search" content="A storefront website for Metal Mortuary, a goth jewelry brand selling crucifix necklaces and chokers with enamel crosses and blood-red drops. Visitors browse three collections, filter pieces by line and read about care and shipping. Dark candlelit design with blackletter type and product photos on black velvet, in oxblood and black. Like an online gothic boutique or alternative jewelry shop.">
+<meta name="claude:search" content="A storefront website for Metal Mortuary, a goth jewelry brand selling crucifix necklaces and chokers with enamel crosses and blood-red drops. Visitors browse three collections, filter pieces by line and read about care and shipping. Dark candlelit design with an elegant serif type, a blackletter logo and product photos on black velvet, in oxblood and black. Like an online gothic boutique or alternative jewelry shop.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Pirata+One&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#0d0a0e;--bg2:#17111a;--ox:#4a0a16;--ox2:#2a060d;--red:#e0254a;--ink:#ece6ea;--mute:#b3a6b0;--line:#3a2c38;--silver:#d9d9e0}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "EB Garamond",Georgia,serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.7 "Jost","Helvetica Neue",Arial,sans-serif;letter-spacing:.01em;overflow-x:clip}
 img,svg{max-width:100%;display:block}
 a{color:inherit}
-h1,h2,h3{font-family:"Pirata One","UnifrakturMaguntia",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.05;margin:0}
+b,strong,.price{font-weight:500}
 h2{font-size:clamp(34px,5vw,52px)}
 h3{font-size:26px}
 p{margin:0 0 1em}
@@ -26,7 +27,7 @@ p{margin:0 0 1em}
 button,input,select{font:inherit;font-size:16px}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--red);outline-offset:3px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border:1px solid var(--silver);background:var(--silver);color:#0d0a0e;text-decoration:none;font-weight:600;border-radius:2px}
+.btn{text-transform:uppercase;letter-spacing:.14em;font-size:13px;font-weight:500;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border:1px solid var(--silver);background:var(--silver);color:#0d0a0e;text-decoration:none;border-radius:2px}
 .btn.ghost{background:transparent;color:var(--ink)}
 .btn:hover{background:var(--red);border-color:var(--red);color:#fff}
 
@@ -44,7 +45,7 @@ nav{display:flex;align-items:center;gap:20px;min-height:64px;padding-inline:max(
 /* hero */
 .hero{position:relative;background:radial-gradient(ellipse at 70% 30%,#3a0d1c 0%,#1a0b14 45%,var(--bg) 80%);overflow:hidden}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:4vw;align-items:center;min-height:min(78vh,720px)}
-.hero h1{font-family:"UnifrakturMaguntia",serif;font-size:clamp(52px,8vw,96px);line-height:.95;margin-bottom:20px}
+.hero h1{font-weight:400;font-size:clamp(52px,7.5vw,92px);line-height:.95;margin-bottom:20px}
 .hero p.lede{font-size:20px;color:var(--mute);max-width:30em}
 .hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
 .hero .art{width:100%;aspect-ratio:1/1}
@@ -54,7 +55,7 @@ nav{display:flex;align-items:center;gap:20px;min-height:64px;padding-inline:max(
 .strip{background:var(--ox);border-block:1px solid #6a1424}
 .strip .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px 40px}
 .strip div div{display:flex;flex-direction:column}
-.strip strong{font-family:"Pirata One",serif;font-size:24px;font-weight:400}
+.strip strong{font-family:"Cormorant Garamond",Georgia,serif;font-size:24px;font-weight:500}
 .strip span{color:#e8c9d0}
 
 /* collections */
@@ -81,7 +82,7 @@ nav{display:flex;align-items:center;gap:20px;min-height:64px;padding-inline:max(
 .card h3{font-size:24px}
 .card .meta{color:var(--mute);font-size:15px}
 .card .row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:12px}
-.price{font-size:20px;font-weight:600}
+.price{font-size:18px;font-weight:500}
 .add{min-height:44px;padding:0 16px;background:transparent;border:1px solid var(--silver);color:var(--ink);border-radius:2px}
 .add:hover{background:var(--silver);color:var(--bg)}
 .note{color:var(--mute);font-size:14px;margin-top:20px}
@@ -114,7 +115,7 @@ details p{color:#dccbd2;margin:10px 0 0}
 
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:15px}
 footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:28px}
-footer h4{font-family:"Pirata One",serif;font-weight:400;font-size:20px;color:var(--ink);margin:0 0 8px}
+footer h4{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:22px;color:var(--ink);margin:0 0 8px}
 footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 .fine{grid-column:1/-1;border-top:1px solid var(--line);padding-top:18px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
