@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Metal Mortuary</title>
-<meta name="claude:search" content="A storefront website for Metal Mortuary, a goth jewelry brand selling crucifix necklaces and chokers with enamel crosses and blood-red drops. Visitors browse a four-column product grid, filter by collection, search, sort and open a bag drawer. Clean white streetwear-style shop with a centred logo, a full-width two-photo hero, collection tiles, bold capital product names, a scrolling announcement bar with urgent last-chance, no-restock notices, and a blackletter logo. Like a modern online jewelry store or Shopify collection page.">
+<meta name="claude:search" content="A storefront website for Metal Mortuary, a goth jewelry brand selling crucifix necklaces and chokers with enamel crosses and blood-red drops. Visitors browse a four-column product grid, filter by collection, search, sort and buy each piece through its own checkout link. Clean white streetwear-style shop with a centred logo, a full-width two-photo hero, collection tiles, bold capital product names, a scrolling announcement bar with urgent last-chance, no-restock notices, and a blackletter logo. Like a modern online jewelry store or Shopify collection page.">
 <meta name="description" content="Metal Mortuary: gothic crucifix necklaces and chokers. The final collection, with no restocks.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Metal Mortuary: the final collection">
@@ -54,7 +54,6 @@ header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid 
 .ic{width:44px;height:44px;display:grid;place-items:center;background:none;border:0;border-radius:99px;position:relative}
 .ic:hover{background:var(--soft)}
 .ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8}
-.ic b{position:absolute;top:4px;right:2px;background:var(--ink);color:#fff;font-size:11px;min-width:18px;height:18px;border-radius:99px;display:grid;place-items:center;padding:0 4px}
 .pills{display:flex;gap:8px;overflow-x:auto;padding-bottom:12px;scrollbar-width:none}
 .pills button{flex:none;min-height:40px;padding:0 18px;border:1px solid var(--line);background:#fff;border-radius:999px;font-size:14px;font-weight:600}
 .pills button:hover{border-color:var(--ink)}
@@ -87,9 +86,12 @@ header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid 
 .card .pic img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
 .card:hover .pic img{transform:scale(1.05)}
 .badge{position:absolute;top:10px;left:10px;background:var(--red);color:#fff;font-size:12px;font-weight:700;text-transform:uppercase;padding:4px 10px;border-radius:999px}
-.qadd{position:absolute;left:10px;right:10px;bottom:10px;min-height:44px;border:0;border-radius:999px;background:#fff;color:var(--ink);font-weight:700;text-transform:uppercase;font-size:13px;opacity:0;transform:translateY(8px);transition:.25s}
+.qadd{position:absolute;left:10px;right:10px;bottom:10px;min-height:44px;border:0;display:flex;align-items:center;justify-content:center;text-decoration:none;border-radius:999px;background:#fff;color:var(--ink);font-weight:700;text-transform:uppercase;font-size:13px;opacity:0;transform:translateY(8px);transition:.25s}
 .card:hover .qadd,.qadd:focus-visible{opacity:1;transform:none}
-.qadd:disabled{cursor:default}
+.qadd:hover{background:var(--red);color:#fff}
+.badge.sold{background:var(--ink)}
+.card.sold .pic img{opacity:.45}
+.card.sold:hover .pic img{transform:none}
 @media(hover:none){.qadd{opacity:1;transform:none}}
 .lab{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em;margin-bottom:-6px}
 .card h3{font-size:15px;font-weight:800;letter-spacing:0}
@@ -140,25 +142,9 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 .fine{border-top:1px solid var(--line);margin-top:36px;padding-top:18px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
-/* drawer */
-.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .25s;z-index:30}
-.drawer{position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:#fff;z-index:31;transform:translateX(100%);transition:transform .3s;display:flex;flex-direction:column}
-body.open .scrim{opacity:1;pointer-events:auto}body.open .drawer{transform:none}
-.dh{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
-.dh h3{font-size:18px}
-.prog{padding:14px 20px;border-bottom:1px solid var(--line);font-size:14px}
-.prog i{display:block;height:6px;background:var(--soft);border-radius:99px;margin-top:8px;overflow:hidden}
-.prog i b{display:block;height:100%;background:var(--ink);width:0;transition:width .3s}
-#items{flex:1;overflow:auto;padding:4px 20px}
-.it{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
-.it img{width:64px;height:84px;object-fit:cover;border-radius:6px}
-.qty{display:flex;align-items:center;gap:6px;margin-top:6px}
-.qty button{width:32px;height:32px;border:1px solid var(--line);background:#fff;border-radius:99px}
-.dempty{color:var(--mute);text-align:center;padding:48px 0}
-.tot{padding:18px 20px;border-top:1px solid var(--line);display:grid;gap:12px}
-.tot div{display:flex;justify-content:space-between;font-weight:700}
-.tot small{color:var(--mute)}
-.btn:disabled{opacity:.4;cursor:default}
+#thanks{border:0;border-radius:16px;padding:32px 28px;max-width:min(440px,calc(100% - 32px));text-align:center;color:var(--ink)}
+#thanks::backdrop{background:rgba(0,0,0,.6)}
+#thanks p{color:var(--mute);margin:12px 0 22px}
 </style>
 </head>
 <body>
@@ -172,7 +158,6 @@ body.open .scrim{opacity:1;pointer-events:auto}body.open .drawer{transform:none}
       <a class="logo" href="#top">Metal Mortuary</a>
       <div class="icons">
         <button class="ic" id="sBtn" aria-label="Search" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
-        <button class="ic" id="bagBtn" aria-label="Open bag"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6Z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><b id="count">0</b></button>
       </div>
     </div>
     <div id="searchRow"><input id="q" type="search" placeholder="Search necklaces" aria-label="Search products"></div>
@@ -245,17 +230,12 @@ body.open .scrim{opacity:1;pointer-events:auto}body.open .drawer{transform:none}
   </div>
 </footer>
 
-<div class="scrim" id="scrim"></div>
-<aside class="drawer" id="drawer" aria-label="Shopping bag" aria-hidden="true">
-  <div class="dh"><h3>Your bag</h3><button class="ic" id="close" aria-label="Close bag"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-  <div class="prog"><span id="ship">Add $80 for free shipping</span><i><b id="bar"></b></i></div>
-  <div id="items"></div>
-  <div class="tot">
-    <div><span>Subtotal</span><span id="sub">$0</span></div>
-    <button class="btn" id="checkout">Checkout</button>
-    <small id="cmsg" role="status"></small>
-  </div>
-</aside>
+
+<dialog id="thanks" aria-labelledby="thxH">
+  <h2 id="thxH">Thank you for your order</h2>
+  <p>Your payment went through. Keep an eye on your inbox for your receipt.</p>
+  <button class="btn" id="thxClose" type="button">Keep browsing</button>
+</dialog>
 
 <script>
 {
@@ -265,6 +245,8 @@ const cols=[
   {n:'Golgotha & Vigil',d:'The figure flanked by two crosses',img:'golgotha-crimson',f:'Golgotha & Vigil'},
   {n:'Trinity',d:'Three enamel crosses on heavy chain',img:'trinity-crimson',f:'Trinity'}
 ];
+// Each piece: p = price in dollars, link = its Stripe payment link, sold = true once it sells out.
+// A piece shows "Buy now" only when it has both a price and a link and is not sold out.
 const items=[
   {id:'sanguis',n:'Sanguis',t:'Sanguis',m:'Crucifix figure on curb chain, red glass drop'},
   {id:'sanguis-antique',n:'Sanguis Antique',t:'Sanguis',m:'Darkened antique finish, curb chain, red glass drop'},
@@ -290,16 +272,15 @@ const faqs=[
   ['What is your return policy?','Return unworn pieces in their original box within 30 days for a full refund. Custom and engraved pieces are final sale.'],
   ['Is it safe for sensitive skin?','Our silver is nickel-free. If you react to most metals, check each listing for the exact materials.']
 ];
-const FREE=80;
 const $=i=>document.getElementById(i);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmt=n=>'$'+n.toFixed(0);
+const fmt=n=>'$'+(n%1?n.toFixed(2):n.toFixed(0));
 const pic=i=>`<img src="images/${i.img||i.id}.webp" alt="${esc(i.n)} necklace on a black velvet bust" loading="lazy" width="720" height="960">`;
 const ann=['Last chance: final stock','No restocks, ever','When it is gone, it is gone for good','Get yours before it sells out'];
 $('mq').innerHTML=[...ann,...ann].map(a=>`<span>${esc(a)}</span>`).join('');
 
-let filter='All',sort='feat',q='',bag={};
-try{bag=JSON.parse(localStorage.getItem('mm-bag'))||{}}catch(e){}
+let filter='All',sort='feat',q='';
+const buyable=i=>!i.sold&&i.p&&i.link;
 
 const types=['All',...cols.filter(c=>c.f!=='All').map(c=>c.f)];
 $('pills').innerHTML=types.map(t=>`<button type="button" data-t="${esc(t)}" aria-pressed="false">${t==='All'?'Shop all':esc(t)}</button>`).join('');
@@ -311,44 +292,29 @@ function drawGrid(){
   let list=items.filter(i=>(filter==='All'||i.t===filter)&&(!q||(i.n+' '+i.m).toLowerCase().includes(q)));
   if(sort==='az')list=[...list].sort((a,b)=>a.n.localeCompare(b.n));
   if(sort==='za')list=[...list].sort((a,b)=>b.n.localeCompare(a.n));
-  $('grid').innerHTML=list.length?list.map(i=>`<article class="card"><div class="pic">${pic(i)}<span class="badge">Last chance</span>${i.p?`<button class="qadd" data-id="${esc(i.id)}">Get it before it is gone</button>`:'<button class="qadd" disabled>Price soon</button>'}</div><div class="lab">${esc(i.t)}</div><h3>${esc(i.n)}</h3><div class="m">${esc(i.m)}</div><div class="pr">${i.p?fmt(i.p):'Price soon'}</div></article>`).join(''):'<p class="empty">No pieces match your search.</p>';
+  $('grid').innerHTML=list.length?list.map(i=>`<article class="card${i.sold?' sold':''}"><div class="pic">${pic(i)}<span class="badge${i.sold?' sold':''}">${i.sold?'Sold out':'Last chance'}</span>${buyable(i)?`<a class="qadd" href="${esc(i.link)}" rel="noopener">Buy now</a>`:''}</div><div class="lab">${esc(i.t)}</div><h3>${esc(i.n)}</h3><div class="m">${esc(i.m)}</div><div class="pr">${i.sold?'Sold out':i.p?fmt(i.p):'Price soon'}</div></article>`).join(''):'<p class="empty">No pieces match your search.</p>';
   $('cnt').textContent=list.length+(list.length===1?' product':' products');
   $('ctitle').textContent=filter==='All'?'Shop all':filter;
   document.querySelectorAll('#pills button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===filter));
 }
 function setFilter(f){filter=f;drawGrid()}
-function save(){try{localStorage.setItem('mm-bag',JSON.stringify(bag))}catch(e){}}
-function drawBag(){
-  const ids=Object.keys(bag).filter(k=>bag[k]>0&&items.find(i=>i.id===k&&i.p));
-  const n=ids.reduce((s,k)=>s+bag[k],0);
-  const sub=ids.reduce((s,k)=>s+bag[k]*items.find(i=>i.id===k).p,0);
-  $('count').textContent=n;
-  $('items').innerHTML=ids.length?ids.map(k=>{const i=items.find(x=>x.id===k);return `<div class="it">${pic(i)}<div><div><b>${esc(i.n)}</b></div><div class="qty"><button data-q="${esc(k)}" data-d="-1" aria-label="One fewer">−</button><span>${bag[k]}</span><button data-q="${esc(k)}" data-d="1" aria-label="One more">+</button></div></div><div>${fmt(i.p*bag[k])}</div></div>`}).join(''):'<p class="dempty">Your bag is as empty as a fresh grave.</p>';
-  $('sub').textContent=fmt(sub);
-  $('ship').textContent=sub>=FREE?'You have free shipping':`Add ${fmt(FREE-sub)} more for free shipping`;
-  $('bar').style.width=Math.min(100,sub/FREE*100)+'%';
-  $('checkout').disabled=!ids.length;
-}
-function openBag(o){document.body.classList.toggle('open',o);$('drawer').setAttribute('aria-hidden',!o);if(o)$('close').focus();$('cmsg').textContent=''}
 
 $('pills').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(b)setFilter(b.dataset.t)});
 document.addEventListener('click',e=>{const a=e.target.closest('a[data-f]');if(a)setFilter(a.dataset.f)});
 $('sort').addEventListener('change',e=>{sort=e.target.value;drawGrid()});
 $('sBtn').addEventListener('click',()=>{const on=$('searchRow').classList.toggle('on');$('sBtn').setAttribute('aria-expanded',on);if(on)$('q').focus()});
 $('q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();drawGrid()});
-$('grid').addEventListener('click',e=>{const b=e.target.closest('.qadd[data-id]');if(!b)return;bag[b.dataset.id]=(bag[b.dataset.id]||0)+1;save();drawBag();openBag(true)});
-$('items').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;bag[b.dataset.q]=Math.max(0,(bag[b.dataset.q]||0)+ +b.dataset.d);if(!bag[b.dataset.q])delete bag[b.dataset.q];save();drawBag()});
-$('bagBtn').addEventListener('click',()=>openBag(true));
-$('close').addEventListener('click',()=>openBag(false));
-$('scrim').addEventListener('click',()=>openBag(false));
-addEventListener('keydown',e=>{if(e.key==='Escape')openBag(false)});
-$('checkout').addEventListener('click',()=>{$('cmsg').textContent='Checkout is not connected yet. Link a payment provider such as Shopify or Stripe to take orders.'});
 $('form').addEventListener('submit',e=>{
   e.preventDefault();
   const v=$('email').value.trim();
   $('msg').textContent=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)?'Sign-ups are not connected yet. Link a mailing service such as Mailchimp or Klaviyo to collect emails.':'Please enter a valid email address.';
 });
-drawGrid();drawBag();
+const thx=$('thanks');
+function showThanks(){if(location.hash!=='#thanks')return;try{thx.showModal()}catch(e){thx.setAttribute('open','')}}
+thx.addEventListener('close',()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}});
+$('thxClose').addEventListener('click',()=>{try{thx.close()}catch(e){thx.removeAttribute('open')}});
+addEventListener('hashchange',showThanks);
+drawGrid();showThanks();
 }
 </script>
 </body>
