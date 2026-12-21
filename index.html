@@ -6,11 +6,11 @@
 <link rel="canonical" href="https://metal-mortuary-website.zaraiasantos.workers.dev/">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Metal Mortuary</title>
-<meta name="claude:search" content="A storefront website for Metal Mortuary, a goth jewelry brand selling crucifix necklaces and chokers with enamel crosses and blood red drops. Visitors browse a product grid, filter, search, add pieces to a bag with a deal progress bar and check out with Stripe. White streetwear-style shop with a blackletter logo, a two-photo hero, a red last-chance band, a black deals band (buy 1, get 1 30% off, free shipping on 3+, free earrings), a scrolling red announcement bar and a lookbook of 58 model photos on red velvet with a See all button. Like a Shopify jewelry collection page.">
-<meta name="description" content="Metal Mortuary: gothic crucifix necklaces and chokers. The final collection, with no restocks.">
+<meta name="claude:search" content="A storefront website for Metal Mortuary, a goth jewelry brand selling crucifix necklaces, chokers and earrings with enamel crosses and blood red drops. Visitors browse a product grid, filter, search, add pieces to a bag with a deal progress bar and check out with Stripe. White streetwear-style shop with a blackletter logo, a two-photo hero, a red last-chance band, a black deals band (buy 1, get 1 30% off, free shipping on 3+, free earrings), a scrolling red announcement bar and a coven lookbook of model photos on red velvet, one tile per piece. Like a Shopify jewelry collection page.">
+<meta name="description" content="Metal Mortuary: gothic crucifix necklaces, chokers and earrings. The final collection, with no restocks.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Metal Mortuary: the final collection">
-<meta property="og:description" content="Gothic crucifix necklaces and chokers. Last chance, no restocks.">
+<meta property="og:description" content="Gothic crucifix necklaces, chokers and earrings. Last chance, no restocks.">
 <meta property="og:url" content="https://metal-mortuary-website.zaraiasantos.workers.dev/">
 <meta property="og:image" content="https://metal-mortuary-website.zaraiasantos.workers.dev/images/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -122,14 +122,16 @@ header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid 
 .empty{grid-column:1/-1;text-align:center;color:var(--mute);padding:60px 0}
 
 /* category tiles */
-.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding-block:24px 56px}
-@media(max-width:900px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;padding-block:24px 56px}
+@media(max-width:1100px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .tile{position:relative;border-radius:4px;overflow:hidden;aspect-ratio:3/4;text-decoration:none;color:#fff;background:#111}
 .tile img{width:100%;height:100%;object-fit:cover;object-position:center 60%;transition:transform .5s}
 .tile:hover img{transform:scale(1.04)}
 .tile div{position:absolute;inset:auto 0 0 0;padding:22px;background:linear-gradient(transparent,rgba(0,0,0,.75))}
 .tile h3{font-size:clamp(17px,2vw,22px)}
 .tile span{font-size:14px;opacity:.85}
+@media(min-width:1101px){.tile div{padding:16px}.tile h3{font-size:clamp(16px,1.35vw,20px)}.tile span{font-size:13px}}
 .sec-h{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;padding-top:56px}
 .hero{position:relative;display:grid;grid-template-columns:1fr 1fr;background:#000;height:min(82vh,760px);min-height:520px;grid-template-rows:100%;overflow:hidden}
 .hero img{width:100%;height:100%;object-fit:cover;object-position:center 60%}
@@ -256,6 +258,7 @@ html:has(#zoom[open]),html:has(#look[open]){overflow:hidden}
 .lnav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:var(--ink);font-size:28px;line-height:1;box-shadow:0 1px 6px rgba(0,0,0,.25)}
 .lnav:hover{background:var(--red);color:#fff}
 .lnav.prev{left:10px}.lnav.next{right:10px}
+.lclub{margin:0;font-weight:600;line-height:1.5}
 @media(max-width:760px){.zwrap{grid-template-columns:1fr}.zimg{max-width:100%;max-height:60vh;margin:auto}.zinfo{padding:18px 20px 22px}.zinfo h2{font-size:24px}}
 @media(max-width:760px) and (max-height:700px){.zimg{max-height:calc(100vh - 310px)}}
 
@@ -267,9 +270,10 @@ html:has(#zoom[open]),html:has(#look[open]){overflow:hidden}
 .gtile img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
 .gtile:hover img{transform:scale(1.04)}
 .gtile span{position:absolute;left:0;right:0;bottom:0;padding:28px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.7));font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;text-align:left}
+.gtile span small{display:block;margin-top:3px;font-size:11px;font-weight:600;letter-spacing:.04em;opacity:.85}
 .gtile:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-/* the first 12 photos (8 on phones) show until "See all" is pressed */
-.gallery:not(.all) .gtile:nth-child(n+13){display:none}
+/* the first 16 tiles (8 on phones) show until "See all" is pressed */
+.gallery:not(.all) .gtile:nth-child(n+17){display:none}
 @media(max-width:700px){.gallery:not(.all) .gtile:nth-child(n+9){display:none}}
 .gallery+.gmore{margin-top:-28px;padding-bottom:56px;text-align:center}
 @media(min-width:701px){.gmore.fits{display:none}}
@@ -294,7 +298,7 @@ html:has(#zoom[open]),html:has(#look[open]){overflow:hidden}
         <button class="ic" id="mBtn" type="button" aria-label="Menu" aria-haspopup="dialog" aria-controls="menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
       </div>
     </div>
-    <div id="searchRow"><input id="q" type="search" placeholder="Search necklaces" aria-label="Search products"></div>
+    <div id="searchRow"><input id="q" type="search" placeholder="Search the collection" aria-label="Search products"></div>
   </div>
 </header>
 
@@ -304,7 +308,7 @@ html:has(#zoom[open]),html:has(#look[open]){overflow:hidden}
   <img src="images/golgotha-crimson.webp" alt="Golgotha Crimson necklace with a crucifix figure and two red crosses">
   <div class="hcopy">
     <h1>The final collection</h1>
-    <p>The last of our crucifix necklaces. No restocks, ever.</p>
+    <p>The last of our crucifix necklaces, chokers and earrings. No restocks, ever.</p>
     <a class="btn" href="#shop">Shop now</a>
   </div>
 </section>
@@ -322,7 +326,7 @@ html:has(#zoom[open]),html:has(#look[open]){overflow:hidden}
   <div class="wrap">
     <div class="chead">
       <h2 id="ctitle">Shop all</h2>
-      <p>Crucifix necklaces and chokers in antique silver tones, with enamel crosses and blood red drops.</p>
+      <p>Crucifix necklaces, chokers and earrings in antique silver tones, with enamel crosses and blood red drops.</p>
       <p class="soon" id="soon" hidden>Online checkout opens soon.</p>
     </div>
     <div class="pills" id="pills" role="group" aria-label="Filter by collection"></div>
@@ -339,7 +343,7 @@ html:has(#zoom[open]),html:has(#look[open]){overflow:hidden}
 <section class="pad" id="worn" hidden>
   <div class="wrap">
     <div class="sec-h"><h2>Worn by the coven</h2></div>
-    <p class="gsub" id="gSub">From our Metal Mortuary shoot. Tap a photo to see it larger.</p>
+    <p class="gsub" id="gSub">For the ones who never fit in, and found each other anyway. Every piece here is part of the final collection, and once it’s gone, only the coven will have it. Find the one that’s yours.</p>
     <div class="gallery" id="gallery"></div>
     <div class="gmore" id="gMoreBox" hidden><button class="btn line" id="gMore" type="button" aria-controls="gallery" aria-expanded="false"></button></div>
   </div>
@@ -407,7 +411,7 @@ html:has(#zoom[open]),html:has(#look[open]){overflow:hidden}
       <div class="lab" id="zCol"></div>
       <h2 id="zName"></h2>
       <p class="m" id="zDesc"></p>
-      <p class="m zmat">Stainless steel chain, about 14–16 inches long</p>
+      <p class="m zmat" id="zMat"></p>
       <div class="zthumbs" id="zThumbs" role="group" aria-label="Photos" hidden></div>
       <div class="pr" id="zPrice"></div>
       <div id="zStock"></div>
@@ -434,6 +438,7 @@ html:has(#zoom[open]),html:has(#look[open]){overflow:hidden}
       <div class="lab" id="lCount"></div>
       <h2 id="lName"></h2>
       <p class="m" id="lDesc"></p>
+      <p class="lclub" id="lClub">Part of the final collection. Wear it, and you’re one of us.</p>
       <button class="btn" id="lShop" type="button"></button>
     </div>
   </div>
@@ -443,9 +448,11 @@ html:has(#zoom[open]),html:has(#look[open]){overflow:hidden}
 {
 const cols=[
   {n:'Shop all',d:'Every piece in the final collection',img:'trinity-noir',f:'All'},
-  {n:'Sanguis',d:'A single crucifix figure with a blood drop',img:'sanguis',f:'Sanguis'},
+  {n:'Sanguis',d:'The crucifix figure with blood red drops',img:'sanguis',f:'Sanguis'},
   {n:'Golgotha & Vigil',d:'The figure flanked by two crosses',img:'golgotha-crimson',f:'Golgotha & Vigil'},
-  {n:'Trinity',d:'Three enamel crosses on heavy chain',img:'trinity-crimson',f:'Trinity'}
+  {n:'Trinity',d:'Three enamel crosses on heavy chain',img:'trinity-crimson',f:'Trinity'},
+  {n:'Chains & Chokers',d:'Heavy chain, O-rings, spiders and hearts',img:'spider-choker',a:'Close-up of the Spider Choker being worn',f:'Chains & Chokers'},
+  {n:'Earrings',d:'Crucifixes, spiders, daggers and red drips',img:'three-red-drip-earrings',a:'Close-up of the Three Red Drip Earrings being worn',f:'Earrings'}
 ];
 const faqs=[
   ['Will you restock?','No. This is the last of our inventory and we will not be restocking. When a piece sells out, it will not come back.'],
@@ -462,7 +469,8 @@ const faqs=[
 const $=i=>document.getElementById(i);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>'$'+(n%1?n.toFixed(2):n.toFixed(0));
-const pic=i=>`<img src="images/${i.img||i.id}.webp" alt="${esc(i.n)} necklace on a black velvet bust" loading="lazy" width="720" height="960">`;
+// A piece's photo is images/ID.webp. Pieces photographed on the velvet bust need no "alt" in products.json; the others have one.
+const pic=i=>`<img src="images/${i.img||i.id}.webp" alt="${esc(i.a||`${i.n} necklace on a black velvet bust`)}" loading="lazy" width="720" height="960">`;
 const ann=['Last chance: final stock','A free pair of earrings with every order','No restocks, ever','Ships within 1–3 days','When it is gone, it is gone for good','Get yours before it sells out'];
 
 // Products, prices and starting stock live in products.json, shared with the checkout code.
@@ -520,7 +528,7 @@ function drawGrid(){
   let list=items.filter(i=>(filter==='All'||i.t===filter)&&(!q||(i.n+' '+i.m).toLowerCase().includes(q)));
   if(sort==='az')list=[...list].sort((a,b)=>a.n.localeCompare(b.n));
   if(sort==='za')list=[...list].sort((a,b)=>b.n.localeCompare(a.n));
-  $('grid').innerHTML=list.length?list.map(i=>`<article class="card${gone(i)?' sold':''}"><div class="pic"><button class="zbtn" type="button" data-zoom="${esc(i.id)}" aria-label="See ${i.w?'larger photos':'a larger photo'} of ${esc(i.n)}">${pic(i)}${i.w&&!gone(i)?`<img class="alt" src="images/worn/${esc(i.w)}-sm.webp" alt="" loading="lazy" width="720" height="960">`:''}</button><span class="badge${gone(i)?' sold':i.best?' best':''}">${gone(i)?'Sold out':i.best?'Best seller':'Last chance'}</span>${canBuy(i)?`<button class="qadd" type="button" data-id="${esc(i.id)}">Add to bag</button>`:''}</div><div class="lab">${esc(i.t)}</div><h3>${esc(i.n)}</h3><div class="m">${esc(i.m)}</div><div class="pr">${gone(i)?'Sold out':i.p?fmt(i.p):'Price soon'}</div>${stockLine(i)}</article>`).join(''):'<p class="empty">No pieces match your search.</p>';
+  $('grid').innerHTML=list.length?list.map(i=>`<article class="card${gone(i)?' sold':''}"><div class="pic"><button class="zbtn" type="button" data-zoom="${esc(i.id)}" aria-label="See ${i.w?'larger photos':'a larger photo'} of ${esc(i.n)}">${pic(i)}${i.w&&!gone(i)?`<img class="alt" src="images/worn/${esc(i.w)}-sm.webp" alt="" loading="lazy" width="720" height="960">`:''}</button><span class="badge${gone(i)?' sold':i.best?' best':''}">${gone(i)?'Sold out':i.best?'Best seller':i.p?'Last chance':'Just added'}</span>${canBuy(i)?`<button class="qadd" type="button" data-id="${esc(i.id)}">Add to bag</button>`:''}</div><div class="lab">${esc(i.t)}</div><h3>${esc(i.n)}</h3><div class="m">${esc(i.m)}</div><div class="pr">${gone(i)?'Sold out':i.p?fmt(i.p):'Price soon'}</div>${stockLine(i)}</article>`).join(''):'<p class="empty">No pieces match your search.</p>';
   $('cnt').textContent=list.length+(list.length===1?' product':' products');
   $('ctitle').textContent=filter==='All'?'Shop all':filter;
   document.querySelectorAll('#pills button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===filter));
@@ -569,7 +577,7 @@ async function load(){
     ship=d.shipping||null;tax=d.automaticTax===true;
     const fp=ship&&ship.freeFromPieces;freeN=Number.isInteger(fp)&&fp>1?fp:0;
     const pc=d.promo&&d.promo.percentOff;promo=typeof pc==='number'&&pc>0&&pc<100?pc:0;if(promo||freeN)drawText();
-    items=d.products.map(x=>({id:x.id,n:x.name,t:x.collection,m:x.desc,p:x.price,stock:x.stock,best:x.best,sold:x.sold,w:safe(x.worn),pairs:Array.isArray(x.pairs)?x.pairs.filter(v=>typeof v==='string'):[]}));
+    items=d.products.map(x=>({id:x.id,n:x.name,t:x.collection,m:x.desc,p:x.price,stock:x.stock,best:x.best,sold:x.sold,w:safe(x.worn),a:typeof x.alt==='string'?x.alt:'',x:typeof x.details==='string'?x.details:'Stainless steel chain, about 14–16 inches long',pairs:Array.isArray(x.pairs)?x.pairs.filter(v=>typeof v==='string'):[]}));
     gallery=(Array.isArray(d.gallery)?d.gallery:[]).filter(g=>g&&safe(g.photo));
   }catch(e){$('grid').innerHTML='<p class="empty">The collection could not load. Please refresh the page.</p>';return}
   drawGrid();drawGallery();
@@ -610,12 +618,12 @@ function zPhoto(k){
 function openZoom(id,worn){
   const i=items.find(x=>x.id===id);if(!i)return;zId=id;
   const g=i.w&&gallery.find(x=>x.photo===i.w);
-  zPhotos=[{src:`images/${i.img||i.id}.webp`,alt:`${i.n} necklace on a black velvet bust`,label:'Photo on a velvet bust'}];
+  zPhotos=[{src:`images/${i.img||i.id}.webp`,alt:i.a||`${i.n} necklace on a black velvet bust`,label:i.a?'Close-up photo':'Photo on a velvet bust'}];
   if(i.w)zPhotos.push({src:`images/worn/${i.w}-sm.webp`,alt:g&&g.alt?g.alt:`${i.n} being worn`,label:'Photo of it being worn'});
   $('zThumbs').hidden=zPhotos.length<2;
   $('zThumbs').innerHTML=zPhotos.length<2?'':zPhotos.map((p,k)=>`<button type="button" data-k="${k}" aria-label="${esc(p.label)}" aria-pressed="false"><img src="${esc(p.src)}" alt="" width="54" height="72"></button>`).join('');
   zPhoto(worn&&zPhotos.length>1?1:0);
-  $('zCol').textContent=i.t;$('zName').textContent=i.n;$('zDesc').textContent=i.m;
+  $('zCol').textContent=i.t;$('zName').textContent=i.n;$('zDesc').textContent=i.m;$('zMat').textContent=i.x;$('zMat').hidden=!i.x;
   $('zPrice').textContent=gone(i)?'Sold out':i.p?fmt(i.p):'Price soon';
   $('zStock').innerHTML=stockLine(i);$('zAdd').hidden=!canBuy(i);
   const zr=dealRows();
@@ -679,21 +687,29 @@ zoom.addEventListener('click',e=>{if(e.target===zoom)zoom.close()});
 $('zAdd').addEventListener('click',()=>{zoom.close();addToBag(zId)});
 $('zThumbs').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(b)zPhoto(+b.dataset.k)});
 
-// "Worn by the coven": photos from the shoot, listed under "gallery" in products.json.
-// A photo links to a piece when that piece has the photo as its "worn" photo, otherwise to the photo's collection.
-// A photo with neither shows pieces that aren't for sale, and the text says so.
+// "Worn by the coven", the lookbook: photos from the shoot, listed under "gallery" in products.json.
+// Photos with the same "piece" (a product id) share one tile, in the order of their first photo. A tile opens the
+// piece's first photo, and the arrows go on through every photo of every piece. A photo without "piece" links to the
+// piece that has it as its "worn" photo, or else to its "collection", and gets a tile of its own.
+let looks=[],flat=[];
 function drawGallery(){
   $('worn').hidden=$('navWorn').hidden=$('mWorn').hidden=!gallery.length;
-  $('gallery').innerHTML=gallery.map((g,n)=>`<button class="gtile" type="button" data-g="${n}" aria-haspopup="dialog"><img src="images/worn/${esc(g.photo)}-sm.webp" alt="${esc(g.alt||'A piece being worn')}" loading="lazy" width="720" height="960">${g.collection?`<span>${esc(g.collection)}</span>`:''}</button>`).join('');
-  const own=gallery.filter(g=>!lookPiece(g)&&!lookCol(g)).length;
-  $('gSub').textContent=`From our Metal Mortuary shoot. ${own===gallery.length?'The pieces worn here aren’t part of the final collection. ':own?'Not every piece worn here is part of the final collection. ':''}Tap a photo to see it larger.`;
-  $('gMoreBox').hidden=gallery.length<=8;
-  $('gMoreBox').classList.toggle('fits',gallery.length<=12);
+  const by=new Map();looks=[];
+  gallery.forEach((g,n)=>{const k=g.piece?'p:'+g.piece:'n:'+n;if(!by.has(k)){const L={photos:[]};by.set(k,L);looks.push(L)}by.get(k).photos.push(g)});
+  flat=looks.flatMap(L=>L.photos.map((g,k)=>({g,L,k})));
+  let at=0;
+  $('gallery').innerHTML=looks.map(L=>{
+    const g=L.photos[0],p=lookPiece(g),c=lookCol(g),name=p?p.n:c?c.n:'',n=L.photos.length;
+    const tile=`<button class="gtile" type="button" data-g="${at}" aria-haspopup="dialog"><img src="images/worn/${esc(g.photo)}-sm.webp" alt="${esc(g.alt||'A piece being worn')}" loading="lazy" width="720" height="960">${name?`<span>${esc(name)}${n>1?`<small>${n} photos</small>`:''}</span>`:''}</button>`;
+    at+=n;return tile;
+  }).join('');
+  $('gMoreBox').hidden=looks.length<=8;
+  $('gMoreBox').classList.toggle('fits',looks.length<=16);
   moreText();
 }
 function moreText(){
-  const all=$('gallery').classList.contains('all');
-  $('gMore').textContent=all?'Show fewer photos':`See all ${gallery.length} photos`;
+  const all=$('gallery').classList.contains('all'),what=looks.some(L=>L.photos.length>1||lookPiece(L.photos[0]))?'pieces':'photos';
+  $('gMore').textContent=all?`Show fewer ${what}`:`See all ${looks.length} ${what}`;
   $('gMore').setAttribute('aria-expanded',String(all));
 }
 $('gMore').addEventListener('click',()=>{
@@ -703,19 +719,19 @@ $('gMore').addEventListener('click',()=>{
   else $('gMore').scrollIntoView({block:'center'});
 });
 const look=$('look');let gi=0;
-const lookPiece=g=>items.find(i=>i.w&&i.w===g.photo);
+const lookPiece=g=>items.find(i=>i.id===g.piece)||items.find(i=>i.w&&i.w===g.photo);
 const lookCol=g=>cols.find(c=>c.f!=='All'&&c.f===g.collection);
 function showLook(n){
-  if(!gallery.length)return;
-  gi=(n%gallery.length+gallery.length)%gallery.length;
-  const g=gallery[gi],p=lookPiece(g),c=lookCol(g);
+  if(!flat.length)return;
+  gi=(n%flat.length+flat.length)%flat.length;
+  const {g,L,k}=flat[gi],p=lookPiece(g),c=lookCol(g);
   $('lImg').src=`images/worn/${g.photo}.webp`;$('lImg').alt=g.alt||'A piece being worn';
-  $('lCount').textContent=`Photo ${gi+1} of ${gallery.length}`;
-  $('lName').textContent=p?p.n:c?c.n:'Worn by the coven';
-  $('lDesc').textContent=p?p.m:c?c.d:'The pieces in this photo aren’t part of the final collection.';
-  $('lShop').textContent=p?'See this piece':c?`Shop ${c.n}`:'Shop the final collection';
-  $('lPrev').hidden=$('lNext').hidden=gallery.length<2;
-  if(gallery.length>1)new Image().src=`images/worn/${gallery[(gi+1)%gallery.length].photo}.webp`;
+  $('lCount').textContent=L.photos.length>1?`Worn by the coven · Photo ${k+1} of ${L.photos.length}`:'Worn by the coven';
+  $('lName').textContent=p?p.n:c?c.n:'The final collection';
+  $('lDesc').textContent=p?p.m:c?c.d:'';$('lDesc').hidden=!(p||c);
+  $('lShop').textContent=p?'See this piece':c?`Shop ${c.n}`:'Find your piece';
+  $('lPrev').hidden=$('lNext').hidden=flat.length<2;
+  if(flat.length>1)new Image().src=`images/worn/${flat[(gi+1)%flat.length].g.photo}.webp`;
 }
 $('gallery').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;showLook(+b.dataset.g);try{look.showModal()}catch(err){look.setAttribute('open','')}});
 $('lPrev').addEventListener('click',()=>showLook(gi-1));
@@ -724,8 +740,8 @@ $('lClose').addEventListener('click',()=>look.close());
 look.addEventListener('click',e=>{if(e.target===look)look.close()});
 look.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')showLook(gi-1);else if(e.key==='ArrowRight')showLook(gi+1)});
 $('lShop').addEventListener('click',()=>{
-  const g=gallery[gi],p=lookPiece(g),c=lookCol(g);look.close();
-  if(p)return openZoom(p.id,true);
+  const g=flat[gi].g,p=lookPiece(g),c=lookCol(g);look.close();
+  if(p)return openZoom(p.id,g.photo===p.w);
   setFilter(c?c.f:'All');$('shop').scrollIntoView();
 });
 $('lines').addEventListener('click',e=>{
