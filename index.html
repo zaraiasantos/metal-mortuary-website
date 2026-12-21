@@ -483,7 +483,8 @@ const known=i=>Number.isInteger(i.stock);
 const leftOf=i=>known(i)?(i.id in left?left[i.id]:i.stock):null;
 const gone=i=>i.sold||leftOf(i)===0;
 const canBuy=i=>ready&&!gone(i)&&i.p>0&&known(i);
-const stockLine=i=>{const n=leftOf(i);return gone(i)||!(n>0)?'':n<=3?`<div class="stk low">Only ${n} left</div>`:`<div class="stk">${n} in stock</div>`};
+// A piece with a price but no stock count yet is on its way: it says so, and can't be added to the bag.
+const stockLine=i=>{const n=leftOf(i);if(!gone(i)&&i.p>0&&!known(i))return '<div class="stk">Coming soon</div>';return gone(i)||!(n>0)?'':n<=3?`<div class="stk low">Only ${n} left</div>`:`<div class="stk">${n} in stock</div>`};
 
 const types=['All',...cols.filter(c=>c.f!=='All').map(c=>c.f)];
 $('pills').innerHTML=types.map(t=>`<button type="button" data-t="${esc(t)}" aria-pressed="false">${t==='All'?'Shop all':esc(t)}</button>`).join('');
@@ -528,7 +529,7 @@ function drawGrid(){
   let list=items.filter(i=>(filter==='All'||i.t===filter)&&(!q||(i.n+' '+i.m).toLowerCase().includes(q)));
   if(sort==='az')list=[...list].sort((a,b)=>a.n.localeCompare(b.n));
   if(sort==='za')list=[...list].sort((a,b)=>b.n.localeCompare(a.n));
-  $('grid').innerHTML=list.length?list.map(i=>`<article class="card${gone(i)?' sold':''}"><div class="pic"><button class="zbtn" type="button" data-zoom="${esc(i.id)}" aria-label="See ${i.w?'larger photos':'a larger photo'} of ${esc(i.n)}">${pic(i)}${i.w&&!gone(i)?`<img class="alt" src="images/worn/${esc(i.w)}-sm.webp" alt="" loading="lazy" width="720" height="960">`:''}</button><span class="badge${gone(i)?' sold':i.best?' best':''}">${gone(i)?'Sold out':i.best?'Best seller':i.p?'Last chance':'Just added'}</span>${canBuy(i)?`<button class="qadd" type="button" data-id="${esc(i.id)}">Add to bag</button>`:''}</div><div class="lab">${esc(i.t)}</div><h3>${esc(i.n)}</h3><div class="m">${esc(i.m)}</div><div class="pr">${gone(i)?'Sold out':i.p?fmt(i.p):'Price soon'}</div>${stockLine(i)}</article>`).join(''):'<p class="empty">No pieces match your search.</p>';
+  $('grid').innerHTML=list.length?list.map(i=>`<article class="card${gone(i)?' sold':''}"><div class="pic"><button class="zbtn" type="button" data-zoom="${esc(i.id)}" aria-label="See ${i.w?'larger photos':'a larger photo'} of ${esc(i.n)}">${pic(i)}${i.w&&!gone(i)?`<img class="alt" src="images/worn/${esc(i.w)}-sm.webp" alt="" loading="lazy" width="720" height="960">`:''}</button><span class="badge${gone(i)?' sold':i.best?' best':''}">${gone(i)?'Sold out':i.best?'Best seller':i.p&&known(i)?'Last chance':'Just added'}</span>${canBuy(i)?`<button class="qadd" type="button" data-id="${esc(i.id)}">Add to bag</button>`:''}</div><div class="lab">${esc(i.t)}</div><h3>${esc(i.n)}</h3><div class="m">${esc(i.m)}</div><div class="pr">${gone(i)?'Sold out':i.p?fmt(i.p):'Price soon'}</div>${stockLine(i)}</article>`).join(''):'<p class="empty">No pieces match your search.</p>';
   $('cnt').textContent=list.length+(list.length===1?' product':' products');
   $('ctitle').textContent=filter==='All'?'Shop all':filter;
   document.querySelectorAll('#pills button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===filter));
