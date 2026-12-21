@@ -9,7 +9,7 @@ Live at https://metal-mortuary-website.zaraiasantos.workers.dev
 Everything about the pieces lives in `products.json`, one piece per line:
 
 - `price`: the price in US dollars.
-- `stock`: how many you had when the shop opened. The site subtracts orders by itself, so you don't change this when something sells.
+- `stock`: how many you had when the shop opened. The site subtracts orders by itself, so you don't change this when something sells. Customers only see how many are left once a piece is low: "Only 3 left" or fewer, in red. Above that, no number shows. The cut-off is `LOW` in `index.html`.
 - A piece without a `stock` count is shown but not sold yet: its card says "Just added" and "Coming soon" under its price ("Price soon" if it has no `price` either), it has no Add to bag button, and checkout refuses it. The 16 pieces from the shoot are like this for now: $25 each, with no stock count yet. To put one on sale, add its stock to its line, for example `"stock": 3, ` right after `"price": 25, `, with the real number you have.
 - `collection`: the collection it's listed under: `Sanguis`, `Golgotha & Vigil`, `Trinity`, `Chains & Chokers` or `Earrings`. The collection tiles and the collection links in the menu are the `cols` list in `index.html`.
 - `desc`: the short line under the name.
@@ -126,7 +126,7 @@ look-08 and look-17 were first saved from "Photo Dec 20 2026, 1 02 39 PM (17).jp
 - Stock left is `stock` minus the pieces in paid and still-open checkouts. An unpaid checkout holds its pieces for about 30 minutes, then releases them.
 - After paying, Stripe sends the customer back to the site, which shows a thank-you message and empties the bag.
 - The old GitHub Pages address sends visitors on to the Cloudflare address.
-- Without the checkout service, the site still shows every piece, price and stock count, with "Online checkout opens soon".
+- Without the checkout service, the site still shows every piece and price, and "Only 3 left" or fewer on pieces that are low, with "Online checkout opens soon".
 - A piece missing its `price` or its `stock` isn't in `/api/stock`, and `worker.js` refuses a bag that has one, before anything is sent to Stripe.
 - `.assetsignore` lists the files Cloudflare keeps off the public site, such as `worker.js` and this README. If you add a private file, list it there too.
 

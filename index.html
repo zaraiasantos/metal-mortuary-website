@@ -226,6 +226,7 @@ html:has(#zoom[open]),html:has(#look[open]){overflow:hidden}
 .zinfo .m{color:var(--mute);line-height:1.5;margin:0}
 .zinfo .zmat{font-size:14px;margin-top:-6px}
 .zinfo .pr{font-size:18px;font-weight:700}
+#zStock:empty{display:none}
 .zinfo .btn{margin-top:8px}
 .zx{position:absolute;z-index:2;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--ink);font-size:26px;line-height:1;cursor:pointer;box-shadow:0 1px 6px rgba(0,0,0,.25)}
 .zx:hover{background:var(--red);color:#fff}
@@ -483,8 +484,11 @@ const known=i=>Number.isInteger(i.stock);
 const leftOf=i=>known(i)?(i.id in left?left[i.id]:i.stock):null;
 const gone=i=>i.sold||leftOf(i)===0;
 const canBuy=i=>ready&&!gone(i)&&i.p>0&&known(i);
+// How many are left only shows once a piece is low: LOW or fewer. Above that, no number shows.
+const LOW=3;
+const isLow=i=>{const n=leftOf(i);return !gone(i)&&n>0&&n<=LOW};
 // A piece with a price but no stock count yet is on its way: it says so, and can't be added to the bag.
-const stockLine=i=>{const n=leftOf(i);if(!gone(i)&&i.p>0&&!known(i))return '<div class="stk">Coming soon</div>';return gone(i)||!(n>0)?'':n<=3?`<div class="stk low">Only ${n} left</div>`:`<div class="stk">${n} in stock</div>`};
+const stockLine=i=>!gone(i)&&i.p>0&&!known(i)?'<div class="stk">Coming soon</div>':isLow(i)?`<div class="stk low">Only ${leftOf(i)} left</div>`:'';
 
 const types=['All',...cols.filter(c=>c.f!=='All').map(c=>c.f)];
 $('pills').innerHTML=types.map(t=>`<button type="button" data-t="${esc(t)}" aria-pressed="false">${t==='All'?'Shop all':esc(t)}</button>`).join('');
@@ -655,7 +659,7 @@ function drawPairs(i){
 // would really cost in cents; when the promotion makes that less than the price, both prices show.
 function pairRow(x,now,tag){
   const n=leftOf(x),price=now<cents(x)?`<s><span class="vh">was </span>${fmt(x.p)}</s> <span class="now"><span class="vh">now </span>${fmt(now/100)}</span>`:fmt(x.p);
-  return `<li><button class="zpv" type="button" data-pair="${esc(x.id)}"><img src="images/${esc(x.id)}.webp" alt="" width="54" height="72" loading="lazy"><span><b>${esc(x.n)}</b><small>${price} · ${n<=3?`<em>Only ${n} left</em>`:`${n} in stock`}</small>${tag?`<small class="unl">${esc(tag)}</small>`:''}</span></button><button class="zpa" type="button" data-add="${esc(x.id)}"><span>Add</span><span class="vh"> ${esc(x.n)} to bag</span></button></li>`;
+  return `<li><button class="zpv" type="button" data-pair="${esc(x.id)}"><img src="images/${esc(x.id)}.webp" alt="" width="54" height="72" loading="lazy"><span><b>${esc(x.n)}</b><small>${price}${isLow(x)?` · <em>Only ${n} left</em>`:''}</small>${tag?`<small class="unl">${esc(tag)}</small>`:''}</span></button><button class="zpa" type="button" data-add="${esc(x.id)}"><span>Add</span><span class="vh"> ${esc(x.n)} to bag</span></button></li>`;
 }
 // "Complete the look" in the bag: one more piece, from the pairs of the pieces in the bag (the latest added first),
 // or else a piece in stock from a collection that isn't in the bag yet.
