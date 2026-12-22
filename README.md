@@ -13,7 +13,7 @@ Everything about the pieces lives in `products.json`, one piece per line:
 - A piece without a `stock` count is shown but not sold yet: its card says "Just added" and "Coming soon" under its price ("Price soon" if it has no `price` either), it has no Add to bag button, and checkout refuses it. The 16 pieces from the shoot are like this for now: $25 each, with no stock count yet. To put one on sale, add its stock to its line, for example `"stock": 3, ` right after `"price": 25, `, with the real number you have.
 - `collection`: the collection it's listed under: `Sanguis`, `Golgotha & Vigil`, `Trinity`, `Chains & Chokers` or `Earrings`. The collection tiles and the collection links in the menu are the `cols` list in `index.html`.
 - `desc`: the short line under the name.
-- `details`: the line under that in the larger view, about the chain. Leave it out to show "Stainless steel chain, about 14–16 inches long". `""` shows no line, which is how the 16 pieces from the shoot are set until their chains and lengths are confirmed.
+- `details`: the line under that in the larger view, about the chain, or for earrings "Sold as a pair, with stainless steel hooks". Leave it out to show "Stainless steel chain, about 14–16 inches long". `""` shows no line, which is how the 11 necklaces and chokers from the shoot are set until their chains and lengths are confirmed.
 - `alt`: describes the piece's photo for people using screen readers. Leave it out for the velvet bust wording ("Sanguis necklace on a black velvet bust").
 - `worn`: the piece's second photo. See "Photos of the pieces being worn" below.
 - `"best": true`: adds a Best seller badge. Only use it for pieces that really sell best.
