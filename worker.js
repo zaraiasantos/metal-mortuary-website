@@ -6,6 +6,9 @@
 //
 // Stock left = "stock" in products.json minus the pieces in this shop's paid and still-open
 // Stripe checkouts. An unpaid checkout holds its pieces until it expires (about 30 minutes).
+//
+// Necklaces come in the chain lengths set by "chainLengths" in products.json. A bag line for one is
+// "id@length", for example "sanguis@16"; a piece with "lengths": false (the earrings) is just "id".
 
 const STORE = 'metal-mortuary';
 const HOLD_MINUTES = 31; // Stripe's shortest checkout lifetime is 30 minutes
@@ -48,22 +51,37 @@ async function checkout(request, env) {
 
   const body = await request.json().catch(() => null);
   const bag = body && body.items && typeof body.items === 'object' ? body.items : {};
+  const lens = chainLengths(cat);
   const lines = [];
-  for (const [id, qty] of Object.entries(bag)) {
+  for (const [key, qty] of Object.entries(bag)) {
+    const [id, size, extra] = key.split('@');
     const p = cat.products.find((x) => x.id === id);
     const n = Number(qty);
-    if (!p || !Number.isInteger(n) || n < 1 || n > MAX_PER_PIECE) {
+    if (!p || extra !== undefined || !Number.isInteger(n) || n < 1 || n > MAX_PER_PIECE) {
       return json({ error: 'Something in your bag could not be found. Please refresh the page.' }, 400);
     }
     if (!forSale(p)) return json({ error: `${p.name} isn't for sale right now.` }, 400);
-    lines.push({ p, n });
+    let len = null;
+    if (size !== undefined) {
+      len = /^\d{1,2}(\.5)?$/.test(size) ? Number(size) : NaN;
+      if (!takesLength(lens, p)) return json({ error: 'Something in your bag could not be found. Please refresh the page.' }, 400);
+    }
+    if (takesLength(lens, p)) {
+      if (len === null) return json({ error: `Please choose a chain length for ${p.name}.` }, 400);
+      if (!lens.options.includes(len) && !customOK(lens, len)) return json({ error: `${p.name} can't be made in that length. ${lengthRule(lens)}` }, 400);
+    }
+    lines.push({ p, n, len, custom: len !== null && !lens.options.includes(len) });
   }
   if (!lines.length) return json({ error: 'Your bag is empty.' }, 400);
 
+  // Stock is counted by piece, whatever the chain length.
+  const want = {};
+  for (const l of lines) want[l.p.id] = (want[l.p.id] || 0) + l.n;
   const left = remaining(cat.products, await taken(env));
-  const short = lines.filter((l) => l.n > (left[l.p.id] || 0));
+  const short = Object.keys(want).filter((id) => want[id] > (left[id] || 0));
   if (short.length) {
-    const what = short.map((l) => (left[l.p.id] ? `only ${left[l.p.id]} ${l.p.name} left` : `${l.p.name} just sold out`));
+    const name = (id) => cat.products.find((x) => x.id === id).name;
+    const what = short.map((id) => (left[id] ? `only ${left[id]} ${name(id)} left` : `${name(id)} just sold out`));
     return json({ error: `Sorry, ${what.join(' and ')}. We've updated your bag.`, left }, 409);
   }
 
@@ -78,7 +96,7 @@ async function checkout(request, env) {
     ['cancel_url', `${origin}/#shop`],
     ['expires_at', String(Math.floor(Date.now() / 1000) + HOLD_MINUTES * 60)],
     ['metadata[store]', STORE],
-    ['metadata[items]', lines.map((l) => `${l.p.id}:${l.n}`).join(',')],
+    ['metadata[items]', Object.keys(want).map((id) => `${id}:${want[id]}`).join(',')],
     [`${rate}[type]`, 'fixed_amount'],
     [`${rate}[display_name]`, free ? `Free ${label}` : label],
     [`${rate}[fixed_amount][amount]`, free ? '0' : String(Math.round(cat.shipping.amount * 100))],
@@ -121,18 +139,36 @@ function promoPercent(cat) {
 // the pieces are lined up from the highest price down, and every second one is discounted. A discounted piece
 // gets its own line at the lower price, named "(30% off)", so Stripe's page and the receipt show the discount.
 // index.html works out the same discount for the bag, so the two must stay in step.
+// A necklace's line names its chain length, for example 'Sanguis, 16" chain' or 'Sanguis, custom 18" chain'.
 function priced(lines, pct) {
-  const units = lines.flatMap((l) => Array(l.n).fill(l.p)).sort((a, b) => b.price - a.price);
+  const units = lines.flatMap((l, k) => Array(l.n).fill({ k, price: l.p.price })).sort((a, b) => b.price - a.price);
   const off = {};
-  if (pct) for (let k = 1; k < units.length; k += 2) off[units[k].id] = (off[units[k].id] || 0) + 1;
+  if (pct) for (let j = 1; j < units.length; j += 2) off[units[j].k] = (off[units[j].k] || 0) + 1;
   const rows = [];
-  for (const { p, n } of lines) {
-    const cents = Math.round(p.price * 100), cut = off[p.id] || 0;
-    if (n > cut) rows.push({ p, n: n - cut, cents, name: p.name });
-    if (cut) rows.push({ p, n: cut, cents: Math.round((cents * (100 - pct)) / 100), name: `${p.name} (${pct}% off)` });
-  }
+  lines.forEach((l, k) => {
+    const cents = Math.round(l.p.price * 100), cut = off[k] || 0;
+    const name = l.len === null ? l.p.name : `${l.p.name}, ${l.custom ? 'custom ' : ''}${l.len}" chain`;
+    if (l.n > cut) rows.push({ p: l.p, n: l.n - cut, cents, name });
+    if (cut) rows.push({ p: l.p, n: cut, cents: Math.round((cents * (100 - pct)) / 100), name: `${name} (${pct}% off)` });
+  });
   return rows;
 }
+
+// Chain lengths: "chainLengths" in products.json, for example {"options": [14, 15, 16], "customFrom": 12, "customTo": 24}.
+// "options" are the lengths to pick from, in inches. "customFrom" and "customTo" allow a length of the customer's own
+// in that range, in whole or half inches; leave them out for no custom lengths. Leave "chainLengths" out for none at all.
+// Every piece takes a length except one with "lengths": false. index.html reads the same setting.
+function chainLengths(cat) {
+  const c = cat.chainLengths;
+  if (!c || !Array.isArray(c.options)) return null;
+  const options = c.options.filter((x) => typeof x === 'number' && x > 0);
+  if (!options.length) return null;
+  const custom = typeof c.customFrom === 'number' && typeof c.customTo === 'number' && c.customFrom > 0 && c.customFrom < c.customTo;
+  return { options, from: custom ? c.customFrom : 0, to: custom ? c.customTo : 0 };
+}
+const takesLength = (lens, p) => Boolean(lens) && p.lengths !== false;
+const customOK = (lens, len) => lens.to > 0 && len >= lens.from && len <= lens.to && Number.isInteger(len * 2);
+const lengthRule = (lens) => `Please choose ${lens.options.slice(0, -1).join(', ')}${lens.options.length > 1 ? ' or ' : ''}${lens.options.at(-1)} inches${lens.to ? `, or a custom length from ${lens.from} to ${lens.to} inches` : ''}.`;
 
 // Pieces in this shop's paid ("complete") and still-open checkouts, by product id.
 async function taken(env) {

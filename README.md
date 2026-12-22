@@ -13,7 +13,8 @@ Everything about the pieces lives in `products.json`, one piece per line:
 - A piece without a `stock` count is shown but not sold yet: its card says "Just added" and "Coming soon" under its price ("Price soon" if it has no `price` either), it has no Add to bag button, and checkout refuses it. To put one on sale, add its stock to its line, for example `"stock": 3, ` right after `"price": 25, `, with the real number you have. `"stock": 0` shows the piece as sold out, which is how the Large O-Ring Skull Dagger is set.
 - `collection`: the collection it's listed under: `Sanguis`, `Golgotha & Vigil`, `Trinity`, `Chains & Chokers` or `Earrings`. The collection tiles and the collection links in the menu are the `cols` list in `index.html`.
 - `desc`: the short line under the name.
-- `details`: the line under that in the larger view, about the chain, or for earrings "Sold as a pair, with stainless steel hooks". Leave it out to show "Stainless steel chain, about 14–16 inches long". `""` shows no line, which is how the 11 necklaces and chokers from the shoot are set until their chains and lengths are confirmed.
+- `details`: the line under that in the larger view, about the chain, or for earrings "Sold as a pair, with stainless steel hooks". Leave it out to show "Stainless steel chain". `""` shows no line, which is how the 11 necklaces and chokers from the shoot are set until their chains are confirmed.
+- `lengths`: `false` for a piece that has no chain to size, which is how the 5 earrings are set. Every other piece asks for a chain length (see "Chain lengths" below).
 - `alt`: describes the piece's photo for people using screen readers. Leave it out for the velvet bust wording ("Sanguis necklace on a black velvet bust").
 - `worn`: the piece's second photo. See "Photos of the pieces being worn" below.
 - `"best": true`: adds a Best seller badge. Only use it for pieces that really sell best.
@@ -27,6 +28,18 @@ Sales tax is the `automaticTax` setting at the top of the file. Leave it `false`
 `checkoutNote`, also at the top of the file, is a short line that Stripe's checkout page shows next to the Pay button. For now it says the order comes with a free pair of earrings. To show no note, set it to `""`.
 
 `promo`, also at the top of the file, is the promotion. See "Promotions" below.
+
+`chainLengths`, also at the top of the file, is the chain lengths. See "Chain lengths" below.
+
+### Chain lengths
+
+`"chainLengths": {"options": [14, 15, 16], "customFrom": 12, "customTo": 24}` gives every necklace and choker a choice of 14, 15 or 16 inches, plus "Customize length", where the customer types a length from 12 to 24 inches, in whole or half inches. Change the numbers to change the choices. Delete `"customFrom": 12, "customTo": 24` for no custom lengths, or the whole line for no lengths at all.
+
+- A necklace's card says "Choose length" instead of "Add to bag", and opens its larger view at the lengths. Add to bag there asks for a length first. The length picked last is picked again in the next larger view, so a customer buying several pieces in one length only picks it once.
+- The bag lists each length on its own line ("16" chain", "Custom 17.5" chain"). Stock is counted by piece, whatever the length.
+- On Stripe's checkout page, the receipt and the order in your Stripe Dashboard, the length is part of the piece's name: `Sanguis, 16" chain`, or `Sanguis, custom 17.5" chain` for a custom one. Read it there before you pack an order.
+- The FAQ answer "How long are the chains?" is written from the same setting.
+- The price is the same for every length, custom ones included.
 
 Each piece's main photo is saved twice, named after its `id`: `images/<id>.webp` (720×960) for the site and `images/checkout/<id>.jpg` for Stripe's checkout page. The 15 pieces the shop opened with are on a black velvet bust, and each piece from the shoot has a close-up cropped from one of its shoot photos.
 
@@ -110,6 +123,12 @@ look-08 and look-17 were first saved from "Photo Dec 20 2026, 1 02 39 PM (17).jp
 
 </details>
 
+## Social media section
+
+The "Follow the coven" section at the very top of the page, above "The final collection" banner, previews the shop's Instagram and TikTok. It shows the handle, an Instagram and a TikTok button, and six photos from the shoot (three on phones) that link to the Instagram profile; the last one says "More on Instagram". The links are the same ones as in the footer, so if a handle changes, change both.
+
+The photos are small copies (360 by 480 pixels) in `images/social/` of lookbook photos look-06, look-04, look-03, look-15, look-25 and look-27. To show different ones, make copies of the same size from `images/worn/` and change the file names in the `social` section of `index.html`. They aren't real posts and show no likes or follower counts, so they never go out of date.
+
 ## Other pages and files
 
 - `terms.html` and `privacy.html`: the terms of sale and the privacy policy. Change the "Last updated" date at the top whenever you edit one.
@@ -121,13 +140,13 @@ look-08 and look-17 were first saved from "Photo Dec 20 2026, 1 02 39 PM (17).jp
 
 ## How checkout works
 
-- Customers fill a bag on the site and press Checkout. The bag is kept in their browser.
+- Customers fill a bag on the site and press Checkout. The bag is kept in their browser. A bag line is a piece's `id`, with `@` and the chain length for a necklace: `sanguis@16`.
 - `worker.js` runs on Cloudflare as a Worker, with its settings in `wrangler.jsonc`. It checks stock and opens a Stripe Checkout page with the pieces (less any promotion), the $6 shipping (free for 3 or more pieces), a US shipping address form and the `checkoutNote` line. Cloudflare serves the page and photos by itself.
 - Stock left is `stock` minus the pieces in paid and still-open checkouts. An unpaid checkout holds its pieces for about 30 minutes, then releases them.
 - After paying, Stripe sends the customer back to the site, which shows a thank-you message and empties the bag.
 - The old GitHub Pages address sends visitors on to the Cloudflare address.
 - Without the checkout service, the site still shows every piece and price, and "Only 3 left" or fewer on pieces that are low, with "Online checkout opens soon".
-- A piece missing its `price` or its `stock` isn't in `/api/stock`, and `worker.js` refuses a bag that has one, before anything is sent to Stripe.
+- A piece missing its `price` or its `stock` isn't in `/api/stock`, and `worker.js` refuses a bag that has one, before anything is sent to Stripe. It also refuses a necklace with no length or a length outside `chainLengths`, and earrings with a length.
 - `.assetsignore` lists the files Cloudflare keeps off the public site, such as `worker.js` and this README. If you add a private file, list it there too.
 
 ## Policies

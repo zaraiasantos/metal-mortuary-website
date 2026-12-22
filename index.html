@@ -76,6 +76,27 @@ header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid 
 /* collection head */
 .chead{padding-block:8px 18px;display:grid;gap:8px}
 .chead p{color:var(--mute);max-width:46em;margin:0}
+/* Social media preview, above the banner: the handle, Instagram and TikTok, and photos from the shoot linking to Instagram */
+.social{padding-block:36px;border-bottom:1px solid var(--line)}
+.soc{display:grid;grid-template-columns:minmax(260px,360px) 1fr;gap:clamp(24px,4vw,56px);align-items:center}
+.sock{margin:0 0 6px;color:var(--red);font-weight:700;font-size:14px;letter-spacing:.02em}
+.socc h2{margin-bottom:10px}
+.socc p.socs{margin:0 0 18px;color:var(--mute);line-height:1.5}
+.socb{display:flex;gap:10px;flex-wrap:wrap}
+.socb .btn{gap:8px;padding:0 22px}
+.socb svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.socb .ig{background:#fff;color:var(--ink)}
+.socb .ig:hover{background:var(--red);border-color:var(--red);color:#fff}
+.sgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;text-decoration:none;color:#fff}
+.sgrid span{position:relative;display:block;aspect-ratio:3/4;overflow:hidden;border-radius:8px;background:#111}
+.sgrid img{width:100%;height:100%;object-fit:cover;transition:transform .4s,filter .4s}
+.sgrid:hover img{filter:brightness(.8)}
+.sgrid span:hover img{transform:scale(1.04);filter:none}
+.sgrid .more::after{content:"More on Instagram";position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;padding:12px 8px;background:linear-gradient(transparent 40%,rgba(0,0,0,.75));font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;text-align:center}
+.sgrid:focus-visible{outline:3px solid var(--red);outline-offset:4px;border-radius:10px}
+@media(max-width:1000px){.soc{grid-template-columns:1fr;gap:22px;text-align:center}.socb{justify-content:center}}
+/* Phones: three photos, the last one "More on Instagram" */
+@media(max-width:560px){.social{padding-block:24px}.sgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.sgrid span:nth-child(n+3):not(.more){display:none}.socb .btn{flex:1;padding:0 14px}}
 .final{display:flex;gap:16px;align-items:center;justify-content:center;position:relative;z-index:1;padding-block:18px;background:var(--red);color:#fff;text-align:left}
 .final strong{display:block;font-size:clamp(22px,3vw,30px);font-weight:800;text-transform:uppercase;line-height:1.1;margin-bottom:4px}
 .final span{font-size:16px}
@@ -231,6 +252,25 @@ html:has(#zoom[open]),html:has(#look[open]){overflow:hidden}
 .zx{position:absolute;z-index:2;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--ink);font-size:26px;line-height:1;cursor:pointer;box-shadow:0 1px 6px rgba(0,0,0,.25)}
 .zx:hover{background:var(--red);color:#fff}
 .zthumbs{display:flex;gap:8px}
+/* Chain length in the larger view: the lengths to pick from, and "Customize length" for a length of your own */
+.zlen{border:0;margin:6px 0 0;padding:0;min-width:0}
+.zlen legend{padding:0;margin:0 0 8px;font-size:12px;font-weight:700;color:var(--mute);letter-spacing:.06em;text-transform:uppercase}
+.lopts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.lopt{position:relative;display:block;cursor:pointer}
+.lopt.cus{grid-column:1/-1}
+.lopt input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.lopt>span{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:15px;font-weight:700}
+.lopt:hover>span{border-color:var(--ink)}
+.lopt input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
+.lopt input:focus-visible+span{outline:2px solid var(--red);outline-offset:2px}
+.lcus{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:15px}
+.lcus label{font-weight:700}
+.lcus input{width:84px;min-height:44px;padding:0 12px;border:1px solid var(--ink);border-radius:10px;background:#fff}
+.lhint{margin:6px 0 0;font-size:13px;color:var(--mute)}
+.lerr{margin:8px 0 0;font-size:14px;font-weight:700;color:var(--red)}
+.lerr:empty{display:none}
+.zbuy .btn{width:100%}
+.ilen{display:block;font-size:13px;color:var(--mute)}
 .zthumbs button{width:54px;height:72px;padding:0;border:2px solid transparent;border-radius:6px;overflow:hidden;background:#111}
 .zthumbs button[aria-pressed=true]{border-color:var(--ink)}
 .zthumbs img{width:100%;height:100%;object-fit:cover}
@@ -254,6 +294,7 @@ html:has(#zoom[open]),html:has(#look[open]){overflow:hidden}
 .zpa{flex:none;min-width:82px;min-height:40px;padding:0 16px;border:1px solid var(--ink);border-radius:999px;background:#fff;font-size:12px;font-weight:700;text-transform:uppercase}
 .zpa:hover{background:var(--red);border-color:var(--red);color:#fff}
 .zpa[aria-disabled=true]{background:var(--ink);border-color:var(--ink);color:#fff;cursor:default}
+.zpa.pick{max-width:104px;padding:4px 12px;line-height:1.15}
 .vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 .lpic{position:relative}
 .lnav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:var(--ink);font-size:28px;line-height:1;box-shadow:0 1px 6px rgba(0,0,0,.25)}
@@ -261,6 +302,8 @@ html:has(#zoom[open]),html:has(#look[open]){overflow:hidden}
 .lnav.prev{left:10px}.lnav.next{right:10px}
 .lclub{margin:0;font-weight:600;line-height:1.5}
 @media(max-width:760px){.zwrap{grid-template-columns:1fr}.zimg{width:100%;max-width:100%;max-height:60vh;margin:auto;object-fit:contain}.zinfo{padding:18px 20px 22px}.zinfo h2{font-size:24px}}
+/* Phones: Add to bag stays at the bottom of the screen while the details scroll */
+@media(max-width:760px){.zbuy{position:sticky;bottom:0;z-index:1;margin:0 -20px;padding:10px 20px 12px;background:#fff;box-shadow:0 -10px 14px -8px rgba(0,0,0,.18)}.zbuy .btn{margin-top:0}#zoom{scroll-padding-bottom:84px}}
 @media(max-width:760px) and (max-height:700px){.zimg{max-height:calc(100vh - 310px)}}
 
 /* photos of the pieces being worn: homepage gallery and second photos on cards */
@@ -304,6 +347,27 @@ html:has(#zoom[open]),html:has(#look[open]){overflow:hidden}
 </header>
 
 <main id="top">
+<section class="social pad" id="social" aria-labelledby="socialH">
+  <div class="wrap soc">
+    <div class="socc">
+      <p class="sock">@shopmetalmortuary</p>
+      <h2 id="socialH">Follow the coven</h2>
+      <p class="socs">See how the coven wears the final collection, and tag us when you wear yours.</p>
+      <div class="socb">
+        <a class="btn ig" href="https://www.instagram.com/shopmetalmortuary/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg>Instagram</a>
+        <a class="btn" href="https://www.tiktok.com/@shopmetalmortuary" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.4 4.6 5 5"/></svg>TikTok</a>
+      </div>
+    </div>
+    <a class="sgrid" href="https://www.instagram.com/shopmetalmortuary/" target="_blank" rel="noopener" aria-label="See more photos of the coven on Instagram">
+      <span><img src="images/social/look-06.webp" alt="" width="360" height="480"></span>
+      <span><img src="images/social/look-04.webp" alt="" width="360" height="480"></span>
+      <span><img src="images/social/look-03.webp" alt="" width="360" height="480"></span>
+      <span><img src="images/social/look-15.webp" alt="" width="360" height="480"></span>
+      <span><img src="images/social/look-25.webp" alt="" width="360" height="480"></span>
+      <span class="more"><img src="images/social/look-27.webp" alt="" width="360" height="480"></span>
+    </a>
+  </div>
+</section>
 <section class="hero">
   <img src="images/trinity-crimson.webp" alt="Trinity Crimson necklace with three red enamel crosses">
   <img src="images/golgotha-crimson.webp" alt="Golgotha Crimson necklace with a crucifix figure and two red crosses">
@@ -411,12 +475,19 @@ html:has(#zoom[open]),html:has(#look[open]){overflow:hidden}
     <div class="zinfo">
       <div class="lab" id="zCol"></div>
       <h2 id="zName"></h2>
+      <div class="pr" id="zPrice"></div>
+      <div id="zStock"></div>
       <p class="m" id="zDesc"></p>
       <p class="m zmat" id="zMat"></p>
       <div class="zthumbs" id="zThumbs" role="group" aria-label="Photos" hidden></div>
-      <div class="pr" id="zPrice"></div>
-      <div id="zStock"></div>
-      <button class="btn" id="zAdd" type="button">Add to bag</button>
+      <fieldset class="zlen" id="zLen" hidden>
+        <legend>Chain length</legend>
+        <div class="lopts" id="zLens"></div>
+        <div class="lcus" id="zCus" hidden><label for="zCusIn">Your length</label><input id="zCusIn" type="text" inputmode="decimal" autocomplete="off" maxlength="6" aria-describedby="zCusHint"><span aria-hidden="true">inches</span></div>
+        <p class="lhint" id="zCusHint" hidden></p>
+        <p class="lerr" id="zLenErr" role="alert"></p>
+      </fieldset>
+      <div class="zbuy"><button class="btn" id="zAdd" type="button">Add to bag</button></div>
       <ul class="zdeals" id="zPromo" aria-label="Deals" hidden></ul>
       <section class="zpair" id="zPair" aria-labelledby="zPairH" hidden>
         <h3 id="zPairH">Pair it with</h3>
@@ -475,7 +546,7 @@ const pic=i=>`<img src="images/${i.img||i.id}.webp" alt="${esc(i.a||`${i.n} neck
 const ann=['Last chance: final stock','A free pair of earrings with every order','No restocks, ever','Ships within 1–3 days','When it is gone, it is gone for good','Get yours before it sells out'];
 
 // Products, prices and starting stock live in products.json, shared with the checkout code.
-let items=[],gallery=[],ship=null,tax=false,promo=0,freeN=0,left={},ready=false,filter='All',sort='feat',q='',bag={};
+let items=[],gallery=[],ship=null,tax=false,promo=0,freeN=0,lens=null,left={},ready=false,filter='All',sort='feat',q='',bag={};
 // Photo names become file paths (images/worn/NAME.webp), so only plain names are accepted.
 const safe=v=>typeof v==='string'&&/^[\w-]+$/.test(v)?v:'';
 try{bag=JSON.parse(localStorage.getItem('mm-bag'))||{}}catch(e){}
@@ -489,6 +560,18 @@ const LOW=3;
 const isLow=i=>{const n=leftOf(i);return !gone(i)&&n>0&&n<=LOW};
 // A piece with a price but no stock count yet is on its way: it says so, and can't be added to the bag.
 const stockLine=i=>!gone(i)&&i.p>0&&!known(i)?'<div class="stk">Coming soon</div>':isLow(i)?`<div class="stk low">Only ${leftOf(i)} left</div>`:'';
+// Chain lengths: "chainLengths" in products.json, {"options": [14, 15, 16], "customFrom": 12, "customTo": 24}. Every
+// piece takes a length except one with "lengths": false (the earrings). worker.js checks the same setting at checkout.
+// A bag line is a piece and, for a necklace, its length: "sanguis@16". Stock is counted by piece, whatever the length.
+const hasLen=i=>!!lens&&i.L;
+const lineKey=(id,len)=>len===null||len===undefined?id:`${id}@${len}`;
+const lineOf=k=>{const [id,len]=String(k).split('@');return {id,len:len===undefined?null:+len}};
+const customOK=len=>!!lens&&lens.to>0&&len>=lens.from&&len<=lens.to&&Number.isInteger(len*2);
+const lenOK=(i,len)=>hasLen(i)?Number.isFinite(len)&&(lens.options.includes(len)||customOK(len)):len===null;
+const lenText=len=>`${lens&&!lens.options.includes(len)?'Custom ':''}${len}" chain`;
+const orList=a=>a.length>1?`${a.slice(0,-1).join(', ')} or ${a[a.length-1]}`:String(a[0]);
+const inBag=id=>Object.keys(bag).reduce((t,k)=>t+(lineOf(k).id===id?bag[k]:0),0);
+const itemOf=k=>items.find(x=>x.id===lineOf(k).id);
 
 const types=['All',...cols.filter(c=>c.f!=='All').map(c=>c.f)];
 $('pills').innerHTML=types.map(t=>`<button type="button" data-t="${esc(t)}" aria-pressed="false">${t==='All'?'Shop all':esc(t)}</button>`).join('');
@@ -506,7 +589,7 @@ function drawText(){
   const a=[...(promo?[deal()]:[]),...(freeN?[`Free shipping on ${freeN} or more pieces`]:[]),...ann];
   $('mq').innerHTML=[...a,...a].map(x=>`<span>${esc(x)}</span>`).join('');
   $('mq').style.animationDuration=`${Math.round(28*a.length/ann.length)}s`;
-  const f=faqs.map(([s,b])=>[s,freeN&&s.startsWith('How much is shipping')?b.replace('per order.',`per order, and free when you order ${freeN} or more pieces.`):b]);
+  const f=faqs.map(([s,b])=>[s,freeN&&s.startsWith('How much is shipping')?b.replace('per order.',`per order, and free when you order ${freeN} or more pieces.`):lens&&s.startsWith('How long are the chains')?`You choose: ${orList(lens.options)} inches. Pick a length when you add a necklace to your bag${lens.to?`, or choose Customize length for any length from ${lens.from} to ${lens.to} inches`:''}.`:b]);
   const dl=[];
   if(promo)dl.push(`Yes: buy 1, get 1 ${promo}% off. For every two pieces in your bag, one of them is ${promo}% off, and it comes off automatically at checkout, with no code needed. If you return one piece of a pair, we refund the discounted price.`);
   if(freeN)dl.push(promo?`Shipping is also free when you order ${freeN} or more pieces.`:`Yes: shipping is free when you order ${freeN} or more pieces.`);
@@ -524,7 +607,7 @@ const cents=i=>Math.round(i.p*100);
 // the pieces lined up from the highest price down, and every second one promo% off.
 function costC(b){
   const u=[];
-  for(const [id,k] of Object.entries(b)){const i=items.find(x=>x.id===id);if(i)for(let j=0;j<k;j++)u.push(cents(i))}
+  for(const [key,k] of Object.entries(b)){const i=itemOf(key);if(i)for(let j=0;j<k;j++)u.push(cents(i))}
   u.sort((a,c)=>c-a);
   return u.reduce((t,c,j)=>t+(promo&&j%2?Math.round(c*(100-promo)/100):c),0);
 }
@@ -533,7 +616,7 @@ function drawGrid(){
   let list=items.filter(i=>(filter==='All'||i.t===filter)&&(!q||(i.n+' '+i.m).toLowerCase().includes(q)));
   if(sort==='az')list=[...list].sort((a,b)=>a.n.localeCompare(b.n));
   if(sort==='za')list=[...list].sort((a,b)=>b.n.localeCompare(a.n));
-  $('grid').innerHTML=list.length?list.map(i=>`<article class="card${gone(i)?' sold':''}"><div class="pic"><button class="zbtn" type="button" data-zoom="${esc(i.id)}" aria-label="See ${i.w?'larger photos':'a larger photo'} of ${esc(i.n)}">${pic(i)}${i.w&&!gone(i)?`<img class="alt" src="images/worn/${esc(i.w)}-sm.webp" alt="" loading="lazy" width="720" height="960">`:''}</button><span class="badge${gone(i)?' sold':i.best?' best':''}">${gone(i)?'Sold out':i.best?'Best seller':i.p&&known(i)?'Last chance':'Just added'}</span>${canBuy(i)?`<button class="qadd" type="button" data-id="${esc(i.id)}">Add to bag</button>`:''}</div><div class="lab">${esc(i.t)}</div><h3>${esc(i.n)}</h3><div class="m">${esc(i.m)}</div><div class="pr">${gone(i)?'Sold out':i.p?fmt(i.p):'Price soon'}</div>${stockLine(i)}</article>`).join(''):'<p class="empty">No pieces match your search.</p>';
+  $('grid').innerHTML=list.length?list.map(i=>`<article class="card${gone(i)?' sold':''}"><div class="pic"><button class="zbtn" type="button" data-zoom="${esc(i.id)}" aria-label="See ${i.w?'larger photos':'a larger photo'} of ${esc(i.n)}">${pic(i)}${i.w&&!gone(i)?`<img class="alt" src="images/worn/${esc(i.w)}-sm.webp" alt="" loading="lazy" width="720" height="960">`:''}</button><span class="badge${gone(i)?' sold':i.best?' best':''}">${gone(i)?'Sold out':i.best?'Best seller':i.p&&known(i)?'Last chance':'Just added'}</span>${canBuy(i)?hasLen(i)?`<button class="qadd" type="button" data-pick="${esc(i.id)}">Choose length<span class="vh"> for ${esc(i.n)}</span></button>`:`<button class="qadd" type="button" data-id="${esc(i.id)}">Add to bag</button>`:''}</div><div class="lab">${esc(i.t)}</div><h3>${esc(i.n)}</h3><div class="m">${esc(i.m)}</div><div class="pr">${gone(i)?'Sold out':i.p?fmt(i.p):'Price soon'}</div>${stockLine(i)}</article>`).join(''):'<p class="empty">No pieces match your search.</p>';
   $('cnt').textContent=list.length+(list.length===1?' product':' products');
   $('ctitle').textContent=filter==='All'?'Shop all':filter;
   document.querySelectorAll('#pills button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===filter));
@@ -541,15 +624,20 @@ function drawGrid(){
 // Keep the bag to pieces that can still be bought, in amounts that are still left.
 function fitBag(){
   if(!ready)return;
-  for(const id of Object.keys(bag)){const i=items.find(x=>x.id===id);const n=i&&canBuy(i)?Math.min(bag[id]|0,leftOf(i)):0;if(n>0)bag[id]=n;else delete bag[id]}
+  const used={};
+  for(const k of Object.keys(bag)){
+    const {id,len}=lineOf(k),i=items.find(x=>x.id===id);
+    const n=i&&canBuy(i)&&lenOK(i,len)?Math.min(bag[k]|0,leftOf(i)-(used[id]||0)):0;
+    if(n>0){bag[k]=n;used[id]=(used[id]||0)+n}else delete bag[k];
+  }
   save();
 }
 function drawBag(){
-  const ids=Object.keys(bag).filter(id=>items.some(x=>x.id===id));
-  const n=ids.reduce((t,id)=>t+bag[id],0);
-  const full=ids.reduce((t,id)=>t+bag[id]*cents(items.find(x=>x.id===id)),0),pay=costC(bag),cut=full-pay;
+  const keys=Object.keys(bag).filter(k=>itemOf(k)),ids=[...new Set(keys.map(k=>lineOf(k).id))];
+  const n=keys.reduce((t,k)=>t+bag[k],0);
+  const full=keys.reduce((t,k)=>t+bag[k]*cents(itemOf(k)),0),pay=costC(bag),cut=full-pay;
   $('count').textContent=n;
-  $('lines').innerHTML=ids.length?ids.map(id=>{const i=items.find(x=>x.id===id);return `<div class="it"><img src="images/${esc(id)}.webp" alt="" width="64" height="84"><div><b>${esc(i.n)}</b><div class="qty"><button type="button" data-q="${esc(id)}" data-d="-1" aria-label="One fewer ${esc(i.n)}">−</button><span>${bag[id]}</span><button type="button" data-q="${esc(id)}" data-d="1" aria-label="One more ${esc(i.n)}"${bag[id]>=leftOf(i)?' disabled':''}>+</button></div></div><div>${fmt(i.p*bag[id])}</div></div>`}).join(''):'<p class="dempty">Your bag is as empty as a fresh grave.</p>';
+  $('lines').innerHTML=keys.length?keys.map(k=>{const i=itemOf(k),len=lineOf(k).len,nm=esc(i.n+(len===null?'':`, ${lenText(len)}`));return `<div class="it"><img src="images/${esc(i.id)}.webp" alt="" width="64" height="84"><div><b>${esc(i.n)}</b>${len===null?'':`<small class="ilen">${esc(lenText(len))}</small>`}<div class="qty"><button type="button" data-q="${esc(k)}" data-d="-1" aria-label="One fewer ${nm}">−</button><span>${bag[k]}</span><button type="button" data-q="${esc(k)}" data-d="1" aria-label="One more ${nm}"${inBag(i.id)>=leftOf(i)?' disabled':''}>+</button></div></div><div>${fmt(i.p*bag[k])}</div></div>`}).join(''):'<p class="dempty">Your bag is as empty as a fresh grave.</p>';
   const pick=ids.length?bagPick(ids):null;
   if(pick)$('lines').insertAdjacentHTML('beforeend',`<section class="zpair bpair" aria-labelledby="bPairH"><h4 id="bPairH">Complete the look</h4><ul>${pairRow(pick,costC({...bag,[pick.id]:1})-pay,freeN&&n===freeN-1?'Unlocks free shipping':'')}</ul></section>`);
   $('sub').textContent=fmt(pay/100);
@@ -571,7 +659,7 @@ function drawBag(){
   }
   const us=ship&&String(ship.countries)==='US'?'US ':'';
   $('shipNote').textContent=ship&&Number.isFinite(ship.amount)?(!ship.amount||fs?`Free ${us}shipping.${tax?' Sales tax is added at checkout.':''}`:`Plus ${fmt(ship.amount)} ${us}shipping${tax?' and sales tax':''} at checkout.`):'';
-  $('checkout').disabled=!ids.length;
+  $('checkout').disabled=!keys.length;
 }
 function openBag(o){document.body.classList.toggle('open',o);$('drawer').inert=!o;$('cmsg').textContent=$('bMsg').textContent='';if(o)$('close').focus();else $('bagBtn').focus()}
 async function load(){
@@ -581,8 +669,12 @@ async function load(){
     const d=await r.json();
     ship=d.shipping||null;tax=d.automaticTax===true;
     const fp=ship&&ship.freeFromPieces;freeN=Number.isInteger(fp)&&fp>1?fp:0;
-    const pc=d.promo&&d.promo.percentOff;promo=typeof pc==='number'&&pc>0&&pc<100?pc:0;if(promo||freeN)drawText();
-    items=d.products.map(x=>({id:x.id,n:x.name,t:x.collection,m:x.desc,p:x.price,stock:x.stock,best:x.best,sold:x.sold,w:safe(x.worn),a:typeof x.alt==='string'?x.alt:'',x:typeof x.details==='string'?x.details:'Stainless steel chain, about 14–16 inches long',pairs:Array.isArray(x.pairs)?x.pairs.filter(v=>typeof v==='string'):[]}));
+    const pc=d.promo&&d.promo.percentOff;promo=typeof pc==='number'&&pc>0&&pc<100?pc:0;
+    const cl=d.chainLengths,lo=cl&&Array.isArray(cl.options)?cl.options.filter(v=>typeof v==='number'&&v>0):[];
+    const cu=lo.length&&typeof cl.customFrom==='number'&&typeof cl.customTo==='number'&&cl.customFrom>0&&cl.customFrom<cl.customTo;
+    lens=lo.length?{options:lo,from:cu?cl.customFrom:0,to:cu?cl.customTo:0}:null;
+    if(promo||freeN||lens)drawText();
+    items=d.products.map(x=>({id:x.id,n:x.name,t:x.collection,m:x.desc,p:x.price,stock:x.stock,best:x.best,sold:x.sold,w:safe(x.worn),a:typeof x.alt==='string'?x.alt:'',x:typeof x.details==='string'?x.details:'Stainless steel chain',L:x.lengths!==false,pairs:Array.isArray(x.pairs)?x.pairs.filter(v=>typeof v==='string'):[]}));
     gallery=(Array.isArray(d.gallery)?d.gallery:[]).filter(g=>g&&safe(g.photo));
   }catch(e){$('grid').innerHTML='<p class="empty">The collection could not load. Please refresh the page.</p>';return}
   drawGrid();drawGallery();
@@ -606,10 +698,10 @@ $('mClose').addEventListener('click',menuShut);
 menu.addEventListener('click',e=>{if(e.target===menu||e.target.closest('a'))menuShut()});
 $('sBtn').addEventListener('click',()=>{const on=$('searchRow').classList.toggle('on');$('sBtn').setAttribute('aria-expanded',on);if(on)$('q').focus()});
 $('q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();drawGrid()});
-function addToBag(id){
-  const i=items.find(x=>x.id===id);if(!i||!canBuy(i))return;
-  const full=(bag[i.id]||0)>=leftOf(i);
-  if(!full){bag[i.id]=(bag[i.id]||0)+1;save();drawBag()}
+function addToBag(id,len=null){
+  const i=items.find(x=>x.id===id);if(!i||!canBuy(i)||!lenOK(i,len))return;
+  const full=inBag(i.id)>=leftOf(i),k=lineKey(i.id,len);
+  if(!full){bag[k]=(bag[k]||0)+1;save();drawBag()}
   openBag(true);
   if(full)$('cmsg').textContent=`All the ${i.n} we have left are already in your bag.`;
 }
@@ -620,7 +712,37 @@ function zPhoto(k){
   $('zImg').src=p.src;$('zImg').alt=p.alt;
   $('zThumbs').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===k));
 }
-function openZoom(id,worn){
+// The length last picked is picked again in the next larger view, for a bag of pieces in the same length.
+let lastLen=null;
+function drawLen(i){
+  const on=hasLen(i)&&canBuy(i);
+  $('zLen').hidden=!on;$('zLenErr').textContent='';
+  if(!on){$('zLens').innerHTML='';return}
+  const opts=[...lens.options.map(v=>[String(v),`${v}<span aria-hidden="true">"</span><span class="vh"> inches</span>`]),...(lens.to?[['custom','Customize length']]:[])];
+  $('zLens').innerHTML=opts.map(([v,t])=>`<label class="lopt${v==='custom'?' cus':''}"><input type="radio" name="zlen" value="${v}"><span>${t}</span></label>`).join('');
+  $('zCusHint').textContent=lens.to?`From ${lens.from} to ${lens.to} inches, in whole or half inches.`:'';
+  const pre=lastLen===null?null:lens.options.includes(lastLen)?String(lastLen):customOK(lastLen)?'custom':null;
+  const r=pre&&$('zLens').querySelector(`input[value="${pre}"]`);if(r)r.checked=true;
+  $('zCusIn').value=pre==='custom'?String(lastLen):'';
+  showCus();
+}
+function showCus(){const c=!!$('zLens').querySelector('input[value="custom"]:checked');$('zCus').hidden=$('zCusHint').hidden=!c}
+// Focus a length control and scroll the lengths into view (on phones, above the Add to bag bar).
+function reveal(el){el.focus({preventScroll:true});$('zLen').scrollIntoView({block:'nearest'})}
+// The length picked in the larger view, or null with a message saying what's missing.
+const parseLen=v=>{const m=String(v).trim().replace(/\s*("|”|″|in(ch(es)?)?\.?)$/i,'').match(/^\d{1,2}(\.\d+)?$/);return m?+m[0]:null};
+function chosenLen(){
+  const r=$('zLens').querySelector('input:checked'),err=$('zLenErr');
+  if(!r){err.textContent='Choose a chain length.';reveal($('zLens').querySelector('input'));return null}
+  if(r.value!=='custom')return +r.value;
+  const v=parseLen($('zCusIn').value);
+  if(v===null||!customOK(v)){err.textContent=`Enter a length from ${lens.from} to ${lens.to} inches, in whole or half inches.`;reveal($('zCusIn'));return null}
+  return v;
+}
+$('zLens').addEventListener('change',()=>{$('zLenErr').textContent='';showCus();if(!$('zCus').hidden)reveal($('zCusIn'))});
+$('zCusIn').addEventListener('input',()=>{$('zLenErr').textContent=''});
+$('zCusIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('zAdd').click()}});
+function openZoom(id,worn,pick){
   const i=items.find(x=>x.id===id);if(!i)return;zId=id;
   const g=i.w&&gallery.find(x=>x.photo===i.w);
   zPhotos=[{src:`images/${i.img||i.id}.webp`,alt:i.a||`${i.n} necklace on a black velvet bust`,label:i.a?'Close-up photo':'Photo on a velvet bust'}];
@@ -634,13 +756,15 @@ function openZoom(id,worn){
   const zr=dealRows();
   $('zPromo').innerHTML=zr.map(([t,x])=>`<li><span class="dx" aria-hidden="true"></span><span><b>${esc(t)}</b>${x?` <em>${esc(x)}</em>`:''}</span></li>`).join('');
   $('zPromo').hidden=!(zr.length&&canBuy(i));
-  drawPairs(i);$('zMsg').textContent='';
+  drawLen(i);drawPairs(i);$('zMsg').textContent='';
   try{zoom.showModal()}catch(e){zoom.setAttribute('open','')}
+  // From a "Choose length" button: straight to the lengths.
+  if(pick&&!$('zLen').hidden)reveal($('zLens').querySelector('input:checked')||$('zLens').querySelector('input'));
 }
 // "Pair it with": two more pieces under Add to bag. The piece's "pairs" in products.json come first. One that is
 // sold out or already in the bag is swapped for another piece, from a collection not shown yet where possible.
 function pairsFor(i){
-  const ok=x=>x.id!==i.id&&canBuy(x)&&!bag[x.id],out=[];
+  const ok=x=>x.id!==i.id&&canBuy(x)&&!inBag(x.id),out=[];
   for(const id of i.pairs){const x=items.find(y=>y.id===id);if(x&&ok(x)&&!out.includes(x)&&out.length<2)out.push(x)}
   const rank=x=>(x.t===i.t?2:0)+(out.some(y=>y.t===x.t)?1:0);
   while(out.length<2){
@@ -659,12 +783,13 @@ function drawPairs(i){
 // would really cost in cents; when the promotion makes that less than the price, both prices show.
 function pairRow(x,now,tag){
   const n=leftOf(x),price=now<cents(x)?`<s><span class="vh">was </span>${fmt(x.p)}</s> <span class="now"><span class="vh">now </span>${fmt(now/100)}</span>`:fmt(x.p);
-  return `<li><button class="zpv" type="button" data-pair="${esc(x.id)}"><img src="images/${esc(x.id)}.webp" alt="" width="54" height="72" loading="lazy"><span><b>${esc(x.n)}</b><small>${price}${isLow(x)?` · <em>Only ${n} left</em>`:''}</small>${tag?`<small class="unl">${esc(tag)}</small>`:''}</span></button><button class="zpa" type="button" data-add="${esc(x.id)}"><span>Add</span><span class="vh"> ${esc(x.n)} to bag</span></button></li>`;
+  const btn=hasLen(x)?`<button class="zpa pick" type="button" data-pick="${esc(x.id)}"><span>Choose length</span><span class="vh"> for ${esc(x.n)}</span></button>`:`<button class="zpa" type="button" data-add="${esc(x.id)}"><span>Add</span><span class="vh"> ${esc(x.n)} to bag</span></button>`;
+  return `<li><button class="zpv" type="button" data-pair="${esc(x.id)}"><img src="images/${esc(x.id)}.webp" alt="" width="54" height="72" loading="lazy"><span><b>${esc(x.n)}</b><small>${price}${isLow(x)?` · <em>Only ${n} left</em>`:''}</small>${tag?`<small class="unl">${esc(tag)}</small>`:''}</span></button>${btn}</li>`;
 }
 // "Complete the look" in the bag: one more piece, from the pairs of the pieces in the bag (the latest added first),
 // or else a piece in stock from a collection that isn't in the bag yet.
 function bagPick(ids){
-  const ok=x=>canBuy(x)&&!bag[x.id];
+  const ok=x=>canBuy(x)&&!inBag(x.id);
   for(const id of [...ids].reverse())for(const p of items.find(x=>x.id===id).pairs){const x=items.find(y=>y.id===p);if(x&&ok(x))return x}
   const cols=new Set(ids.map(id=>items.find(x=>x.id===id).t)),rest=items.filter(ok);
   return rest.find(x=>!cols.has(x.t))||rest[0]||null;
@@ -673,23 +798,31 @@ $('zPairs').addEventListener('click',e=>{
   const a=e.target.closest('button[data-add]');
   if(a){
     const x=items.find(y=>y.id===a.dataset.add);
-    if(!x||a.getAttribute('aria-disabled')==='true'||!canBuy(x)||(bag[x.id]||0)>=leftOf(x))return;
+    if(!x||a.getAttribute('aria-disabled')==='true'||!canBuy(x)||hasLen(x)||inBag(x.id)>=leftOf(x))return;
     bag[x.id]=(bag[x.id]||0)+1;save();drawBag();
     a.setAttribute('aria-disabled','true');a.firstChild.textContent='Added';a.lastChild.textContent=` ${x.n} to your bag`;
     $('zMsg').textContent=`${x.n} is in your bag.`;
     return;
   }
-  // A tap on a suggested piece opens its own larger view.
+  // A tap on a suggested piece opens its own larger view; "Choose length" opens it at the lengths.
+  const c=e.target.closest('button[data-pick]');
+  if(c){zoom.close();return openZoom(c.dataset.pick,false,true)}
   const v=e.target.closest('button[data-pair]');
   if(v){zoom.close();openZoom(v.dataset.pair)}
 });
 $('grid').addEventListener('click',e=>{
   const b=e.target.closest('.qadd[data-id]');if(b)return addToBag(b.dataset.id);
+  const c=e.target.closest('.qadd[data-pick]');if(c)return openZoom(c.dataset.pick,false,true);
   const z=e.target.closest('[data-zoom]');if(z)openZoom(z.dataset.zoom);
 });
 $('zClose').addEventListener('click',()=>zoom.close());
 zoom.addEventListener('click',e=>{if(e.target===zoom)zoom.close()});
-$('zAdd').addEventListener('click',()=>{zoom.close();addToBag(zId)});
+$('zAdd').addEventListener('click',()=>{
+  const i=items.find(x=>x.id===zId);if(!i)return;
+  let len=null;
+  if(hasLen(i)){len=chosenLen();if(len===null)return;lastLen=len}
+  zoom.close();addToBag(zId,len);
+});
 $('zThumbs').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(b)zPhoto(+b.dataset.k)});
 
 // "Worn by the coven", the lookbook: photos from the shoot, listed under "gallery" in products.json.
@@ -753,17 +886,18 @@ $('lines').addEventListener('click',e=>{
   // "Complete the look": Add moves the piece into the bag, and the next suggestion takes its place.
   const a=e.target.closest('button[data-add]');
   if(a){
-    const x=items.find(y=>y.id===a.dataset.add);if(!x||!canBuy(x)||(bag[x.id]||0)>=leftOf(x))return;
+    const x=items.find(y=>y.id===a.dataset.add);if(!x||!canBuy(x)||hasLen(x)||inBag(x.id)>=leftOf(x))return;
     bag[x.id]=(bag[x.id]||0)+1;save();drawBag();
     $('bMsg').textContent=`${x.n} is in your bag.`;
     const f=$('lines').querySelector(`[data-q="${CSS.escape(x.id)}"][data-d="1"]:not(:disabled)`)||$('lines').querySelector(`[data-q="${CSS.escape(x.id)}"]`);if(f)f.focus();
     return;
   }
+  const c=e.target.closest('button[data-pick]');if(c)return openZoom(c.dataset.pick,false,true);
   const v=e.target.closest('button[data-pair]');if(v)return openZoom(v.dataset.pair);
   const b=e.target.closest('[data-q]');if(!b)return;
-  const id=b.dataset.q,i=items.find(x=>x.id===id);
-  bag[id]=Math.max(0,Math.min((bag[id]||0)+ +b.dataset.d,i?leftOf(i):0));
-  if(!bag[id])delete bag[id];
+  const k=b.dataset.q,i=itemOf(k),room=i?leftOf(i)-inBag(i.id)+(bag[k]||0):0;
+  bag[k]=Math.max(0,Math.min((bag[k]||0)+ +b.dataset.d,room));
+  if(!bag[k])delete bag[k];
   save();drawBag();
 });
 $('bagBtn').addEventListener('click',()=>openBag(true));
