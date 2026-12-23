@@ -25,7 +25,7 @@ Shipping is set at the top of the file: `amount` is the flat charge per order an
 
 Sales tax is the `automaticTax` setting at the top of the file. Leave it `false` until Stripe Tax is set up in Stripe (Settings, then Tax, with at least one registration), because checkout fails if it is on before that. Once it is `true`, Stripe adds sales tax on top of the prices and shipping, based on the customer's address, in the places you are registered.
 
-`checkoutNote`, also at the top of the file, is a short line that Stripe's checkout page shows next to the Pay button. For now it says the order comes with a free pair of earrings. To show no note, set it to `""`.
+`checkoutNote`, also at the top of the file, is a short line that Stripe's checkout page shows next to the Pay button. For now it says the order comes with a free random pair of earrings. To show no note, set it to `""`.
 
 `promo`, also at the top of the file, is the promotion. See "Promotions" below.
 
@@ -33,7 +33,7 @@ Sales tax is the `automaticTax` setting at the top of the file. Leave it `false`
 
 ### Chain lengths
 
-`"chainLengths": {"options": [14, 15, 16], "customFrom": 12, "customTo": 24}` gives every necklace and choker a choice of 14, 15 or 16 inches, plus "Customize length", where the customer types a length from 12 to 24 inches, in whole or half inches. Change the numbers to change the choices. Delete `"customFrom": 12, "customTo": 24` for no custom lengths, or the whole line for no lengths at all.
+`"chainLengths": {"options": [14, 15, 16], "customFrom": 14, "customTo": 20}` gives every necklace and choker a choice of 14, 15 or 16 inches, plus "Customize length", where the customer types a length from 14 to 20 inches, in whole or half inches. Change the numbers to change the choices. Delete `"customFrom": 14, "customTo": 20` for no custom lengths, or the whole line for no lengths at all.
 
 - A necklace's card says "Choose length" instead of "Add to bag", and opens its larger view at the lengths. Add to bag there asks for a length first. The length picked last is picked again in the next larger view, so a customer buying several pieces in one length only picks it once.
 - The bag lists each length on its own line ("16" chain", "Custom 17.5" chain"). Stock is counted by piece, whatever the length.
@@ -51,9 +51,9 @@ The photos from the shoot are in Dropbox, in "Final Product Photos", with one fo
 
 Each photo is saved twice, cropped from 2:3 to 3:4: `images/worn/look-01.webp` at 1080×1440 for the large view and `images/worn/look-01-sm.webp` at 720×960 for the small tiles. The number was the photo's place in the gallery when it was added, and the table at the end of this section says which Dropbox folder and file each one came from. A few files in the folders are the same photo saved twice, so those photos are on the site once each.
 
-- **Worn by the coven** (the homepage gallery, "Lookbook" in the menu): the `gallery` list at the bottom of `products.json`. Each entry has the `photo` name, `alt` (a short description of the photo for people using screen readers) and `piece`: the `id` of the piece in the photo. The photos of one piece share a tile, which shows the first of them with the piece's name and how many photos it has. The large view goes through all of a piece's photos and then on to the next piece, and its "See this piece" button opens the piece's listing. Keep each piece's photos together, in the order the tiles should appear. The first 16 tiles show (8 on phones) and the rest wait behind a "See all" button. To take a photo off the site, delete its line from the list (and the comma before it, if it was the last line). The section, and its Lookbook link in the menu, only show while the list has photos in it.
+- **On the body** (the homepage gallery, "Lookbook" in the menu): the `gallery` list at the bottom of `products.json`. Each entry has the `photo` name, `alt` (a short description of the photo for people using screen readers) and `piece`: the `id` of the piece in the photo. The photos of one piece share a tile, which shows the first of them with the piece's name and how many photos it has. The large view goes through all of a piece's photos and then on to the next piece, and its "See this piece" button opens the piece's listing. Keep each piece's photos together, in the order the tiles should appear. The first 16 tiles show (8 on phones) and the rest wait behind a "See all" button. To take a photo off the site, delete its line from the list (and the comma before it, if it was the last line). The section, and its Lookbook link in the menu, only show while the list has photos in it.
 - **Photos without a piece**: an entry can have `collection` in place of `piece` (`Sanguis`, `Golgotha & Vigil`, `Trinity`, `Chains & Chokers` or `Earrings`), for example for a group photo. It gets a tile of its own, and its button goes to that collection. A photo with neither gets a tile of its own with a "Find your piece" button to the shop, or "See this piece" if a piece uses it as its `worn` photo.
-- **The words**: the line under the "Worn by the coven" heading is the `gSub` line in `index.html`, and the line in the large view, "Part of the final collection. Wear it, and you’re one of us.", is the `lClub` line.
+- **The words**: the line under the "On the body" heading is the `gSub` line in `index.html`, and the line in the large view, "Part of the final collection. No restocks, ever.", is the `lClub` line.
 - **Second photo on a piece**: `"worn": "look-01"` on a piece in `products.json`. Its card switches to that photo when someone hovers over it, and its larger view gets a thumbnail for it. Only use a photo that shows exactly that piece, chain included. The 15 pieces the shop opened with have none yet, because no shoot photo shows one of them exactly.
 
 <details><summary>Which Dropbox file each photo came from</summary>
@@ -125,7 +125,7 @@ look-08 and look-17 were first saved from "Photo Dec 20 2026, 1 02 39 PM (17).jp
 
 ## Social media section
 
-The "Follow the coven" section at the very top of the page, above "The final collection" banner, previews the shop's Instagram and TikTok. It shows the handle, an Instagram and a TikTok button, and six photos from the shoot (three on phones) that link to the Instagram profile; the last one says "More on Instagram". The links are the same ones as in the footer, so if a handle changes, change both.
+The "See it styled" section at the very top of the page, above "The final collection" banner, previews the shop's Instagram and TikTok. It shows the handle, an Instagram and a TikTok button, and six photos from the shoot (three on phones) that link to the Instagram profile; the last one says "More on Instagram". The links are the same ones as in the footer, so if a handle changes, change both.
 
 The photos are small copies (360 by 480 pixels) in `images/social/` of lookbook photos look-06, look-04, look-03, look-15, look-25 and look-27. To show different ones, make copies of the same size from `images/worn/` and change the file names in the `social` section of `index.html`. They aren't real posts and show no likes or follower counts, so they never go out of date.
 
@@ -155,7 +155,7 @@ The photos are small copies (360 by 480 pixels) in `images/social/` of lookbook 
 
 ## Free earrings with every order
 
-Every order comes with a free pair of earrings. The shop says so in six places: the top bar (the `ann` list in `index.html`), the black deals band near the top of the page while a deal is on (the `band` list in `drawText` in `index.html`), the bag (the line with `class="gift"` in `index.html`), the FAQ (the `faqs` list in `index.html`), the "Your order" section of `terms.html`, and Stripe's checkout page, next to the Pay button (`checkoutNote` in `products.json`). To end the offer, remove it from all six (set `checkoutNote` to `""`), and update the "Last updated" date in `terms.html`. Stripe shows the note while customers pay, but the earrings don't appear in your Stripe orders or on receipts, so remember to pack a pair with each order.
+Every order comes with a free random pair of earrings. The shop says so in six places: the top bar (the `ann` list in `index.html`), the black deals band near the top of the page while a deal is on (the `band` list in `drawText` in `index.html`), the bag (the line with `class="gift"` in `index.html`), the FAQ (the `faqs` list in `index.html`), the "Your order" section of `terms.html`, and Stripe's checkout page, next to the Pay button (`checkoutNote` in `products.json`). To end the offer, remove it from all six (set `checkoutNote` to `""`), and update the "Last updated" date in `terms.html`. Stripe shows the note while customers pay, but the earrings don't appear in your Stripe orders or on receipts, so remember to pack a random pair with each order.
 
 ## Promotions
 

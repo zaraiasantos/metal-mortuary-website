@@ -154,7 +154,7 @@ function priced(lines, pct) {
   return rows;
 }
 
-// Chain lengths: "chainLengths" in products.json, for example {"options": [14, 15, 16], "customFrom": 12, "customTo": 24}.
+// Chain lengths: "chainLengths" in products.json, for example {"options": [14, 15, 16], "customFrom": 14, "customTo": 20}.
 // "options" are the lengths to pick from, in inches. "customFrom" and "customTo" allow a length of the customer's own
 // in that range, in whole or half inches; leave them out for no custom lengths. Leave "chainLengths" out for none at all.
 // Every piece takes a length except one with "lengths": false. index.html reads the same setting.

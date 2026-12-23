@@ -6,7 +6,7 @@
 <link rel="canonical" href="https://metal-mortuary-website.zaraiasantos.workers.dev/">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Metal Mortuary</title>
-<meta name="claude:search" content="A storefront website for Metal Mortuary, a goth jewelry brand selling crucifix necklaces, chokers and earrings with enamel crosses and blood red drops. Visitors browse a product grid, filter, search, add pieces to a bag with a deal progress bar and check out with Stripe. White streetwear-style shop with a blackletter logo, a two-photo hero, a red last-chance band, a black deals band (buy 1, get 1 30% off, free shipping on 3+, free earrings), a scrolling red announcement bar and a coven lookbook of model photos on red velvet, one tile per piece. Like a Shopify jewelry collection page.">
+<meta name="claude:search" content="A storefront website for Metal Mortuary, a goth jewelry brand selling crucifix necklaces, chokers and earrings with enamel crosses and blood red drops. Visitors browse a product grid, filter, search, add pieces to a bag with a deal progress bar and check out with Stripe. White streetwear-style shop with a blackletter logo, a two-photo hero, a red last-chance band, a black deals band (buy 1, get 1 30% off, free shipping on 3+, free random earrings), a scrolling red announcement bar and a lookbook of model photos on red velvet, one tile per piece. Like a Shopify jewelry collection page.">
 <meta name="description" content="Metal Mortuary: gothic crucifix necklaces, chokers and earrings. The final collection, with no restocks.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Metal Mortuary: the final collection">
@@ -351,14 +351,14 @@ html:has(#zoom[open]),html:has(#look[open]){overflow:hidden}
   <div class="wrap soc">
     <div class="socc">
       <p class="sock">@shopmetalmortuary</p>
-      <h2 id="socialH">Follow the coven</h2>
-      <p class="socs">See how the coven wears the final collection, and tag us when you wear yours.</p>
+      <h2 id="socialH">See it styled</h2>
+      <p class="socs">Closeups, full looks and the last pieces before they sell out. Follow along.</p>
       <div class="socb">
         <a class="btn ig" href="https://www.instagram.com/shopmetalmortuary/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg>Instagram</a>
         <a class="btn" href="https://www.tiktok.com/@shopmetalmortuary" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.4 4.6 5 5"/></svg>TikTok</a>
       </div>
     </div>
-    <a class="sgrid" href="https://www.instagram.com/shopmetalmortuary/" target="_blank" rel="noopener" aria-label="See more photos of the coven on Instagram">
+    <a class="sgrid" href="https://www.instagram.com/shopmetalmortuary/" target="_blank" rel="noopener" aria-label="See more photos on Instagram">
       <span><img src="images/social/look-06.webp" alt="" width="360" height="480"></span>
       <span><img src="images/social/look-04.webp" alt="" width="360" height="480"></span>
       <span><img src="images/social/look-03.webp" alt="" width="360" height="480"></span>
@@ -407,8 +407,8 @@ html:has(#zoom[open]),html:has(#look[open]){overflow:hidden}
 
 <section class="pad" id="worn" hidden>
   <div class="wrap">
-    <div class="sec-h"><h2>Worn by the coven</h2></div>
-    <p class="gsub" id="gSub">For the ones who never fit in, and found each other anyway. Every piece here is part of the final collection, and once it’s gone, only the coven will have it. Find the one that’s yours.</p>
+    <div class="sec-h"><h2>On the body</h2></div>
+    <p class="gsub" id="gSub">See how each piece sits and layers. Shop the look while it’s still here.</p>
     <div class="gallery" id="gallery"></div>
     <div class="gmore" id="gMoreBox" hidden><button class="btn line" id="gMore" type="button" aria-controls="gallery" aria-expanded="false"></button></div>
   </div>
@@ -443,7 +443,7 @@ html:has(#zoom[open]),html:has(#look[open]){overflow:hidden}
   <div class="tot">
     <section class="track" id="track" hidden><p id="tkH"></p><span class="tkb" id="tkB" aria-hidden="true"></span><span class="tkl" id="tkL" aria-hidden="true"></span></section>
     <div><span>Subtotal<span class="save" id="save" hidden></span></span><span><s id="was" hidden></s><span id="sub">$0</span></span></div>
-    <small class="gift">Every order comes with a free pair of earrings.</small>
+    <small class="gift">Every order comes with a free random pair of earrings.</small>
     <small id="shipNote"></small>
     <button class="btn" id="checkout" type="button">Checkout</button>
     <small id="cmsg" role="status"></small>
@@ -510,7 +510,7 @@ html:has(#zoom[open]),html:has(#look[open]){overflow:hidden}
       <div class="lab" id="lCount"></div>
       <h2 id="lName"></h2>
       <p class="m" id="lDesc"></p>
-      <p class="lclub" id="lClub">Part of the final collection. Wear it, and you’re one of us.</p>
+      <p class="lclub" id="lClub">Part of the final collection. No restocks, ever.</p>
       <button class="btn" id="lShop" type="button"></button>
     </div>
   </div>
@@ -528,7 +528,7 @@ const cols=[
 ];
 const faqs=[
   ['Will you restock?','No. This is the last of our inventory and we will not be restocking. When a piece sells out, it will not come back.'],
-  ['Do I get anything free with my order?','Yes. Every order comes with a free pair of earrings.'],
+  ['Do I get anything free with my order?','Yes. Every order comes with a free random pair of earrings.'],
   ['What are the pieces made of?','The chains and earring hooks are stainless steel, and some of the charms are alloy metal.'],
   ['How long are the chains?','About 14 to 16 inches, so they sit close to the neck. If you need the exact length of a piece, email us at shopmetalmortuary@gmail.com before you order.'],
   ['How do I clean my jewelry?','Wipe it with a soft, dry cloth after wearing, and keep it somewhere dry.'],
@@ -543,7 +543,7 @@ const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const fmt=n=>'$'+(n%1?n.toFixed(2):n.toFixed(0));
 // A piece's photo is images/ID.webp. Pieces photographed on the velvet bust need no "alt" in products.json; the others have one.
 const pic=i=>`<img src="images/${i.img||i.id}.webp" alt="${esc(i.a||`${i.n} necklace on a black velvet bust`)}" loading="lazy" width="720" height="960">`;
-const ann=['Last chance: final stock','A free pair of earrings with every order','No restocks, ever','Ships within 1–3 days','When it is gone, it is gone for good','Get yours before it sells out'];
+const ann=['Last chance: final stock','A free random pair of earrings with every order','No restocks, ever','Ships within 1–3 days','When it is gone, it is gone for good','Get yours before it sells out'];
 
 // Products, prices and starting stock live in products.json, shared with the checkout code.
 let items=[],gallery=[],ship=null,tax=false,promo=0,freeN=0,lens=null,left={},ready=false,filter='All',sort='feat',q='',bag={};
@@ -560,7 +560,7 @@ const LOW=3;
 const isLow=i=>{const n=leftOf(i);return !gone(i)&&n>0&&n<=LOW};
 // A piece with a price but no stock count yet is on its way: it says so, and can't be added to the bag.
 const stockLine=i=>!gone(i)&&i.p>0&&!known(i)?'<div class="stk">Coming soon</div>':isLow(i)?`<div class="stk low">Only ${leftOf(i)} left</div>`:'';
-// Chain lengths: "chainLengths" in products.json, {"options": [14, 15, 16], "customFrom": 12, "customTo": 24}. Every
+// Chain lengths: "chainLengths" in products.json, {"options": [14, 15, 16], "customFrom": 14, "customTo": 20}. Every
 // piece takes a length except one with "lengths": false (the earrings). worker.js checks the same setting at checkout.
 // A bag line is a piece and, for a necklace, its length: "sanguis@16". Stock is counted by piece, whatever the length.
 const hasLen=i=>!!lens&&i.L;
@@ -596,7 +596,7 @@ function drawText(){
   if(dl.length)f.splice(2,0,['Are there any deals right now?',dl.join(' ')]);
   // The black band: the deals, then the free earrings. Hidden when there are no deals.
   const band=[promo?[deal(),'Every second piece, no code needed.']:null,freeN?[`Free shipping on ${freeN}+ pieces`,`Order ${freeN} or more and shipping is on us.`]:null].filter(Boolean);
-  if(band.length)band.push(['Free earrings','A free pair comes with every order.']);
+  if(band.length)band.push(['Free earrings','A random pair with every order.']);
   $('dealList').innerHTML=band.map(([t,x])=>`<li><span class="dx" aria-hidden="true"></span><div><strong>${esc(t)}</strong><small>${esc(x)}</small></div></li>`).join('');
   $('deals').hidden=!band.length;
   $('faqs').innerHTML=f.map(([s,b])=>`<details><summary>${esc(s)}</summary><p>${esc(b)}</p></details>`).join('');
@@ -825,7 +825,7 @@ $('zAdd').addEventListener('click',()=>{
 });
 $('zThumbs').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(b)zPhoto(+b.dataset.k)});
 
-// "Worn by the coven", the lookbook: photos from the shoot, listed under "gallery" in products.json.
+// "On the body", the lookbook: photos from the shoot, listed under "gallery" in products.json.
 // Photos with the same "piece" (a product id) share one tile, in the order of their first photo. A tile opens the
 // piece's first photo, and the arrows go on through every photo of every piece. A photo without "piece" links to the
 // piece that has it as its "worn" photo, or else to its "collection", and gets a tile of its own.
@@ -864,7 +864,7 @@ function showLook(n){
   gi=(n%flat.length+flat.length)%flat.length;
   const {g,L,k}=flat[gi],p=lookPiece(g),c=lookCol(g);
   $('lImg').src=`images/worn/${g.photo}.webp`;$('lImg').alt=g.alt||'A piece being worn';
-  $('lCount').textContent=L.photos.length>1?`Worn by the coven · Photo ${k+1} of ${L.photos.length}`:'Worn by the coven';
+  $('lCount').textContent=L.photos.length>1?`On the body · Photo ${k+1} of ${L.photos.length}`:'On the body';
   $('lName').textContent=p?p.n:c?c.n:'The final collection';
   $('lDesc').textContent=p?p.m:c?c.d:'';$('lDesc').hidden=!(p||c);
   $('lShop').textContent=p?'See this piece':c?`Shop ${c.n}`:'Find your piece';
