@@ -619,7 +619,7 @@ function drawText(){
   $('mq').style.animationDuration=`${Math.round(28*a.length/ann.length)}s`;
   const f=faqs.map(([s,b])=>[s,freeN&&s.startsWith('How much is shipping')?b.replace('per order.',`per order, and free when you order ${freeN} or more pieces.`):lens&&s.startsWith('How long are the chains')?`You choose: ${orList(lens.options)} inches. Pick a length when you add a necklace to your bag${lens.to?`, or choose Customize length for any length from ${lens.from} to ${lens.to} inches`:''}.`:b]);
   const dl=[];
-  if(promo)dl.push(`Yes: buy 1, get 1 ${promo}% off. For every two pieces in your bag, one of them is ${promo}% off, and it comes off automatically at checkout, with no code needed. If you return one piece of a pair, we refund the discounted price.`);
+  if(promo)dl.push(`Yes: buy 1, get 1 ${promo}% off. For every two pieces in your bag, the lower priced one is ${promo}% off, and it comes off automatically at checkout, with no code needed. If you return one piece of a pair, the piece you keep goes back to its full price, and we refund the rest.`);
   if(freeN)dl.push(promo?`Shipping is also free when you order ${freeN} or more pieces.`:`Yes: shipping is free when you order ${freeN} or more pieces.`);
   if(dl.length)f.splice(2,0,['Are there any deals right now?',dl.join(' ')]);
   // The black band: the deals, then the free earrings. Hidden when there are no deals.
@@ -666,8 +666,13 @@ function drawBag(){
   const full=keys.reduce((t,k)=>t+bag[k]*cents(itemOf(k)),0),pay=costC(bag),cut=full-pay;
   $('count').textContent=n;
   $('lines').innerHTML=keys.length?keys.map(k=>{const i=itemOf(k),len=lineOf(k).len,nm=esc(i.n+(len===null?'':`, ${lenText(len)}`));return `<div class="it"><img src="images/${esc(i.id)}.webp" alt="" width="64" height="84"><div><b>${esc(i.n)}</b>${len===null?'':`<small class="ilen">${esc(lenText(len))}</small>`}<div class="qty"><button type="button" data-q="${esc(k)}" data-d="-1" aria-label="One fewer ${nm}">−</button><span>${bag[k]}</span><button type="button" data-q="${esc(k)}" data-d="1" aria-label="One more ${nm}"${inBag(i.id)>=leftOf(i)?' disabled':''}>+</button></div></div><div>${fmt(i.p*bag[k])}</div></div>`}).join(''):'<p class="dempty">Your bag is as empty as a fresh grave.</p>';
+  // "Complete the look": with an odd number of pieces in the bag, the suggestion would make a new pair for the
+  // promotion, so it shows what adding it really costs (its cheapest size, for a piece in sizes). The 30% comes off
+  // the lower priced piece of the pair, so that's the total going up by less than the suggestion's price. With an
+  // even number, it shows its plain price: adding it may still move the 30% onto a pricier piece, a small bonus.
   const pick=ids.length?bagPick(ids):null;
-  if(pick)$('lines').insertAdjacentHTML('beforeend',`<section class="zpair bpair" aria-labelledby="bPairH"><h4 id="bPairH">Complete the look</h4><ul>${pairRow(pick,costC({...bag,[(pick.sizes?pick.sizes.filter(canBuy).reduce((a,b)=>b.p<a.p?b:a):pick).id]:1})-pay,freeN&&n===freeN-1?'Unlocks free shipping':'')}</ul></section>`);
+  if(pick){const ref=pick.sizes?pick.sizes.filter(canBuy).reduce((a,b)=>b.p<a.p?b:a):pick;
+    $('lines').insertAdjacentHTML('beforeend',`<section class="zpair bpair" aria-labelledby="bPairH"><h4 id="bPairH">Complete the look</h4><ul>${pairRow(pick,n%2?costC({...bag,[ref.id]:1})-pay:undefined,freeN&&n===freeN-1?'Unlocks free shipping':'')}</ul></section>`);}
   $('sub').textContent=fmt(pay/100);
   $('was').innerHTML=cut?`<span class="vh">was </span>${fmt(full/100)}`:'';$('was').hidden=!cut;
   $('save').textContent=cut?`Save ${fmt(cut/100)}`:'';$('save').hidden=!cut;
@@ -840,9 +845,11 @@ function drawPairs(i){
   $('zPairs').innerHTML=list.map(x=>pairRow(x)).join('');
 }
 // One suggested piece: its photo and name open its larger view, and Add puts it in the bag. "now" is what adding it
-// would really cost in cents; when the promotion makes that less than the price, both prices show.
+// would really cost in cents; when the promotion makes that less than the price, both prices show. A piece in sizes
+// is priced by its cheapest size on sale, after "From" when its sizes cost different amounts.
 function pairRow(x,now,tag){
-  const price=now<cents(x)?`<s><span class="vh">was </span>${fmt(x.p)}</s> <span class="now"><span class="vh">now </span>${fmt(now/100)}</span>`:priceText(x);
+  const b=x.sizes?x.sizes.filter(canBuy):[],ref=b.length?b.reduce((a,c)=>c.p<a.p?c:a):x;
+  const price=now<cents(ref)?`${b.some(s=>s.p!==ref.p)?'From ':''}<s><span class="vh">was </span>${fmt(ref.p)}</s> <span class="now"><span class="vh">now </span>${fmt(now/100)}</span>`:priceText(x);
   const btn=x.sizes?`<button class="zpa pick" type="button" data-pick="${esc(x.id)}"><span>Choose size</span><span class="vh"> for ${esc(x.n)}</span></button>`:hasLen(x)?`<button class="zpa pick" type="button" data-pick="${esc(x.id)}"><span>Choose length</span><span class="vh"> for ${esc(x.n)}</span></button>`:`<button class="zpa" type="button" data-add="${esc(x.id)}"><span>Add</span><span class="vh"> ${esc(x.n)} to bag</span></button>`;
   return `<li><button class="zpv" type="button" data-pair="${esc(x.id)}"><img src="images/${esc(x.id)}.webp" alt="" width="54" height="72" loading="lazy"><span><b>${esc(x.n)}</b><small>${price}${lowText(x)?` · <em>${esc(lowText(x))}</em>`:''}</small>${tag?`<small class="unl">${esc(tag)}</small>`:''}</span></button>${btn}</li>`;
 }
