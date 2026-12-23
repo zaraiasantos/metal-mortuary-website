@@ -265,6 +265,10 @@ html:has(#zoom[open]),html:has(#look[open]){overflow:hidden}
 .lopt:hover>span{border-color:var(--ink)}
 .lopt input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
 .lopt input:focus-visible+span{outline:2px solid var(--red);outline-offset:2px}
+/* A size that sold out stays in its place, crossed out, and can't be picked */
+.lopt.out,.lopt.out input{cursor:default}
+.lopt.out>span,.lopt.out:hover>span{flex-direction:column;gap:2px;line-height:1.1;border-color:var(--line);border-style:dashed;background:var(--soft);color:var(--mute)}
+.lopt.out small{font-size:11px;font-weight:600}
 .lcus{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:15px}
 .lcus label{font-weight:700}
 .lcus input{width:84px;min-height:44px;padding:0 12px;border:1px solid var(--ink);border-radius:10px;background:#fff}
@@ -482,6 +486,11 @@ html:has(#zoom[open]),html:has(#look[open]){overflow:hidden}
       <p class="m" id="zDesc"></p>
       <p class="m zmat" id="zMat"></p>
       <div class="zthumbs" id="zThumbs" role="group" aria-label="Photos" hidden></div>
+      <fieldset class="zlen" id="zSize" hidden>
+        <legend>Size</legend>
+        <div class="lopts" id="zSizes"></div>
+        <p class="lerr" id="zSizeErr" role="alert"></p>
+      </fieldset>
       <fieldset class="zlen" id="zLen" hidden>
         <legend>Chain length</legend>
         <div class="lopts" id="zLens"></div>
@@ -550,20 +559,35 @@ const pic=i=>`<img src="images/${i.img||i.id}.webp" alt="${esc(i.a||bustAlt(i))}
 const ann=['Last chance: final stock','A free random pair of earrings with every order','No restocks, ever','Ships within 1–3 days','When it is gone, it is gone for good','Get yours before it sells out'];
 
 // Products, prices and starting stock live in products.json, shared with the checkout code.
-let items=[],gallery=[],ship=null,tax=false,promo=0,freeN=0,lens=null,left={},ready=false,filter='All',sort='feat',q='',bag={};
+let items=[],listings=[],gallery=[],ship=null,tax=false,promo=0,freeN=0,lens=null,left={},ready=false,filter='All',sort='feat',q='',bag={};
 // Photo names become file paths (images/worn/NAME.webp), so only plain names are accepted.
 const safe=v=>typeof v==='string'&&/^[\w-]+$/.test(v)?v:'';
 try{bag=JSON.parse(localStorage.getItem('mm-bag'))||{}}catch(e){}
 const save=()=>{try{localStorage.setItem('mm-bag',JSON.stringify(bag))}catch(e){}};
-const known=i=>Number.isInteger(i.stock);
-const leftOf=i=>known(i)?(i.id in left?left[i.id]:i.stock):null;
-const gone=i=>i.sold||leftOf(i)===0;
-const canBuy=i=>ready&&!gone(i)&&i.p>0&&known(i);
+// Sizes: pieces with the same "group" in products.json are one piece in several sizes. The shop shows them as one
+// listing ("sizes" holds them) with a size picker; the bag, the stock and checkout keep each size apart, by its id.
+const known=i=>i.sizes?i.sizes.some(known):Number.isInteger(i.stock);
+const leftOf=i=>i.sizes?i.sizes.reduce((t,s)=>t+(leftOf(s)||0),0):known(i)?(i.id in left?left[i.id]:i.stock):null;
+const gone=i=>i.sizes?i.sizes.every(gone):i.sold||leftOf(i)===0;
+const canBuy=i=>i.sizes?i.sizes.some(canBuy):ready&&!gone(i)&&i.p>0&&known(i);
 // How many are left only shows once a piece is low: LOW or fewer. Above that, no number shows.
 const LOW=3;
 const isLow=i=>{const n=leftOf(i);return !gone(i)&&n>0&&n<=LOW};
 // A piece with a price but no stock count yet is on its way: it says so, and can't be added to the bag.
-const stockLine=i=>!gone(i)&&i.p>0&&!known(i)?'<div class="stk">Coming soon</div>':isLow(i)?`<div class="stk low">Only ${leftOf(i)} left</div>`:'';
+// How many are left, once low: "Only 3 left". A listing with sizes names the sizes that are low: "Only 3 left in
+// Medium", "Only 2 left in Small and 1 in Large".
+const andList=a=>a.length>1?`${a.slice(0,-1).join(', ')} and ${a[a.length-1]}`:String(a[0]);
+const lowText=i=>{
+  if(i.sizes){const lo=i.sizes.filter(isLow);return lo.length?`Only ${andList(lo.map((s,k)=>`${leftOf(s)}${k?'':' left'} in ${s.size}`))}`:''}
+  return isLow(i)?`Only ${leftOf(i)} left`:'';
+};
+const stockLine=i=>{const t=lowText(i);return t?`<div class="stk low">${esc(t)}</div>`:!gone(i)&&i.p>0&&!known(i)?'<div class="stk">Coming soon</div>':''};
+// The price, or for sizes that cost different amounts, "From" the lowest.
+const priceText=i=>{if(gone(i))return 'Sold out';const ps=(i.sizes||[i]).filter(s=>!gone(s)&&s.p>0).map(s=>s.p);if(!ps.length)return 'Price soon';const lo=Math.min(...ps);return (ps.some(v=>v!==lo)?'From ':'')+fmt(lo)};
+// The listing a piece is shown in: the piece itself, or the listing of its sizes.
+const listingOf=id=>listings.find(l=>l.id===id||(l.sizes&&l.sizes.some(s=>s.id===id)));
+// A listing is in the bag when any of its sizes is.
+const held=l=>(l.sizes||[l]).some(s=>inBag(s.id));
 // Chain lengths: "chainLengths" in products.json, {"options": [14, 15, 16], "customFrom": 14, "customTo": 20}. Every
 // piece takes a length except one with "lengths": false (the earrings). worker.js checks the same setting at checkout.
 // A bag line is a piece and, for a necklace, its length: "sanguis@16". Stock is counted by piece, whatever the length.
@@ -617,10 +641,10 @@ function costC(b){
 }
 
 function drawGrid(){
-  let list=items.filter(i=>(filter==='All'||i.t===filter)&&(!q||(i.n+' '+i.m).toLowerCase().includes(q)));
+  let list=listings.filter(i=>(filter==='All'||i.t===filter)&&(!q||[i.n,i.m,...(i.sizes||[]).map(s=>s.n)].join(' ').toLowerCase().includes(q)));
   if(sort==='az')list=[...list].sort((a,b)=>a.n.localeCompare(b.n));
   if(sort==='za')list=[...list].sort((a,b)=>b.n.localeCompare(a.n));
-  $('grid').innerHTML=list.length?list.map(i=>`<article class="card${gone(i)?' sold':''}"><div class="pic"><button class="zbtn" type="button" data-zoom="${esc(i.id)}" aria-label="See ${i.w?'larger photos':'a larger photo'} of ${esc(i.n)}">${pic(i)}${i.w&&!gone(i)?`<img class="alt" src="images/worn/${esc(i.w)}-sm.webp" alt="" loading="lazy" width="720" height="960">`:''}</button><span class="badge${gone(i)?' sold':i.best?' best':''}">${gone(i)?'Sold out':i.best?'Best seller':i.p&&known(i)?'Last chance':'Just added'}</span>${canBuy(i)?hasLen(i)?`<button class="qadd" type="button" data-pick="${esc(i.id)}">Choose length<span class="vh"> for ${esc(i.n)}</span></button>`:`<button class="qadd" type="button" data-id="${esc(i.id)}">Add to bag</button>`:''}</div><div class="lab">${esc(i.t)}</div><h3>${esc(i.n)}</h3><div class="m">${esc(i.m)}</div><div class="pr">${gone(i)?'Sold out':i.p?fmt(i.p):'Price soon'}</div>${stockLine(i)}</article>`).join(''):'<p class="empty">No pieces match your search.</p>';
+  $('grid').innerHTML=list.length?list.map(i=>`<article class="card${gone(i)?' sold':''}"><div class="pic"><button class="zbtn" type="button" data-zoom="${esc(i.id)}" aria-label="See ${i.w||i.sizes?'larger photos':'a larger photo'} of ${esc(i.n)}">${pic(i)}${i.w&&!gone(i)?`<img class="alt" src="images/worn/${esc(i.w)}-sm.webp" alt="" loading="lazy" width="720" height="960">`:''}</button><span class="badge${gone(i)?' sold':i.best?' best':''}">${gone(i)?'Sold out':i.best?'Best seller':i.p&&known(i)?'Last chance':'Just added'}</span>${canBuy(i)?i.sizes?`<button class="qadd" type="button" data-pick="${esc(i.id)}">Choose size<span class="vh"> for ${esc(i.n)}</span></button>`:hasLen(i)?`<button class="qadd" type="button" data-pick="${esc(i.id)}">Choose length<span class="vh"> for ${esc(i.n)}</span></button>`:`<button class="qadd" type="button" data-id="${esc(i.id)}">Add to bag</button>`:''}</div><div class="lab">${esc(i.t)}</div><h3>${esc(i.n)}</h3><div class="m">${esc(i.m)}</div><div class="pr">${priceText(i)}</div>${stockLine(i)}</article>`).join(''):'<p class="empty">No pieces match your search.</p>';
   $('cnt').textContent=list.length+(list.length===1?' product':' products');
   $('ctitle').textContent=filter==='All'?'Shop all':filter;
   document.querySelectorAll('#pills button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===filter));
@@ -643,7 +667,7 @@ function drawBag(){
   $('count').textContent=n;
   $('lines').innerHTML=keys.length?keys.map(k=>{const i=itemOf(k),len=lineOf(k).len,nm=esc(i.n+(len===null?'':`, ${lenText(len)}`));return `<div class="it"><img src="images/${esc(i.id)}.webp" alt="" width="64" height="84"><div><b>${esc(i.n)}</b>${len===null?'':`<small class="ilen">${esc(lenText(len))}</small>`}<div class="qty"><button type="button" data-q="${esc(k)}" data-d="-1" aria-label="One fewer ${nm}">−</button><span>${bag[k]}</span><button type="button" data-q="${esc(k)}" data-d="1" aria-label="One more ${nm}"${inBag(i.id)>=leftOf(i)?' disabled':''}>+</button></div></div><div>${fmt(i.p*bag[k])}</div></div>`}).join(''):'<p class="dempty">Your bag is as empty as a fresh grave.</p>';
   const pick=ids.length?bagPick(ids):null;
-  if(pick)$('lines').insertAdjacentHTML('beforeend',`<section class="zpair bpair" aria-labelledby="bPairH"><h4 id="bPairH">Complete the look</h4><ul>${pairRow(pick,costC({...bag,[pick.id]:1})-pay,freeN&&n===freeN-1?'Unlocks free shipping':'')}</ul></section>`);
+  if(pick)$('lines').insertAdjacentHTML('beforeend',`<section class="zpair bpair" aria-labelledby="bPairH"><h4 id="bPairH">Complete the look</h4><ul>${pairRow(pick,costC({...bag,[(pick.sizes?pick.sizes.filter(canBuy).reduce((a,b)=>b.p<a.p?b:a):pick).id]:1})-pay,freeN&&n===freeN-1?'Unlocks free shipping':'')}</ul></section>`);
   $('sub').textContent=fmt(pay/100);
   $('was').innerHTML=cut?`<span class="vh">was </span>${fmt(full/100)}`:'';$('was').hidden=!cut;
   $('save').textContent=cut?`Save ${fmt(cut/100)}`:'';$('save').hidden=!cut;
@@ -679,6 +703,22 @@ async function load(){
     lens=lo.length?{options:lo,from:cu?cl.customFrom:0,to:cu?cl.customTo:0}:null;
     if(promo||freeN||lens)drawText();
     items=d.products.map(x=>({id:x.id,n:x.name,t:x.collection,m:x.desc,ab:typeof x.about==='string'?x.about:'',p:x.price,stock:x.stock,best:x.best,sold:x.sold,w:safe(x.worn),a:typeof x.alt==='string'?x.alt:'',x:typeof x.details==='string'?x.details:'Stainless steel chain',L:x.lengths!==false,pairs:Array.isArray(x.pairs)?x.pairs.filter(v=>typeof v==='string'):[]}));
+    items.forEach((i,k)=>{const x=d.products[k];i.g=typeof x.group==='string'?x.group.trim():'';i.size=typeof x.size==='string'?x.size.trim():''});
+    // A group is listed where its first size is, named by "group". "groups" in products.json gives it the line on its
+    // card ("desc"), its description ("about") and the size whose photo is on the card ("photo").
+    const gs=d.groups&&typeof d.groups==='object'?d.groups:{},byG={};
+    listings=[];
+    for(const i of items){
+      if(!i.g||!i.size){listings.push(i);continue}
+      if(byG[i.g]){byG[i.g].sizes.push(i);continue}
+      const c=gs[i.g]&&typeof gs[i.g]==='object'?gs[i.g]:{};
+      listings.push(byG[i.g]={n:i.g,t:i.t,m:typeof c.desc==='string'?c.desc:i.m,ab:typeof c.about==='string'?c.about:'',x:i.x,L:i.L,w:'',ph:c.photo,sizes:[i]});
+    }
+    for(const l of Object.values(byG)){
+      const f=l.sizes.find(s=>s.id===l.ph)||l.sizes[0],ps=l.sizes.map(s=>s.p).filter(v=>v>0);
+      l.id=f.id;l.a=f.a||bustAlt(f);l.p=ps.length?Math.min(...ps):0;
+      l.pairs=f.pairs;
+    }
     gallery=(Array.isArray(d.gallery)?d.gallery:[]).filter(g=>g&&safe(g.photo));
   }catch(e){$('grid').innerHTML='<p class="empty">The collection could not load. Please refresh the page.</p>';return}
   drawGrid();drawGallery();
@@ -710,7 +750,7 @@ function addToBag(id,len=null){
   if(full)$('cmsg').textContent=`Your bag already has all we have left of the ${i.n}.`;
 }
 // Larger photo with the piece's details. A piece with "worn" in products.json also gets its photo from the shoot.
-const zoom=$('zoom');let zId=null,zPhotos=[];
+const zoom=$('zoom');let zId=null,zL=null,zPhotos=[];
 function zPhoto(k){
   const p=zPhotos[k];if(!p)return;
   $('zImg').src=p.src;$('zImg').alt=p.alt;
@@ -731,23 +771,38 @@ function drawLen(i){
   showCus();
 }
 function showCus(){const c=!!$('zLens').querySelector('input[value="custom"]:checked');$('zCus').hidden=$('zCusHint').hidden=!c}
-// Focus a length control and scroll the lengths into view (on phones, above the Add to bag bar).
-function reveal(el){el.focus({preventScroll:true});$('zLen').scrollIntoView({block:'nearest'})}
+// Focus a size or length control and scroll its box into view (on phones, above the Add to bag bar).
+function reveal(el){if(!el)return;el.focus({preventScroll:true});el.closest('fieldset').scrollIntoView({block:'nearest'})}
+// Sizes: a button per size, in the order of products.json. A sold out size stays, crossed out. Picking a size
+// shows its photo, price and stock.
+function drawSizes(i){
+  const on=!!i.sizes&&!gone(i);
+  $('zSize').hidden=!on;$('zSizeErr').textContent='';
+  $('zSizes').innerHTML=on?i.sizes.map(s=>`<label class="lopt${gone(s)?' out':''}"><input type="radio" name="zsize" value="${esc(s.id)}"${gone(s)?' disabled':''}><span>${gone(s)?`<s>${esc(s.size)}</s><small>Sold out</small>`:esc(s.size)}</span></label>`).join(''):'';
+  if(on)for(const s of i.sizes)new Image().src=`images/${s.id}.webp`;
+}
+const zSizeOf=()=>{const r=$('zSizes').querySelector('input:checked');return r&&zL&&zL.sizes?zL.sizes.find(s=>s.id===r.value)||null:null};
+function showSize(){
+  const i=zSizeOf()||zL;if(!i)return;
+  zPhotos=[{src:`images/${i.img||i.id}.webp`,alt:i.a||bustAlt(i),label:'Photo on a velvet bust'}];zPhoto(0);
+  $('zPrice').textContent=priceText(i);$('zStock').innerHTML=stockLine(i);
+}
+$('zSizes').addEventListener('change',()=>{$('zSizeErr').textContent='';showSize()});
 // The length picked in the larger view, or null with a message saying what's missing.
 const parseLen=v=>{const m=String(v).trim().replace(/\s*("|”|″|in(ch(es)?)?\.?)$/i,'').match(/^\d{1,2}(\.\d+)?$/);return m?+m[0]:null};
-function chosenLen(){
+function chosenLen(quiet){
   const r=$('zLens').querySelector('input:checked'),err=$('zLenErr');
-  if(!r){err.textContent='Choose a chain length.';reveal($('zLens').querySelector('input'));return null}
+  if(!r){err.textContent='Choose a chain length.';if(!quiet)reveal($('zLens').querySelector('input'));return null}
   if(r.value!=='custom')return +r.value;
   const v=parseLen($('zCusIn').value);
-  if(v===null||!customOK(v)){err.textContent=`Enter a length from ${lens.from} to ${lens.to} inches, in whole or half inches.`;reveal($('zCusIn'));return null}
+  if(v===null||!customOK(v)){err.textContent=`Enter a length from ${lens.from} to ${lens.to} inches, in whole or half inches.`;if(!quiet)reveal($('zCusIn'));return null}
   return v;
 }
 $('zLens').addEventListener('change',()=>{$('zLenErr').textContent='';showCus();if(!$('zCus').hidden)reveal($('zCusIn'))});
 $('zCusIn').addEventListener('input',()=>{$('zLenErr').textContent=''});
 $('zCusIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('zAdd').click()}});
 function openZoom(id,worn,pick){
-  const i=items.find(x=>x.id===id);if(!i)return;zId=id;
+  const i=listingOf(id);if(!i)return;zId=i.id;zL=i;
   const g=i.w&&gallery.find(x=>x.photo===i.w);
   zPhotos=[{src:`images/${i.img||i.id}.webp`,alt:i.a||bustAlt(i),label:i.a?'Close up photo':'Photo on a velvet bust'}];
   if(i.w)zPhotos.push({src:`images/worn/${i.w}-sm.webp`,alt:g&&g.alt?g.alt:`${i.n} being worn`,label:'Photo of it being worn'});
@@ -755,24 +810,25 @@ function openZoom(id,worn,pick){
   $('zThumbs').innerHTML=zPhotos.length<2?'':zPhotos.map((p,k)=>`<button type="button" data-k="${k}" aria-label="${esc(p.label)}" aria-pressed="false"><img src="${esc(p.src)}" alt="" width="54" height="72"></button>`).join('');
   zPhoto(worn&&zPhotos.length>1?1:0);
   $('zCol').textContent=i.t;$('zName').textContent=i.n;$('zName').classList.toggle('long',i.n.length>26);$('zDesc').textContent=i.ab||i.m;$('zMat').textContent=i.x;$('zMat').hidden=!i.x;
-  $('zPrice').textContent=gone(i)?'Sold out':i.p?fmt(i.p):'Price soon';
+  $('zPrice').textContent=priceText(i);
   $('zStock').innerHTML=stockLine(i);$('zAdd').hidden=!canBuy(i);
   const zr=dealRows();
   $('zPromo').innerHTML=zr.map(([t,x])=>`<li><span class="dx" aria-hidden="true"></span><span><b>${esc(t)}</b>${x?` <em>${esc(x)}</em>`:''}</span></li>`).join('');
   $('zPromo').hidden=!(zr.length&&canBuy(i));
-  drawLen(i);drawPairs(i);$('zMsg').textContent='';
+  drawSizes(i);drawLen(i);drawPairs(i);$('zMsg').textContent='';
   try{zoom.showModal()}catch(e){zoom.setAttribute('open','')}
-  // From a "Choose length" button: straight to the lengths.
-  if(pick&&!$('zLen').hidden)reveal($('zLens').querySelector('input:checked')||$('zLens').querySelector('input'));
+  // From a "Choose size" or "Choose length" button: straight to the sizes, or else the lengths.
+  if(pick&&!$('zSize').hidden)reveal($('zSizes').querySelector('input:not(:disabled)'));
+  else if(pick&&!$('zLen').hidden)reveal($('zLens').querySelector('input:checked')||$('zLens').querySelector('input'));
 }
 // "Pair it with": two more pieces under Add to bag. The piece's "pairs" in products.json come first. One that is
 // sold out or already in the bag is swapped for another piece, from a collection not shown yet where possible.
 function pairsFor(i){
-  const ok=x=>x.id!==i.id&&canBuy(x)&&!inBag(x.id),out=[];
-  for(const id of i.pairs){const x=items.find(y=>y.id===id);if(x&&ok(x)&&!out.includes(x)&&out.length<2)out.push(x)}
+  const ok=x=>x.id!==i.id&&canBuy(x)&&!held(x),out=[];
+  for(const id of i.pairs){const x=listingOf(id);if(x&&ok(x)&&!out.includes(x)&&out.length<2)out.push(x)}
   const rank=x=>(x.t===i.t?2:0)+(out.some(y=>y.t===x.t)?1:0);
   while(out.length<2){
-    const rest=items.filter(x=>ok(x)&&!out.includes(x));if(!rest.length)break;
+    const rest=listings.filter(x=>ok(x)&&!out.includes(x));if(!rest.length)break;
     out.push(rest.reduce((a,b)=>rank(b)<rank(a)?b:a));
   }
   return out;
@@ -786,16 +842,16 @@ function drawPairs(i){
 // One suggested piece: its photo and name open its larger view, and Add puts it in the bag. "now" is what adding it
 // would really cost in cents; when the promotion makes that less than the price, both prices show.
 function pairRow(x,now,tag){
-  const n=leftOf(x),price=now<cents(x)?`<s><span class="vh">was </span>${fmt(x.p)}</s> <span class="now"><span class="vh">now </span>${fmt(now/100)}</span>`:fmt(x.p);
-  const btn=hasLen(x)?`<button class="zpa pick" type="button" data-pick="${esc(x.id)}"><span>Choose length</span><span class="vh"> for ${esc(x.n)}</span></button>`:`<button class="zpa" type="button" data-add="${esc(x.id)}"><span>Add</span><span class="vh"> ${esc(x.n)} to bag</span></button>`;
-  return `<li><button class="zpv" type="button" data-pair="${esc(x.id)}"><img src="images/${esc(x.id)}.webp" alt="" width="54" height="72" loading="lazy"><span><b>${esc(x.n)}</b><small>${price}${isLow(x)?` · <em>Only ${n} left</em>`:''}</small>${tag?`<small class="unl">${esc(tag)}</small>`:''}</span></button>${btn}</li>`;
+  const price=now<cents(x)?`<s><span class="vh">was </span>${fmt(x.p)}</s> <span class="now"><span class="vh">now </span>${fmt(now/100)}</span>`:priceText(x);
+  const btn=x.sizes?`<button class="zpa pick" type="button" data-pick="${esc(x.id)}"><span>Choose size</span><span class="vh"> for ${esc(x.n)}</span></button>`:hasLen(x)?`<button class="zpa pick" type="button" data-pick="${esc(x.id)}"><span>Choose length</span><span class="vh"> for ${esc(x.n)}</span></button>`:`<button class="zpa" type="button" data-add="${esc(x.id)}"><span>Add</span><span class="vh"> ${esc(x.n)} to bag</span></button>`;
+  return `<li><button class="zpv" type="button" data-pair="${esc(x.id)}"><img src="images/${esc(x.id)}.webp" alt="" width="54" height="72" loading="lazy"><span><b>${esc(x.n)}</b><small>${price}${lowText(x)?` · <em>${esc(lowText(x))}</em>`:''}</small>${tag?`<small class="unl">${esc(tag)}</small>`:''}</span></button>${btn}</li>`;
 }
 // "Complete the look" in the bag: one more piece, from the pairs of the pieces in the bag (the latest added first),
 // or else a piece in stock from a collection that isn't in the bag yet.
 function bagPick(ids){
-  const ok=x=>canBuy(x)&&!inBag(x.id);
-  for(const id of [...ids].reverse())for(const p of items.find(x=>x.id===id).pairs){const x=items.find(y=>y.id===p);if(x&&ok(x))return x}
-  const cols=new Set(ids.map(id=>items.find(x=>x.id===id).t)),rest=items.filter(ok);
+  const ok=x=>canBuy(x)&&!held(x);
+  for(const id of [...ids].reverse())for(const p of items.find(x=>x.id===id).pairs){const x=listingOf(p);if(x&&ok(x))return x}
+  const cols=new Set(ids.map(id=>items.find(x=>x.id===id).t)),rest=listings.filter(ok);
   return rest.find(x=>!cols.has(x.t))||rest[0]||null;
 }
 $('zPairs').addEventListener('click',e=>{
@@ -821,11 +877,16 @@ $('grid').addEventListener('click',e=>{
 });
 $('zClose').addEventListener('click',()=>zoom.close());
 zoom.addEventListener('click',e=>{if(e.target===zoom)zoom.close()});
+// Add to bag asks for a size first, then a length; when both are missing, both messages show.
 $('zAdd').addEventListener('click',()=>{
-  const i=items.find(x=>x.id===zId);if(!i)return;
+  const l=zL;if(!l)return;
+  const i=l.sizes?zSizeOf():l;
+  if(!i)$('zSizeErr').textContent='Choose a size.';
   let len=null;
-  if(hasLen(i)){len=chosenLen();if(len===null)return;lastLen=len}
-  zoom.close();addToBag(zId,len);
+  if(hasLen(l)){len=chosenLen(!i);if(i&&len===null)return}
+  if(!i)return reveal($('zSizes').querySelector('input:not(:disabled)'));
+  if(len!==null)lastLen=len;
+  zoom.close();addToBag(i.id,len);
 });
 $('zThumbs').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(b)zPhoto(+b.dataset.k)});
 
@@ -861,7 +922,7 @@ $('gMore').addEventListener('click',()=>{
   else $('gMore').scrollIntoView({block:'center'});
 });
 const look=$('look');let gi=0;
-const lookPiece=g=>items.find(i=>i.id===g.piece)||items.find(i=>i.w&&i.w===g.photo);
+const lookPiece=g=>{const i=items.find(i=>i.id===g.piece)||items.find(i=>i.w&&i.w===g.photo);return i?listingOf(i.id):undefined};
 const lookCol=g=>cols.find(c=>c.f!=='All'&&c.f===g.collection);
 function showLook(n){
   if(!flat.length)return;

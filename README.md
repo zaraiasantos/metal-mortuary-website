@@ -6,13 +6,13 @@ Live at https://metal-mortuary-website.zaraiasantos.workers.dev
 
 ## Piece names
 
-What each name is, in the order of `products.json`. Stripe orders show the name, so use this when you pack.
+What each name is, in the order of `products.json`. Stripe orders show the name, so use this when you pack. The Sanguis is one listing on the site with three sizes, and each size has its own name, so an order says which size to pack.
 
 | Name | What it is | `id` |
 |---|---|---|
-| Sanguis | Jesus necklace with a red drop | `sanguis` |
-| Sanguis Antique | Dark silver Jesus necklace with a red drop | `sanguis-antique` |
-| Sanguis Petite | Small Jesus necklace with a red drop | `sanguis-petite` |
+| Sanguis Small | Jesus necklace with a red drop, small size | `sanguis-petite` |
+| Sanguis Medium | Jesus necklace with a red drop, medium size | `sanguis` |
+| Sanguis Large | Jesus necklace with a red drop, large size | `sanguis-antique` |
 | Golgotha Silver | Jesus necklace with two silver sunburst crosses | `golgotha-silver` |
 | Golgotha Noir | Jesus necklace with two black sunburst crosses | `golgotha-noir` |
 | Golgotha Rust | Jesus necklace with two pink sunburst crosses | `golgotha-rust` |
@@ -50,12 +50,12 @@ Everything about the pieces lives in `products.json`, one piece per line:
 - `stock`: how many you had when the shop opened. The site subtracts orders by itself, so you don't change this when something sells. Customers only see how many are left once a piece is low: "Only 3 left" or fewer, in red. Above that, no number shows. The cut-off is `LOW` in `index.html`.
 - A piece without a `stock` count is shown but not sold yet: its card says "Just added" and "Coming soon" under its price ("Price soon" if it has no `price` either), it has no Add to bag button, and checkout refuses it. To put one on sale, add its stock to its line, for example `"stock": 3, ` right after `"price": 25, `, with the real number you have. `"stock": 0` shows the piece as sold out, which is how the Large O Ring Skull Dagger is set.
 - `collection`: the collection it's listed under: `Sanguis`, `Golgotha & Vigil`, `Trinity`, `Chains & Chokers` or `Earrings`. The collection tiles and the collection links in the menu are the `cols` list in `index.html`.
-- `name`: the piece's name. Keep names free of hyphens and dashes. Stripe shows the name on its checkout page, on the receipt and in your Stripe orders (see "Piece names" below for what each one is). Keep names free of hyphens and dashes.
+- `name`: the piece's name. Stripe shows the name on its checkout page, on the receipt and in your Stripe orders (see "Piece names" below for what each one is). Keep names free of hyphens and dashes.
 - `desc`: the short line under the name on the cards. It says plainly what the piece is, so customers can tell the pieces apart. Stripe's checkout page shows it under the name too.
 - `about`: the piece's description, shown in its larger view. Leave it out to show `desc` there instead.
 - `details`: the line under that in the larger view, about the chain, or for earrings "Sold as a pair, with stainless steel hooks". Leave it out to show "Stainless steel chain". `""` shows no line, which is how the 11 necklaces and chokers from the shoot are set until their chains are confirmed.
 - `lengths`: `false` for a piece that has no chain to size, which is how the 5 earrings are set. Every other piece asks for a chain length (see "Chain lengths" below).
-- `alt`: describes the piece's photo for people using screen readers. Leave it out for the velvet bust wording ("Sanguis (Jesus necklace with a red drop) on a black velvet bust").
+- `alt`: describes the piece's photo for people using screen readers. Leave it out for the velvet bust wording ("Sanguis Medium (Jesus necklace with a red drop) on a black velvet bust").
 - `worn`: the piece's second photo. See "Photos of the pieces being worn" below.
 - `"best": true`: adds a Best seller badge. Only use it for pieces that really sell best.
 - `"sold": true`: marks a piece sold out by hand, for example if one gets damaged.
@@ -77,9 +77,22 @@ Sales tax is the `automaticTax` setting at the top of the file. Leave it `false`
 
 - A necklace's card says "Choose length" instead of "Add to bag", and opens its larger view at the lengths. Add to bag there asks for a length first. The length picked last is picked again in the next larger view, so a customer buying several pieces in one length only picks it once.
 - The bag lists each length on its own line ("16" chain", "Custom 17.5" chain"). Stock is counted by piece, whatever the length.
-- On Stripe's checkout page, the receipt and the order in your Stripe Dashboard, the length is part of the piece's name: `Sanguis, 16" chain`, or `Sanguis, custom 17.5" chain` for a custom one. Read it there before you pack an order.
+- On Stripe's checkout page, the receipt and the order in your Stripe Dashboard, the length is part of the piece's name: `Sanguis Large, 16" chain`, or `Sanguis Large, custom 17.5" chain` for a custom one. Read it there before you pack an order.
 - The FAQ answer "How long are the chains?" is written from the same setting.
 - The price is the same for every length, custom ones included.
+
+### Sizes
+
+A piece that comes in several sizes is one listing on the site, with a size picker: the Sanguis, in Small, Medium and Large. Each size is still its own line in `products.json`, with its own `id`, `stock`, `price` and photo (`images/<id>.webp`), so stock is counted by size, and a returned size goes back on sale by raising its own `stock`.
+
+- `group`: the listing's name, the same on the line of each size (`"group": "Sanguis"`). The listing shows where its first size is in `products.json`.
+- `size`: the size's label on the picker ("Small"). The sizes show in the order of their lines.
+- `name`: the size's own name ("Sanguis Large"), shown in the bag, on Stripe's checkout page, on the receipt and in your Stripe orders: `Sanguis Large, 16" chain`.
+- `"groups"`, above `"products"`, gives the listing the line on its card (`desc`), its description in the larger view (`about`) and the size whose photo is on its card (`photo`, that size's `id`).
+- `pairs`: the listing's "Pair it with" uses the pairs of the size whose photo is on its card, and the bag suggests from the pairs of the size in it.
+- The card says "Choose size" and opens the larger view at the sizes. Picking a size shows its photo, price and stock. Add to bag asks for a size, then a chain length.
+- A low size shows on the card: "Only 3 left in Medium". A sold out size stays on the picker, crossed out, and can't be picked. When every size is sold out, the listing says Sold out.
+- To sell a size as a piece of its own again, delete its `group` and `size`, and give it its own `name`, `desc` and `about`.
 
 Each piece's main photo is saved twice, named after its `id`: `images/<id>.webp` (720×960) for the site and `images/checkout/<id>.jpg` for Stripe's checkout page. The 15 pieces the shop opened with are on a black velvet bust, and each piece from the shoot has a close-up cropped from one of its shoot photos.
 

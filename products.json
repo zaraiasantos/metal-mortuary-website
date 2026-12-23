@@ -5,10 +5,13 @@
   "checkoutNote": "Your order comes with a free random pair of earrings.",
   "promo": {"percentOff": 30},
   "chainLengths": {"options": [14, 15, 16], "customFrom": 14, "customTo": 20},
+  "groups": {
+    "Sanguis": {"photo": "sanguis", "desc": "Jesus necklace with a red drop, in three sizes", "about": "A crucifix figure suspended from a curb chain, finished with a single drop of red glass. Worn alone, it carries the whole look. Comes in three sizes: Small, Medium and Large."}
+  },
   "products": [
-    {"id": "sanguis", "name": "Sanguis", "collection": "Sanguis", "desc": "Jesus necklace with a red drop", "about": "A crucifix figure suspended from a curb chain, finished with a single drop of red glass. Worn alone, it carries the whole look.", "price": 25, "stock": 3, "pairs": ["golgotha-crimson", "trinity-crimson"]},
-    {"id": "sanguis-antique", "name": "Sanguis Antique", "collection": "Sanguis", "desc": "Dark silver Jesus necklace with a red drop", "about": "A crucifix figure in a darkened antique finish, on a curb chain with a single drop of red glass. It looks unearthed, not new.", "price": 25, "stock": 10, "pairs": ["golgotha-rust", "trinity-ember"]},
-    {"id": "sanguis-petite", "name": "Sanguis Petite", "collection": "Sanguis", "desc": "Small Jesus necklace with a red drop", "about": "A smaller crucifix figure on a fine curb chain, finished with a single drop of red glass. Delicate enough to wear every day.", "price": 25, "stock": 4, "pairs": ["golgotha-silver", "trinity-bone"]},
+    {"id": "sanguis-petite", "name": "Sanguis Small", "group": "Sanguis", "size": "Small", "collection": "Sanguis", "desc": "Jesus necklace with a red drop", "price": 25, "stock": 4, "pairs": ["golgotha-silver", "trinity-bone"]},
+    {"id": "sanguis", "name": "Sanguis Medium", "group": "Sanguis", "size": "Medium", "collection": "Sanguis", "desc": "Jesus necklace with a red drop", "price": 25, "stock": 3, "pairs": ["golgotha-crimson", "trinity-crimson"]},
+    {"id": "sanguis-antique", "name": "Sanguis Large", "group": "Sanguis", "size": "Large", "collection": "Sanguis", "desc": "Jesus necklace with a red drop", "price": 25, "stock": 10, "pairs": ["golgotha-rust", "trinity-ember"]},
     {"id": "golgotha-silver", "name": "Golgotha Silver", "collection": "Golgotha & Vigil", "desc": "Jesus necklace with two silver sunburst crosses", "about": "A crucifix figure with a red drop, set between two silver tone sunburst crosses on a cable chain. Three pendants that catch the light.", "price": 25, "stock": 10, "pairs": ["sanguis-petite", "trinity-ivory"]},
     {"id": "golgotha-noir", "name": "Golgotha Noir", "collection": "Golgotha & Vigil", "desc": "Jesus necklace with two black sunburst crosses", "about": "A crucifix figure with a red drop, set between two black sunburst crosses. The sunburst, gone dark.", "price": 25, "stock": 10, "pairs": ["sanguis-antique", "trinity-noir"]},
     {"id": "golgotha-rust", "name": "Golgotha Rust", "collection": "Golgotha & Vigil", "desc": "Jesus necklace with two pink sunburst crosses", "about": "A crucifix figure with a red drop, set between two dusty pink sunburst crosses. Soft color, dark meaning.", "price": 25, "stock": 2, "pairs": ["sanguis-antique", "trinity-ember"]},

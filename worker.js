@@ -142,7 +142,7 @@ function promoPercent(cat) {
 // the pieces are lined up from the highest price down, and every second one is discounted. A discounted piece
 // gets its own line at the lower price, named "(30% off)", so Stripe's page and the receipt show the discount.
 // index.html works out the same discount for the bag, so the two must stay in step.
-// A necklace's line names its chain length, for example 'Sanguis, 16" chain' or 'Sanguis, custom 18" chain'.
+// A necklace's line names its chain length, for example 'Sanguis Large, 16" chain' or 'Sanguis Large, custom 18" chain'.
 function priced(lines, pct) {
   const units = lines.flatMap((l, k) => Array(l.n).fill({ k, price: l.p.price })).sort((a, b) => b.price - a.price);
   const off = {};
