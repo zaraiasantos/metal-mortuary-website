@@ -10,37 +10,37 @@ What each name is, in the order of `products.json`. Stripe orders show the name,
 
 | Name | What it is | `id` |
 |---|---|---|
-| Holy Drip | Jesus necklace with a red drop | `sanguis` |
-| Vintage Drip | Dark silver Jesus necklace with a red drop | `sanguis-antique` |
-| Baby Drip | Small Jesus necklace with a red drop | `sanguis-petite` |
-| Silver Sunshine | Jesus necklace with two silver sunburst crosses | `golgotha-silver` |
-| Inky Sunshine | Jesus necklace with two black sunburst crosses | `golgotha-noir` |
-| Rosy Sunshine | Jesus necklace with two pink sunburst crosses | `golgotha-rust` |
-| Cherry Sunshine | Jesus necklace with two red sunburst crosses | `golgotha-crimson` |
-| Inky Saints | Jesus necklace with two black flared crosses | `vigil-noir` |
-| Cherry Saints | Jesus necklace with two red crosses | `vigil-crimson` |
-| Ghost Trio | Three white crosses on a cable chain | `trinity-bone` |
-| Vanilla Trio | Three cream flared crosses on a knotted chain | `trinity-ivory` |
-| Cherry Trio | Three red crosses on a knotted chain | `trinity-crimson` |
-| Inky Trio | Three black crosses on a round link chain | `trinity-noir` |
-| Fancy Inky Trio | Three black flared crosses on a knotted chain | `trinity-noir-flared` |
-| Cherry on Top | Two black crosses and one red, on a knotted chain | `trinity-ember` |
-| Big Drip | Large Jesus necklace with a red drop | `large-red-jesus` |
-| Drip Drip Drip | Large Jesus necklace with three red drops | `large-crucifix-three-red` |
-| Pearly Drip | Jesus necklace on white beads with red drops | `jesus-red-drips` |
-| Midnight Mass | Three black crosses on a cable chain | `silver-trio-crucifix` |
-| Itsy Bitsy | Spider pendant on a chunky chain | `spider-choker` |
-| Ring Leader | Large O ring necklace with a skull dagger | `o-ring-skull-dagger` |
-| Saved by the Ring | Large O ring necklace with a black crucifix | `o-ring-silver-crucifix` |
-| Knight Light | Chainmail choker with O rings | `o-septum-chainmail-choker` |
-| Heartthrob | Anatomical heart necklace | `human-heart` |
-| Cherry Tangle | Red crucifix wrapped in chain | `red-crucifix-chain-wrapped` |
-| Inky Tangle | Black crucifix wrapped in chain | `black-crucifix-chain-wrapped` |
-| Holy Drops | Jesus earrings with a red drop | `red-jesus-earrings` |
-| Itsy Bitsies | Spider earrings with a red drop | `red-spider-earring` |
-| Cherry Rain | Earrings with three red drops | `three-red-drip-earrings` |
-| Heartbreakers | Dagger and red heart earrings | `heart-knife-earring` |
-| Holy Spikes | Jesus earrings with a silver spike | `silver-jesus-earring` |
+| Corpus | Jesus necklace with a red drop | `sanguis` |
+| Relic | Dark silver Jesus necklace with a red drop | `sanguis-antique` |
+| Votive | Small Jesus necklace with a red drop | `sanguis-petite` |
+| Halo | Jesus necklace with two silver sunburst crosses | `golgotha-silver` |
+| Eclipse | Jesus necklace with two black sunburst crosses | `golgotha-noir` |
+| Dusk | Jesus necklace with two pink sunburst crosses | `golgotha-rust` |
+| Pyre | Jesus necklace with two red sunburst crosses | `golgotha-crimson` |
+| Vigil | Jesus necklace with two black flared crosses | `vigil-noir` |
+| Requiem | Jesus necklace with two red crosses | `vigil-crimson` |
+| Ossuary | Three white crosses on a cable chain | `trinity-bone` |
+| Shroud | Three cream flared crosses on a knotted chain | `trinity-ivory` |
+| Cardinal | Three red crosses on a knotted chain | `trinity-crimson` |
+| Mourning | Three black crosses on a round link chain | `trinity-noir` |
+| Nocturne | Three black flared crosses on a knotted chain | `trinity-noir-flared` |
+| Ember | Two black crosses and one red, on a knotted chain | `trinity-ember` |
+| Martyr | Large Jesus necklace with a red drop | `large-red-jesus` |
+| Stigmata | Large Jesus necklace with three red drops | `large-crucifix-three-red` |
+| Absolution | Jesus necklace on white beads with red drops | `jesus-red-drips` |
+| Benediction | Three black crosses on a cable chain | `silver-trio-crucifix` |
+| Widow | Spider pendant on a chunky chain | `spider-choker` |
+| Heretic | Large O ring necklace with a skull dagger | `o-ring-skull-dagger` |
+| Last Rites | Large O ring necklace with a black crucifix | `o-ring-silver-crucifix` |
+| Aegis | Chainmail choker with O rings | `o-septum-chainmail-choker` |
+| Specimen | Anatomical heart necklace | `human-heart` |
+| Covenant | Red crucifix wrapped in chain | `red-crucifix-chain-wrapped` |
+| Penance | Black crucifix wrapped in chain | `black-crucifix-chain-wrapped` |
+| Passion | Jesus earrings with a red drop | `red-jesus-earrings` |
+| Venom | Spider earrings with a red drop | `red-spider-earring` |
+| Lacrimosa | Earrings with three red drops | `three-red-drip-earrings` |
+| Dolorosa | Dagger and red heart earrings | `heart-knife-earring` |
+| Thorns | Jesus earrings with a silver spike | `silver-jesus-earring` |
 
 ## Changing products
 
@@ -48,14 +48,14 @@ Everything about the pieces lives in `products.json`, one piece per line:
 
 - `price`: the price in US dollars.
 - `stock`: how many you had when the shop opened. The site subtracts orders by itself, so you don't change this when something sells. Customers only see how many are left once a piece is low: "Only 3 left" or fewer, in red. Above that, no number shows. The cut-off is `LOW` in `index.html`.
-- A piece without a `stock` count is shown but not sold yet: its card says "Just added" and "Coming soon" under its price ("Price soon" if it has no `price` either), it has no Add to bag button, and checkout refuses it. To put one on sale, add its stock to its line, for example `"stock": 3, ` right after `"price": 25, `, with the real number you have. `"stock": 0` shows the piece as sold out, which is how the Ring Leader is set.
+- A piece without a `stock` count is shown but not sold yet: its card says "Just added" and "Coming soon" under its price ("Price soon" if it has no `price` either), it has no Add to bag button, and checkout refuses it. To put one on sale, add its stock to its line, for example `"stock": 3, ` right after `"price": 25, `, with the real number you have. `"stock": 0` shows the piece as sold out, which is how the Heretic is set.
 - `collection`: the collection it's listed under: `Sanguis`, `Golgotha & Vigil`, `Trinity`, `Chains & Chokers` or `Earrings`. The collection tiles and the collection links in the menu are the `cols` list in `index.html`.
-- `name`: the piece's name. Each design has a short, cute name, and its versions start with a color: Inky is black, Cherry is red, Rosy is dusty pink, Vanilla is cream and Ghost is white. Keep names short (about 17 letters at most) so they fit on one line on phones. Stripe shows the name on its checkout page, on the receipt and in your Stripe orders (see "Piece names" below for what each one is). Keep names free of hyphens and dashes.
+- `name`: the piece's name. Names are one or two words in the brand's voice, like the collection names: old church Latin, funeral rites and anatomy (Corpus, Vigil, Requiem, Ossuary, Specimen). No puns. Keep names short (about 17 letters at most) so they fit on one line on phones. Stripe shows the name on its checkout page, on the receipt and in your Stripe orders (see "Piece names" below for what each one is). Keep names free of hyphens and dashes.
 - `desc`: the short line under the name on the cards. It says plainly what the piece is, so customers can tell the pieces apart. Stripe's checkout page shows it under the name too.
 - `about`: the piece's description, shown in its larger view. Leave it out to show `desc` there instead.
 - `details`: the line under that in the larger view, about the chain, or for earrings "Sold as a pair, with stainless steel hooks". Leave it out to show "Stainless steel chain". `""` shows no line, which is how the 11 necklaces and chokers from the shoot are set until their chains are confirmed.
 - `lengths`: `false` for a piece that has no chain to size, which is how the 5 earrings are set. Every other piece asks for a chain length (see "Chain lengths" below).
-- `alt`: describes the piece's photo for people using screen readers. Leave it out for the velvet bust wording ("Holy Drip (Jesus necklace with a red drop) on a black velvet bust").
+- `alt`: describes the piece's photo for people using screen readers. Leave it out for the velvet bust wording ("Corpus (Jesus necklace with a red drop) on a black velvet bust").
 - `worn`: the piece's second photo. See "Photos of the pieces being worn" below.
 - `"best": true`: adds a Best seller badge. Only use it for pieces that really sell best.
 - `"sold": true`: marks a piece sold out by hand, for example if one gets damaged.
@@ -77,7 +77,7 @@ Sales tax is the `automaticTax` setting at the top of the file. Leave it `false`
 
 - A necklace's card says "Choose length" instead of "Add to bag", and opens its larger view at the lengths. Add to bag there asks for a length first. The length picked last is picked again in the next larger view, so a customer buying several pieces in one length only picks it once.
 - The bag lists each length on its own line ("16" chain", "Custom 17.5" chain"). Stock is counted by piece, whatever the length.
-- On Stripe's checkout page, the receipt and the order in your Stripe Dashboard, the length is part of the piece's name: `Holy Drip, 16" chain`, or `Holy Drip, custom 17.5" chain` for a custom one. Read it there before you pack an order.
+- On Stripe's checkout page, the receipt and the order in your Stripe Dashboard, the length is part of the piece's name: `Corpus, 16" chain`, or `Corpus, custom 17.5" chain` for a custom one. Read it there before you pack an order.
 - The FAQ answer "How long are the chains?" is written from the same setting.
 - The price is the same for every length, custom ones included.
 
@@ -100,64 +100,64 @@ Each photo is saved twice, cropped from 2:3 to 3:4: `images/worn/look-01.webp` a
 
 | Photo | Piece on the site | Folder in "Final Product Photos" | File |
 |---|---|---|---|
-| look-01 | Midnight Mass | Silver trio crucifix | Photo Dec 20 2026, 1 02 39 PM (2).jpg |
-| look-02 | Ring Leader | Large O ring Large clasps skull dagger | Photo Dec 20 2026, 1 02 39 PM (13).jpg |
-| look-03 | Itsy Bitsy | Spider choker | Photo Dec 20 2026, 1 02 39 PM (10).jpg |
-| look-04 | Big Drip | Large jesus red necklace | Photo Dec 20 2026, 2 10 09 PM (12).jpg |
-| look-05 | Pearly Drip | Jesus necklace red drips | Photo Dec 20 2026, 1 02 39 PM (5).jpg |
-| look-06 | Cherry Tangle | Red crucifix chain wrapped | Photo Dec 20 2026, 1 02 39 PM.jpg |
-| look-07 | Pearly Drip | Jesus necklace red drips | Photo Dec 20 2026, 2 10 09 PM (14).jpg |
-| look-08 | Knight Light | O septum chainmail choker | Photo Dec 20 2026, 2 10 09 PM (12) (1).jpg |
-| look-09 | Midnight Mass | Silver trio crucifix | Photo Dec 20 2026, 2 10 09 PM (21) (1).jpg |
-| look-10 | Midnight Mass | Silver trio crucifix | Photo Dec 20 2026, 2 10 09 PM (16) (1).jpg |
-| look-11 | Saved by the Ring | Large O ring Large clasp silver crucifix | Photo Dec 20 2026, 1 02 39 PM (20).jpg |
-| look-12 | Midnight Mass | Silver trio crucifix | Photo Dec 20 2026, 2 10 09 PM (3).jpg |
-| look-13 | Midnight Mass | Silver trio crucifix | Photo Dec 20 2026, 1 02 39 PM (1).jpg |
-| look-14 | Knight Light | O septum chainmail choker | Photo Dec 20 2026, 1 02 39 PM (15).jpg |
-| look-15 | Heartthrob | Human heart | Photo Dec 20 2026, 2 10 09 PM (5).jpg |
-| look-16 | Itsy Bitsies | Spider earring red | Photo Dec 20 2026, 1 02 39 PM (9).jpg |
-| look-17 | Pearly Drip | Jesus necklace red drips | Photo Dec 20 2026, 1 02 39 PM (7).jpg |
-| look-18 | Drip Drip Drip | Large crucifix 3red | Photo Dec 20 2026, 2 10 09 PM (8).jpg |
-| look-19 | Midnight Mass | Silver trio crucifix | Photo Dec 20 2026, 1 02 39 PM (4).jpg |
-| look-20 | Knight Light | O septum chainmail choker | Photo Dec 20 2026, 1 02 39 PM (12).jpg |
-| look-21 | Pearly Drip | Jesus necklace red drips | Photo Dec 20 2026, 2 10 09 PM (13).jpg |
-| look-22 | Saved by the Ring | Large O ring Large clasp silver crucifix | Photo Dec 20 2026, 2 10 09 PM (23).jpg |
-| look-23 | Heartthrob | Human heart | Photo Dec 20 2026, 2 10 09 PM (1).jpg (also saved as "Photo Dec 20 2026, 2 10 09 PM (4).jpg") |
-| look-24 | Midnight Mass | Silver trio crucifix | Photo Dec 20 2026, 2 10 09 PM.jpg |
-| look-25 | Heartbreakers | Heart knife earring | Photo Dec 20 2026, 1 02 39 PM (18).jpg |
-| look-26 | Pearly Drip | Jesus necklace red drips | Photo Dec 20 2026, 2 10 09 PM (16).jpg (also saved as "Photo Dec 20 2026, 2 10 09 PM (19).jpg") |
-| look-27 | Inky Tangle | Black crucifix chain wrapped | Photo Dec 20 2026, 1 02 39 PM (11).jpg (also saved as "Photo Dec 20 2026, 2 10 09 PM (13) (1).jpg") |
-| look-28 | Itsy Bitsy | Spider choker | Photo Dec 20 2026, 2 10 09 PM (18).jpg |
-| look-29 | Big Drip and Itsy Bitsies | Large jesus red necklace | Photo Dec 20 2026, 2 10 09 PM (10) (1).jpg (also saved as "Spider earring red/Photo Dec 20 2026, 2 10 09 PM (10) (1) (1).jpg") |
-| look-30 | Ring Leader | Large O ring Large clasps skull dagger | Photo Dec 20 2026, 1 02 39 PM (16).jpg |
-| look-31 | Heartthrob | Human heart | Photo Dec 20 2026, 2 10 09 PM (6).jpg |
-| look-32 | Saved by the Ring | Large O ring Large clasp silver crucifix | Photo Dec 20 2026, 2 10 09 PM (20).jpg |
-| look-33 | Itsy Bitsy | Spider choker | Photo Dec 20 2026, 1 02 39 PM (14).jpg |
-| look-34 | Cherry Tangle | Red crucifix chain wrapped | Photo Dec 20 2026, 2 10 09 PM (1) (1).jpg |
-| look-35 | Heartbreakers | Heart knife earring | Photo Dec 20 2026, 1 02 39 PM (19).jpg |
-| look-36 | Holy Drops | Red jesus earrings | Photo Dec 20 2026, 1 02 39 PM (3).jpg |
-| look-37 | Holy Spikes | Jesus earring no red | Photo Dec 20 2026, 2 10 09 PM (15).jpg |
-| look-38 | Itsy Bitsies | Spider earring red | Photo Dec 20 2026, 2 10 09 PM (7).jpg |
-| look-39 | Itsy Bitsy | Spider choker | Photo Dec 20 2026, 2 10 09 PM (17).jpg |
-| look-40 | Heartthrob | Human heart | Photo Dec 20 2026, 2 10 09 PM (9).jpg |
-| look-41 | Itsy Bitsy | Spider choker | Photo Dec 20 2026, 1 02 39 PM (8).jpg |
-| look-42 | Saved by the Ring | Large O ring Large clasp silver crucifix | Photo Dec 20 2026, 2 10 09 PM (21).jpg |
-| look-43 | Midnight Mass | Silver trio crucifix | Photo Dec 20 2026, 1 02 39 PM (3) (1).jpg |
-| look-44 | Ring Leader | Large O ring Large clasps skull dagger | Photo Dec 20 2026, 1 02 39 PM (14) (1).jpg (also saved as "Photo Dec 20 2026, 2 10 09 PM (11) (1).jpg") |
-| look-45 | Heartthrob | Human heart | Photo Dec 20 2026, 2 10 09 PM (11).jpg |
-| look-46 | Heartbreakers | Heart knife earring | Photo Dec 20 2026, 2 10 09 PM (2).jpg |
-| look-47 | Itsy Bitsy | Spider choker | Photo Dec 20 2026, 1 02 39 PM (11) (1).jpg |
-| look-48 | Itsy Bitsy | Spider choker | Photo Dec 20 2026, 2 10 09 PM (22).jpg |
-| look-49 | Cherry Rain | 3red drip earrings | Photo Dec 20 2026, 2 10 09 PM (15) (1).jpg |
-| look-50 | Ring Leader | Large O ring Large clasps skull dagger | Photo Dec 20 2026, 1 02 39 PM (20) (1).jpg |
-| look-51 | Heartthrob | Human heart | Photo Dec 20 2026, 2 10 09 PM (10).jpg |
-| look-52 | Midnight Mass | Silver trio crucifix | Photo Dec 20 2026, 2 10 09 PM (23) (1).jpg |
-| look-53 | Itsy Bitsies | Spider earring red | Photo Dec 20 2026, 2 10 09 PM (20) (1).jpg |
-| look-54 | Holy Drops | Red jesus earrings | Photo Dec 20 2026, 1 02 39 PM (4) (1).jpg |
-| look-55 | Holy Drops | Red jesus earrings | Photo Dec 20 2026, 2 10 09 PM (14) (1).jpg |
-| look-56 | Inky Tangle | Black crucifix chain wrapped | Photo Dec 20 2026, 2 10 09 PM (17) (1).jpg |
-| look-57 | Holy Drops | Red jesus earrings | Photo Dec 20 2026, 1 02 39 PM (1) (1).jpg |
-| look-58 | Midnight Mass | Silver trio crucifix | Photo Dec 20 2026, 2 10 09 PM (19) (1).jpg |
+| look-01 | Benediction | Silver trio crucifix | Photo Dec 20 2026, 1 02 39 PM (2).jpg |
+| look-02 | Heretic | Large O ring Large clasps skull dagger | Photo Dec 20 2026, 1 02 39 PM (13).jpg |
+| look-03 | Widow | Spider choker | Photo Dec 20 2026, 1 02 39 PM (10).jpg |
+| look-04 | Martyr | Large jesus red necklace | Photo Dec 20 2026, 2 10 09 PM (12).jpg |
+| look-05 | Absolution | Jesus necklace red drips | Photo Dec 20 2026, 1 02 39 PM (5).jpg |
+| look-06 | Covenant | Red crucifix chain wrapped | Photo Dec 20 2026, 1 02 39 PM.jpg |
+| look-07 | Absolution | Jesus necklace red drips | Photo Dec 20 2026, 2 10 09 PM (14).jpg |
+| look-08 | Aegis | O septum chainmail choker | Photo Dec 20 2026, 2 10 09 PM (12) (1).jpg |
+| look-09 | Benediction | Silver trio crucifix | Photo Dec 20 2026, 2 10 09 PM (21) (1).jpg |
+| look-10 | Benediction | Silver trio crucifix | Photo Dec 20 2026, 2 10 09 PM (16) (1).jpg |
+| look-11 | Last Rites | Large O ring Large clasp silver crucifix | Photo Dec 20 2026, 1 02 39 PM (20).jpg |
+| look-12 | Benediction | Silver trio crucifix | Photo Dec 20 2026, 2 10 09 PM (3).jpg |
+| look-13 | Benediction | Silver trio crucifix | Photo Dec 20 2026, 1 02 39 PM (1).jpg |
+| look-14 | Aegis | O septum chainmail choker | Photo Dec 20 2026, 1 02 39 PM (15).jpg |
+| look-15 | Specimen | Human heart | Photo Dec 20 2026, 2 10 09 PM (5).jpg |
+| look-16 | Venom | Spider earring red | Photo Dec 20 2026, 1 02 39 PM (9).jpg |
+| look-17 | Absolution | Jesus necklace red drips | Photo Dec 20 2026, 1 02 39 PM (7).jpg |
+| look-18 | Stigmata | Large crucifix 3red | Photo Dec 20 2026, 2 10 09 PM (8).jpg |
+| look-19 | Benediction | Silver trio crucifix | Photo Dec 20 2026, 1 02 39 PM (4).jpg |
+| look-20 | Aegis | O septum chainmail choker | Photo Dec 20 2026, 1 02 39 PM (12).jpg |
+| look-21 | Absolution | Jesus necklace red drips | Photo Dec 20 2026, 2 10 09 PM (13).jpg |
+| look-22 | Last Rites | Large O ring Large clasp silver crucifix | Photo Dec 20 2026, 2 10 09 PM (23).jpg |
+| look-23 | Specimen | Human heart | Photo Dec 20 2026, 2 10 09 PM (1).jpg (also saved as "Photo Dec 20 2026, 2 10 09 PM (4).jpg") |
+| look-24 | Benediction | Silver trio crucifix | Photo Dec 20 2026, 2 10 09 PM.jpg |
+| look-25 | Dolorosa | Heart knife earring | Photo Dec 20 2026, 1 02 39 PM (18).jpg |
+| look-26 | Absolution | Jesus necklace red drips | Photo Dec 20 2026, 2 10 09 PM (16).jpg (also saved as "Photo Dec 20 2026, 2 10 09 PM (19).jpg") |
+| look-27 | Penance | Black crucifix chain wrapped | Photo Dec 20 2026, 1 02 39 PM (11).jpg (also saved as "Photo Dec 20 2026, 2 10 09 PM (13) (1).jpg") |
+| look-28 | Widow | Spider choker | Photo Dec 20 2026, 2 10 09 PM (18).jpg |
+| look-29 | Martyr and Venom | Large jesus red necklace | Photo Dec 20 2026, 2 10 09 PM (10) (1).jpg (also saved as "Spider earring red/Photo Dec 20 2026, 2 10 09 PM (10) (1) (1).jpg") |
+| look-30 | Heretic | Large O ring Large clasps skull dagger | Photo Dec 20 2026, 1 02 39 PM (16).jpg |
+| look-31 | Specimen | Human heart | Photo Dec 20 2026, 2 10 09 PM (6).jpg |
+| look-32 | Last Rites | Large O ring Large clasp silver crucifix | Photo Dec 20 2026, 2 10 09 PM (20).jpg |
+| look-33 | Widow | Spider choker | Photo Dec 20 2026, 1 02 39 PM (14).jpg |
+| look-34 | Covenant | Red crucifix chain wrapped | Photo Dec 20 2026, 2 10 09 PM (1) (1).jpg |
+| look-35 | Dolorosa | Heart knife earring | Photo Dec 20 2026, 1 02 39 PM (19).jpg |
+| look-36 | Passion | Red jesus earrings | Photo Dec 20 2026, 1 02 39 PM (3).jpg |
+| look-37 | Thorns | Jesus earring no red | Photo Dec 20 2026, 2 10 09 PM (15).jpg |
+| look-38 | Venom | Spider earring red | Photo Dec 20 2026, 2 10 09 PM (7).jpg |
+| look-39 | Widow | Spider choker | Photo Dec 20 2026, 2 10 09 PM (17).jpg |
+| look-40 | Specimen | Human heart | Photo Dec 20 2026, 2 10 09 PM (9).jpg |
+| look-41 | Widow | Spider choker | Photo Dec 20 2026, 1 02 39 PM (8).jpg |
+| look-42 | Last Rites | Large O ring Large clasp silver crucifix | Photo Dec 20 2026, 2 10 09 PM (21).jpg |
+| look-43 | Benediction | Silver trio crucifix | Photo Dec 20 2026, 1 02 39 PM (3) (1).jpg |
+| look-44 | Heretic | Large O ring Large clasps skull dagger | Photo Dec 20 2026, 1 02 39 PM (14) (1).jpg (also saved as "Photo Dec 20 2026, 2 10 09 PM (11) (1).jpg") |
+| look-45 | Specimen | Human heart | Photo Dec 20 2026, 2 10 09 PM (11).jpg |
+| look-46 | Dolorosa | Heart knife earring | Photo Dec 20 2026, 2 10 09 PM (2).jpg |
+| look-47 | Widow | Spider choker | Photo Dec 20 2026, 1 02 39 PM (11) (1).jpg |
+| look-48 | Widow | Spider choker | Photo Dec 20 2026, 2 10 09 PM (22).jpg |
+| look-49 | Lacrimosa | 3red drip earrings | Photo Dec 20 2026, 2 10 09 PM (15) (1).jpg |
+| look-50 | Heretic | Large O ring Large clasps skull dagger | Photo Dec 20 2026, 1 02 39 PM (20) (1).jpg |
+| look-51 | Specimen | Human heart | Photo Dec 20 2026, 2 10 09 PM (10).jpg |
+| look-52 | Benediction | Silver trio crucifix | Photo Dec 20 2026, 2 10 09 PM (23) (1).jpg |
+| look-53 | Venom | Spider earring red | Photo Dec 20 2026, 2 10 09 PM (20) (1).jpg |
+| look-54 | Passion | Red jesus earrings | Photo Dec 20 2026, 1 02 39 PM (4) (1).jpg |
+| look-55 | Passion | Red jesus earrings | Photo Dec 20 2026, 2 10 09 PM (14) (1).jpg |
+| look-56 | Penance | Black crucifix chain wrapped | Photo Dec 20 2026, 2 10 09 PM (17) (1).jpg |
+| look-57 | Passion | Red jesus earrings | Photo Dec 20 2026, 1 02 39 PM (1) (1).jpg |
+| look-58 | Benediction | Silver trio crucifix | Photo Dec 20 2026, 2 10 09 PM (19) (1).jpg |
 
 look-08 and look-17 were first saved from "Photo Dec 20 2026, 1 02 39 PM (17).jpg" and "Photo Dec 20 2026, 1 02 39 PM (6).jpg", which have since been deleted from Dropbox. They were the same photos as the files listed above.
 
