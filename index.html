@@ -243,7 +243,9 @@ html:has(#zoom[open]),html:has(#look[open]){overflow:hidden}
 .zwrap{display:grid;grid-template-columns:auto 320px}
 .zimg{display:block;width:auto;height:auto;max-width:calc(100vw - 368px);max-height:calc(100vh - 24px);background:#111}
 .zinfo{padding:32px 28px;display:flex;flex-direction:column;justify-content:center;gap:10px}
-.zinfo h2{font-size:28px;line-height:1.1}
+.zinfo h2{font-size:28px;line-height:1.1;text-wrap:balance}
+/* Computers: a long name (over 26 letters) gets a smaller title */
+@media(min-width:761px){.zinfo h2.long{font-size:22px;line-height:1.15}}
 .zinfo .m{color:var(--mute);line-height:1.5;margin:0}
 .zinfo .zmat{font-size:14px;margin-top:-6px}
 .zinfo .pr{font-size:18px;font-weight:700}
@@ -369,8 +371,8 @@ html:has(#zoom[open]),html:has(#look[open]){overflow:hidden}
   </div>
 </section>
 <section class="hero">
-  <img src="images/trinity-crimson.webp" alt="Trinity Crimson necklace with three red enamel crosses">
-  <img src="images/golgotha-crimson.webp" alt="Golgotha Crimson necklace with a crucifix figure and two red crosses">
+  <img src="images/trinity-crimson.webp" alt="Cherry Trio (three red crosses on a knotted chain) on a black velvet bust">
+  <img src="images/golgotha-crimson.webp" alt="Cherry Sunshine (Jesus necklace with two red sunburst crosses) on a black velvet bust">
   <div class="hcopy">
     <h1>The final collection</h1>
     <p>The last of our crucifix necklaces, chokers and earrings. No restocks, ever.</p>
@@ -523,8 +525,8 @@ const cols=[
   {n:'Sanguis',d:'The crucifix figure with blood red drops',img:'sanguis',f:'Sanguis'},
   {n:'Golgotha & Vigil',d:'The figure flanked by two crosses',img:'golgotha-crimson',f:'Golgotha & Vigil'},
   {n:'Trinity',d:'Three enamel crosses on heavy chain',img:'trinity-crimson',f:'Trinity'},
-  {n:'Chains & Chokers',d:'Heavy chain, O-rings, spiders and hearts',img:'spider-choker',a:'Close-up of the Spider Choker being worn',f:'Chains & Chokers'},
-  {n:'Earrings',d:'Crucifixes, spiders, daggers and red drips',img:'three-red-drip-earrings',a:'Close-up of the Three Red Drip Earrings being worn',f:'Earrings'}
+  {n:'Chains & Chokers',d:'Heavy chain, O rings, spiders and hearts',img:'spider-choker',a:'Close up of the Itsy Bitsy (spider pendant on a chunky chain) being worn',f:'Chains & Chokers'},
+  {n:'Earrings',d:'Crucifixes, spiders, daggers and red drips',img:'three-red-drip-earrings',a:'Close up of the Cherry Rain (earrings with three red drops) being worn',f:'Earrings'}
 ];
 const faqs=[
   ['Will you restock?','No. This is the last of our inventory and we will not be restocking. When a piece sells out, it will not come back.'],
@@ -542,7 +544,9 @@ const $=i=>document.getElementById(i);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>'$'+(n%1?n.toFixed(2):n.toFixed(0));
 // A piece's photo is images/ID.webp. Pieces photographed on the velvet bust need no "alt" in products.json; the others have one.
-const pic=i=>`<img src="images/${i.img||i.id}.webp" alt="${esc(i.a||`${i.n} necklace on a black velvet bust`)}" loading="lazy" width="720" height="960">`;
+// A bust photo's description for screen readers: the name, then what the piece is.
+const bustAlt=i=>i.m?`${i.n} (${/^Jesus/.test(i.m)?i.m:i.m.charAt(0).toLowerCase()+i.m.slice(1)}) on a black velvet bust`:`${i.n} on a black velvet bust`;
+const pic=i=>`<img src="images/${i.img||i.id}.webp" alt="${esc(i.a||bustAlt(i))}" loading="lazy" width="720" height="960">`;
 const ann=['Last chance: final stock','A free random pair of earrings with every order','No restocks, ever','Ships within 1–3 days','When it is gone, it is gone for good','Get yours before it sells out'];
 
 // Products, prices and starting stock live in products.json, shared with the checkout code.
@@ -674,7 +678,7 @@ async function load(){
     const cu=lo.length&&typeof cl.customFrom==='number'&&typeof cl.customTo==='number'&&cl.customFrom>0&&cl.customFrom<cl.customTo;
     lens=lo.length?{options:lo,from:cu?cl.customFrom:0,to:cu?cl.customTo:0}:null;
     if(promo||freeN||lens)drawText();
-    items=d.products.map(x=>({id:x.id,n:x.name,t:x.collection,m:x.desc,p:x.price,stock:x.stock,best:x.best,sold:x.sold,w:safe(x.worn),a:typeof x.alt==='string'?x.alt:'',x:typeof x.details==='string'?x.details:'Stainless steel chain',L:x.lengths!==false,pairs:Array.isArray(x.pairs)?x.pairs.filter(v=>typeof v==='string'):[]}));
+    items=d.products.map(x=>({id:x.id,n:x.name,t:x.collection,m:x.desc,ab:typeof x.about==='string'?x.about:'',p:x.price,stock:x.stock,best:x.best,sold:x.sold,w:safe(x.worn),a:typeof x.alt==='string'?x.alt:'',x:typeof x.details==='string'?x.details:'Stainless steel chain',L:x.lengths!==false,pairs:Array.isArray(x.pairs)?x.pairs.filter(v=>typeof v==='string'):[]}));
     gallery=(Array.isArray(d.gallery)?d.gallery:[]).filter(g=>g&&safe(g.photo));
   }catch(e){$('grid').innerHTML='<p class="empty">The collection could not load. Please refresh the page.</p>';return}
   drawGrid();drawGallery();
@@ -703,7 +707,7 @@ function addToBag(id,len=null){
   const full=inBag(i.id)>=leftOf(i),k=lineKey(i.id,len);
   if(!full){bag[k]=(bag[k]||0)+1;save();drawBag()}
   openBag(true);
-  if(full)$('cmsg').textContent=`All the ${i.n} we have left are already in your bag.`;
+  if(full)$('cmsg').textContent=`Your bag already has all we have left of the ${i.n}.`;
 }
 // Larger photo with the piece's details. A piece with "worn" in products.json also gets its photo from the shoot.
 const zoom=$('zoom');let zId=null,zPhotos=[];
@@ -745,12 +749,12 @@ $('zCusIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault(
 function openZoom(id,worn,pick){
   const i=items.find(x=>x.id===id);if(!i)return;zId=id;
   const g=i.w&&gallery.find(x=>x.photo===i.w);
-  zPhotos=[{src:`images/${i.img||i.id}.webp`,alt:i.a||`${i.n} necklace on a black velvet bust`,label:i.a?'Close-up photo':'Photo on a velvet bust'}];
+  zPhotos=[{src:`images/${i.img||i.id}.webp`,alt:i.a||bustAlt(i),label:i.a?'Close up photo':'Photo on a velvet bust'}];
   if(i.w)zPhotos.push({src:`images/worn/${i.w}-sm.webp`,alt:g&&g.alt?g.alt:`${i.n} being worn`,label:'Photo of it being worn'});
   $('zThumbs').hidden=zPhotos.length<2;
   $('zThumbs').innerHTML=zPhotos.length<2?'':zPhotos.map((p,k)=>`<button type="button" data-k="${k}" aria-label="${esc(p.label)}" aria-pressed="false"><img src="${esc(p.src)}" alt="" width="54" height="72"></button>`).join('');
   zPhoto(worn&&zPhotos.length>1?1:0);
-  $('zCol').textContent=i.t;$('zName').textContent=i.n;$('zDesc').textContent=i.m;$('zMat').textContent=i.x;$('zMat').hidden=!i.x;
+  $('zCol').textContent=i.t;$('zName').textContent=i.n;$('zName').classList.toggle('long',i.n.length>26);$('zDesc').textContent=i.ab||i.m;$('zMat').textContent=i.x;$('zMat').hidden=!i.x;
   $('zPrice').textContent=gone(i)?'Sold out':i.p?fmt(i.p):'Price soon';
   $('zStock').innerHTML=stockLine(i);$('zAdd').hidden=!canBuy(i);
   const zr=dealRows();
@@ -801,7 +805,7 @@ $('zPairs').addEventListener('click',e=>{
     if(!x||a.getAttribute('aria-disabled')==='true'||!canBuy(x)||hasLen(x)||inBag(x.id)>=leftOf(x))return;
     bag[x.id]=(bag[x.id]||0)+1;save();drawBag();
     a.setAttribute('aria-disabled','true');a.firstChild.textContent='Added';a.lastChild.textContent=` ${x.n} to your bag`;
-    $('zMsg').textContent=`${x.n} is in your bag.`;
+    $('zMsg').textContent=`Added to your bag: ${x.n}.`;
     return;
   }
   // A tap on a suggested piece opens its own larger view; "Choose length" opens it at the lengths.
@@ -888,7 +892,7 @@ $('lines').addEventListener('click',e=>{
   if(a){
     const x=items.find(y=>y.id===a.dataset.add);if(!x||!canBuy(x)||hasLen(x)||inBag(x.id)>=leftOf(x))return;
     bag[x.id]=(bag[x.id]||0)+1;save();drawBag();
-    $('bMsg').textContent=`${x.n} is in your bag.`;
+    $('bMsg').textContent=`Added to your bag: ${x.n}.`;
     const f=$('lines').querySelector(`[data-q="${CSS.escape(x.id)}"][data-d="1"]:not(:disabled)`)||$('lines').querySelector(`[data-q="${CSS.escape(x.id)}"]`);if(f)f.focus();
     return;
   }

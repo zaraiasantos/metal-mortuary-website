@@ -81,7 +81,7 @@ async function checkout(request, env) {
   const short = Object.keys(want).filter((id) => want[id] > (left[id] || 0));
   if (short.length) {
     const name = (id) => cat.products.find((x) => x.id === id).name;
-    const what = short.map((id) => (left[id] ? `only ${left[id]} ${name(id)} left` : `${name(id)} just sold out`));
+    const what = short.map((id) => (left[id] ? `only ${left[id]} left of the ${name(id)}` : `the ${name(id)} just sold out`));
     return json({ error: `Sorry, ${what.join(' and ')}. We've updated your bag.`, left }, 409);
   }
 
@@ -116,6 +116,9 @@ async function checkout(request, env) {
     form.push([`${item}[price_data][unit_amount]`, String(r.cents)]);
     form.push([`${item}[price_data][product_data][name]`, r.name]);
     form.push([`${item}[price_data][product_data][images][0]`, `${origin}/images/checkout/${r.p.id}.jpg`]);
+    // The short line from products.json ("desc") shows under the name, so the cute name comes with what the piece is.
+    const about = typeof r.p.desc === 'string' ? r.p.desc.trim() : '';
+    if (about) form.push([`${item}[price_data][product_data][description]`, about.slice(0, 500)]);
     if (tax) form.push([`${item}[price_data][tax_behavior]`, 'exclusive'], [`${item}[price_data][product_data][tax_code]`, TAX_CODE_GOODS]);
   });
   const session = await stripe(env, 'POST', 'checkout/sessions', form);
@@ -139,7 +142,7 @@ function promoPercent(cat) {
 // the pieces are lined up from the highest price down, and every second one is discounted. A discounted piece
 // gets its own line at the lower price, named "(30% off)", so Stripe's page and the receipt show the discount.
 // index.html works out the same discount for the bag, so the two must stay in step.
-// A necklace's line names its chain length, for example 'Sanguis, 16" chain' or 'Sanguis, custom 18" chain'.
+// A necklace's line names its chain length, for example 'Holy Drip, 16" chain' or 'Holy Drip, custom 18" chain'.
 function priced(lines, pct) {
   const units = lines.flatMap((l, k) => Array(l.n).fill({ k, price: l.p.price })).sort((a, b) => b.price - a.price);
   const off = {};
