@@ -2,7 +2,11 @@
 
 The shop for Metal Mortuary's final collection of gothic crucifix necklaces, chokers and earrings.
 
-Live at https://metal-mortuary-website.zaraiasantos.workers.dev
+Live at https://metalmortuary.com
+
+The domain is bought through Cloudflare and connected to this Worker under Settings, Domains & Routes, as a custom domain. The first script on every page sends visitors from the old addresses (metal-mortuary-website.zaraiasantos.workers.dev and the GitHub Pages site), from www.metalmortuary.com and from plain http to https://metalmortuary.com, keeping the page and any #section. Checkout takes its return address and product pictures from whichever address the customer is on, so it needs no change if the domain ever changes; only that script, the canonical links and the og tags name the domain.
+
+Visitor stats come from Cloudflare Web Analytics. It is on for the domain, and Cloudflare adds its script to every page on metalmortuary.com by itself. Don't paste the script into the pages as well, or every visit counts twice. The numbers are in Cloudflare under metalmortuary.com, Analytics, and the privacy policy says what is counted.
 
 ## Piece names
 
