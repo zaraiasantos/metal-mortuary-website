@@ -10,7 +10,10 @@
     "directory": ".",
     "binding": "ASSETS",
     // Addresses that don't exist get 404.html instead of a blank page.
-    "not_found_handling": "404-page"
+    "not_found_handling": "404-page",
+    // The Worker makes these pages, so it runs first for them. Without this, Cloudflare
+    // answers a browser opening them with 404.html and never asks the Worker.
+    "run_worker_first": ["/pieces", "/pieces/*", "/sitemap.xml"]
   },
   // Keeps the Worker's logs, so checkout errors show up in the dashboard.
   "observability": {
