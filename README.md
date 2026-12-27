@@ -79,7 +79,8 @@ Sales tax is the `automaticTax` setting at the top of the file. Leave it `false`
 - A necklace's card says "Choose length" instead of "Add to bag", and opens its larger view at the lengths. Add to bag there asks for a length first. The length picked last is picked again in the next larger view, so a customer buying several pieces in one length only picks it once.
 - The bag lists each length on its own line ("16" chain", "Custom 17.5" chain"). Stock is counted by piece, whatever the length.
 - On Stripe's checkout page, the receipt and the order in your Stripe Dashboard, the length is part of the piece's name: `Sanguis Large, 16" chain`, or `Sanguis Large, custom 17.5" chain` for a custom one. Read it there before you pack an order.
-- The FAQ answer "How long are the chains?" is written from the same setting.
+- The FAQ answer "How long are the chains?" is written from the same setting, and points to the length guide.
+- On the "Chain length" line, a "Length guide" button opens a small chart under the lengths, of where 14, 15, 16, 18 and 20 inches usually sit, each with a drawing of the bust and the chain at that length, plus a tip on measuring with a string. Its words are in `index.html` (search for `zGuide`). They aren't written from `chainLengths`, so update them if the range of lengths changes.
 - The price is the same for every length, custom ones included.
 
 ### Sizes

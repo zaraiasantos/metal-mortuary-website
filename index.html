@@ -275,6 +275,21 @@ html:has(#zoom[open]),html:has(#look[open]){overflow:hidden}
 .lhint{margin:6px 0 0;font-size:13px;color:var(--mute)}
 .lerr{margin:8px 0 0;font-size:14px;font-weight:700;color:var(--red)}
 .lerr:empty{display:none}
+/* Length guide: a button on the "Chain length" line opens a chart under the lengths */
+.lenw{position:relative}
+.lgbtn{position:absolute;top:0;right:0;z-index:1;display:inline-flex;align-items:center;gap:7px;padding:8px 0;border:0;background:none;color:var(--ink);font:inherit;font-size:13px;font-weight:700;line-height:1.2;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.lgbtn::after{content:"";width:6px;height:6px;margin-top:-3px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.lgbtn[aria-expanded=true]::after{margin-top:3px;transform:rotate(-135deg)}
+.lgbtn:focus-visible{outline:2px solid var(--red);outline-offset:2px;border-radius:4px}
+.lgbody{margin-top:12px;padding:14px 16px;border-radius:12px;background:var(--soft);scroll-margin-bottom:100px}
+.lgbody p{margin:0;font-size:13px;line-height:1.5;color:var(--mute)}
+.lgrows{list-style:none;margin:12px 0;padding:0;display:grid;gap:6px}
+.lgrows li{display:grid;grid-template-columns:44px 30px minmax(0,1fr);align-items:center;gap:10px;font-size:14px;line-height:1.35}
+.lgrows svg{display:block;width:44px;height:44px}
+.lgrows .bu{fill:var(--ink)}
+.lgrows .ch{fill:none;stroke:#e8e8e8;stroke-width:2;stroke-linecap:round}
+.lgrows .dr{fill:var(--red)}
+.lgrows b{font-size:15px;white-space:nowrap}
 .zbuy .btn{width:100%}
 .ilen{display:block;font-size:13px;color:var(--mute)}
 .zthumbs button{width:54px;height:72px;padding:0;border:2px solid transparent;border-radius:6px;overflow:hidden;background:#111}
@@ -491,13 +506,17 @@ html:has(#zoom[open]),html:has(#look[open]){overflow:hidden}
         <div class="lopts" id="zSizes"></div>
         <p class="lerr" id="zSizeErr" role="alert"></p>
       </fieldset>
+      <div class="lenw">
+      <button class="lgbtn" id="zGuideBtn" type="button" aria-expanded="false" aria-controls="zGuide" hidden>Length guide</button>
       <fieldset class="zlen" id="zLen" hidden>
         <legend>Chain length</legend>
         <div class="lopts" id="zLens"></div>
         <div class="lcus" id="zCus" hidden><label for="zCusIn">Your length</label><input id="zCusIn" type="text" inputmode="decimal" autocomplete="off" maxlength="6" aria-describedby="zCusHint"><span aria-hidden="true">inches</span></div>
         <p class="lhint" id="zCusHint" hidden></p>
         <p class="lerr" id="zLenErr" role="alert"></p>
+        <div class="lgbody" id="zGuide" hidden><p>Where each length usually sits. On a larger neck, a chain sits higher; on a smaller neck, lower. Pendants hang below the chain.</p><ul class="lgrows"><li><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path class="bu" d="M17.5 0H30.5V8.5C30.5 12 33 13.8 37 15.2C42.8 17.2 45.5 20.4 45.5 25.5V48H2.5V25.5C2.5 20.4 5.2 17.2 11 15.2C15 13.8 17.5 12 17.5 8.5Z"/><path class="ch" d="M17.5 7.6Q24 13.2 30.5 7.6"/><circle class="dr" cx="24" cy="11.9" r="1.7"/></svg><b>14<span aria-hidden="true">"</span><span class="vh"> inches</span></b><span>Snug at the base of the neck, like a choker</span></li><li><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path class="bu" d="M17.5 0H30.5V8.5C30.5 12 33 13.8 37 15.2C42.8 17.2 45.5 20.4 45.5 25.5V48H2.5V25.5C2.5 20.4 5.2 17.2 11 15.2C15 13.8 17.5 12 17.5 8.5Z"/><path class="ch" d="M17.2 9.8Q24 17.4 30.8 9.8"/><circle class="dr" cx="24" cy="15.1" r="1.7"/></svg><b>15<span aria-hidden="true">"</span><span class="vh"> inches</span></b><span>At the base of the neck, a little looser</span></li><li><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path class="bu" d="M17.5 0H30.5V8.5C30.5 12 33 13.8 37 15.2C42.8 17.2 45.5 20.4 45.5 25.5V48H2.5V25.5C2.5 20.4 5.2 17.2 11 15.2C15 13.8 17.5 12 17.5 8.5Z"/><path class="ch" d="M16.2 12C16.8 20.7 31.2 20.7 31.8 12"/><circle class="dr" cx="24" cy="20" r="1.7"/></svg><b>16<span aria-hidden="true">"</span><span class="vh"> inches</span></b><span>On the collarbone</span></li><li><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path class="bu" d="M17.5 0H30.5V8.5C30.5 12 33 13.8 37 15.2C42.8 17.2 45.5 20.4 45.5 25.5V48H2.5V25.5C2.5 20.4 5.2 17.2 11 15.2C15 13.8 17.5 12 17.5 8.5Z"/><path class="ch" d="M14.6 13.5C15.4 28.8 32.6 28.8 33.4 13.5"/><circle class="dr" cx="24" cy="26.5" r="1.7"/></svg><b>18<span aria-hidden="true">"</span><span class="vh"> inches</span></b><span>Just below the collarbone</span></li><li><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path class="bu" d="M17.5 0H30.5V8.5C30.5 12 33 13.8 37 15.2C42.8 17.2 45.5 20.4 45.5 25.5V48H2.5V25.5C2.5 20.4 5.2 17.2 11 15.2C15 13.8 17.5 12 17.5 8.5Z"/><path class="ch" d="M12.8 14.5C13.8 37.2 34.2 37.2 35.2 14.5"/><circle class="dr" cx="24" cy="33" r="1.7"/></svg><b>20<span aria-hidden="true">"</span><span class="vh"> inches</span></b><span>A few inches below the collarbone</span></li></ul><p>Not sure? Drape a string around your neck where you want the chain to sit, then measure the string. Pick the closest length, or enter it under Customize length.</p></div>
       </fieldset>
+      </div>
       <div class="zbuy"><button class="btn" id="zAdd" type="button">Add to bag</button></div>
       <ul class="zdeals" id="zPromo" aria-label="Deals" hidden></ul>
       <section class="zpair" id="zPair" aria-labelledby="zPairH" hidden>
@@ -620,7 +639,7 @@ function drawText(){
   const a=[...(promo?[deal()]:[]),...(freeN?[`Free shipping on ${freeN} or more pieces`]:[]),...ann];
   $('mq').innerHTML=[...a,...a].map(x=>`<span>${esc(x)}</span>`).join('');
   $('mq').style.animationDuration=`${Math.round(28*a.length/ann.length)}s`;
-  const f=faqs.map(([s,b])=>[s,freeN&&s.startsWith('How much is shipping')?b.replace('per order.',`per order, and free when you order ${freeN} or more pieces.`):lens&&s.startsWith('How long are the chains')?`You choose: ${orList(lens.options)} inches. Pick a length when you add a necklace to your bag${lens.to?`, or choose Customize length for any length from ${lens.from} to ${lens.to} inches`:''}.`:b]);
+  const f=faqs.map(([s,b])=>[s,freeN&&s.startsWith('How much is shipping')?b.replace('per order.',`per order, and free when you order ${freeN} or more pieces.`):lens&&s.startsWith('How long are the chains')?`You choose: ${orList(lens.options)} inches. Pick a length when you add a necklace to your bag${lens.to?`, or choose Customize length for any length from ${lens.from} to ${lens.to} inches`:''}. To see where each length sits, open Length guide next to the length choices.`:b]);
   const dl=[];
   if(promo)dl.push(`Yes: buy 1, get 1 ${promo}% off. For every two pieces in your bag, the lower priced one is ${promo}% off, and it comes off automatically at checkout, with no code needed. If you return one piece of a pair, the piece you keep goes back to its full price, and we refund the rest.`);
   if(freeN)dl.push(promo?`Shipping is also free when you order ${freeN} or more pieces.`:`Yes: shipping is free when you order ${freeN} or more pieces.`);
@@ -770,7 +789,7 @@ function zPhoto(k){
 let lastLen=null;
 function drawLen(i){
   const on=hasLen(i)&&canBuy(i);
-  $('zLen').hidden=!on;$('zLenErr').textContent='';
+  $('zLen').hidden=!on;$('zGuideBtn').hidden=!on;$('zLenErr').textContent='';
   if(!on){$('zLens').innerHTML='';return}
   const opts=[...lens.options.map(v=>[String(v),`${v}<span aria-hidden="true">"</span><span class="vh"> inches</span>`]),...(lens.to?[['custom','Customize length']]:[])];
   $('zLens').innerHTML=opts.map(([v,t])=>`<label class="lopt${v==='custom'?' cus':''}"><input type="radio" name="zlen" value="${v}"><span>${t}</span></label>`).join('');
@@ -797,6 +816,7 @@ function showSize(){
   zPhotos=[{src:`images/${i.img||i.id}.webp`,alt:i.a||bustAlt(i),label:'Photo on a velvet bust'}];zPhoto(0);
   $('zPrice').textContent=priceText(i);$('zStock').innerHTML=stockLine(i);
 }
+$('zGuideBtn').addEventListener('click',()=>{const g=$('zGuide'),on=g.hidden;g.hidden=!on;$('zGuideBtn').setAttribute('aria-expanded',String(on));if(on)g.scrollIntoView({block:'nearest'})});
 $('zSizes').addEventListener('change',()=>{$('zSizeErr').textContent='';showSize()});
 // The length picked in the larger view, or null with a message saying what's missing.
 const parseLen=v=>{const m=String(v).trim().replace(/\s*("|”|″|in(ch(es)?)?\.?)$/i,'').match(/^\d{1,2}(\.\d+)?$/);return m?+m[0]:null};
@@ -825,7 +845,7 @@ function openZoom(id,worn,pick){
   const zr=dealRows();
   $('zPromo').innerHTML=zr.map(([t,x])=>`<li><span class="dx" aria-hidden="true"></span><span><b>${esc(t)}</b>${x?` <em>${esc(x)}</em>`:''}</span></li>`).join('');
   $('zPromo').hidden=!(zr.length&&canBuy(i));
-  drawSizes(i);drawLen(i);drawPairs(i);$('zMsg').textContent='';
+  $('zGuide').hidden=true;$('zGuideBtn').setAttribute('aria-expanded','false');drawSizes(i);drawLen(i);drawPairs(i);$('zMsg').textContent='';
   try{zoom.showModal()}catch(e){zoom.setAttribute('open','')}
   // From a "Choose size" or "Choose length" button: straight to the sizes, or else the lengths.
   if(pick&&!$('zSize').hidden)reveal($('zSizes').querySelector('input:not(:disabled)'));
