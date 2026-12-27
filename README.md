@@ -13,9 +13,15 @@ Visitor stats come from Cloudflare Web Analytics. It is on for the domain, and C
 - The shop's title and description in `index.html` say what is sold: "Metal Mortuary | Gothic Crucifix Necklaces, Chokers and Earrings". Google shows them in results, so keep them short and without dashes.
 - The `application/ld+json` block in `index.html` gives Google the site name, the logo (`images/logo-stacked.png`, which looks right on white), the shop email and the Instagram and TikTok accounts. The page also allows large photo previews.
 - `robots.txt` lets every search engine in and points to `sitemap.xml`. Cloudflare adds its own notice about AI crawlers above it when it serves the file.
-- `sitemap.xml` lists the three pages and every product and lookbook photo, so Google Images can find them. Update it if a piece or a lookbook photo is added or renamed.
-- Google only shows price and stock in results for pages about a single piece, so the shop page carries no product structured data.
+- Every listing has its own page at `/pieces/` and its `id`, such as https://metalmortuary.com/pieces/golgotha-crimson. The Sanguis is one page, `/pieces/sanguis`, and `?size=small`, `?size=medium` or `?size=large` opens it with that size picked; a size's own `id` (`/pieces/sanguis-petite`) leads there too. `worker.js` makes each page from `index.html` and `products.json` when it's opened, so a new piece gets its page by itself. The page has the piece's own title, description and link preview, the photos (its shop photo, then its lookbook photos), stock as the shop shows it, shipping, returns, "Pair it with" and "More from" its collection, and structured data with the price, stock, shipping and return policy, which Google can show in results. Sold out pieces keep their page and show Sold out. Link to these pages from TikTok, Instagram and ads.
+- `index.html` marks the parts the piece pages use: `<!--page:head-->` (the shop's title and description, swapped for the piece's), `<!--page:main-->` (the shop, swapped for the piece), `<!--page:views-->` (the larger views, left out) and `<!--buy-->` (the name, price, choices and Add to bag, used on both). Keep the marks when you change the page. The shop's script sees a piece page by `data-piece` on `<body>`, and the bag, checkout and deals work the same there.
+- `sitemap.xml` is made by `worker.js`, so it always lists the shop, every piece page, terms and privacy, with the photos on each page for Google Images. There's no file for it.
+- Google only shows price and stock in results for pages about a single piece, so the shop page carries no product structured data; the piece pages do.
 - Google Search Console: add the domain property metalmortuary.com and submit `sitemap.xml` there.
+
+## TikTok Shop
+
+`images/tiktok/` holds the photos for the TikTok Shop listings, linked from the TikTok upload spreadsheet: `<id>.jpg` is a piece's main photo, a 1080 x 1080 square (TikTok asks for square main photos), and `look-NN.jpg` is a lookbook photo at 1200 x 1600, cut from the full size shoot original. TikTok copies them when the spreadsheet is uploaded, so keep them while listings are being added. The website itself doesn't use them.
 - `703f482c30ef315539b41f26e1fa5a23.txt` is the IndexNow key. It proves to Bing, and the other search engines that use IndexNow, that notices about new or changed pages come from this site, so keep it. To send a notice, POST `{"host":"metalmortuary.com","key":"703f482c30ef315539b41f26e1fa5a23","keyLocation":"https://metalmortuary.com/703f482c30ef315539b41f26e1fa5a23.txt","urlList":[...]}` as JSON to https://www.bing.com/indexnow. Google doesn't use IndexNow.
 
 ## Piece names
@@ -211,7 +217,7 @@ The photos are small copies (360 by 480 pixels) in `images/social/` of lookbook 
 ## How checkout works
 
 - Customers fill a bag on the site and press Checkout. The bag is kept in their browser. A bag line is a piece's `id`, with `@` and the chain length for a necklace: `sanguis@16`.
-- `worker.js` runs on Cloudflare as a Worker, with its settings in `wrangler.jsonc`. It checks stock and opens a Stripe Checkout page with the pieces (less any promotion), the $8.17 shipping (free for 3 or more pieces), a US shipping address form and the `checkoutNote` line. Cloudflare serves the page and photos by itself.
+- `worker.js` runs on Cloudflare as a Worker, with its settings in `wrangler.jsonc`. It checks stock and opens a Stripe Checkout page with the pieces (less any promotion), the $8.17 shipping (free for 3 or more pieces), a US shipping address form and the `checkoutNote` line. Cloudflare serves the page and photos by itself; the Worker makes the piece pages and `sitemap.xml`.
 - Stock left is `stock` minus the pieces in paid and still-open checkouts. An unpaid checkout holds its pieces for about 30 minutes, then releases them.
 - After paying, Stripe sends the customer back to the site, which shows a thank-you message and empties the bag.
 - The old GitHub Pages address sends visitors on to the Cloudflare address.

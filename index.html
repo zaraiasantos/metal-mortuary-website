@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <script>(function(l){var h=l.hostname;if(['zaraiasantos.github.io','metal-mortuary-website.zaraiasantos.workers.dev','www.metalmortuary.com'].indexOf(h)>=0||(h==='metalmortuary.com'&&l.protocol==='http:'))l.replace('https://metalmortuary.com'+l.pathname.replace(/^\/metal-mortuary-website/,'')+l.search+l.hash)})(location)</script>
+<!-- What a piece's own page (/pieces/ID) changes is marked page:head, page:main and page:views. See "Piece pages" in worker.js. -->
+<!--page:head-->
 <link rel="canonical" href="https://metalmortuary.com/">
-<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Metal Mortuary | Gothic Crucifix Necklaces, Chokers and Earrings</title>
-<meta name="claude:search" content="A storefront website for Metal Mortuary, a goth jewelry brand selling crucifix necklaces, chokers and earrings with enamel crosses and blood red drops. Visitors browse a product grid, filter, search, add pieces to a bag with a deal progress bar and check out with Stripe. White streetwear-style shop with a blackletter logo, a two-photo hero, a red last-chance band, a black deals band (buy 1, get 1 30% off, free shipping on 3+, free random earrings), a scrolling red announcement bar and a lookbook of model photos on red velvet, one tile per piece. Like a Shopify jewelry collection page.">
 <meta name="description" content="Gothic crucifix necklaces, chokers and earrings. The final collection, with no restocks, and a free random pair of earrings with every order.">
 <meta name="robots" content="max-image-preview:large">
 <meta property="og:type" content="website">
@@ -45,6 +45,9 @@
  ]
 }
 </script>
+<!--/page:head-->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="claude:search" content="A storefront website for Metal Mortuary, a goth jewelry brand selling crucifix necklaces, chokers and earrings with enamel crosses and blood red drops. Visitors browse a product grid, filter, search, add pieces to a bag with a deal progress bar and check out with Stripe. White streetwear-style shop with a blackletter logo, a two-photo hero, a red last-chance band, a black deals band (buy 1, get 1 30% off, free shipping on 3+, free random earrings), a scrolling red announcement bar and a lookbook of model photos on red velvet, one tile per piece. Like a Shopify jewelry collection page.">
 <meta name="theme-color" content="#eb0028">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
@@ -377,6 +380,46 @@ html:has(#zoom[open]),html:has(#look[open]){overflow:hidden}
 .btn.line:hover{background:var(--red);border-color:var(--red);color:#fff}
 .card .pic .alt{position:absolute;inset:0;opacity:0;transition:opacity .35s,transform .5s}
 @media(hover:hover){.card:hover .pic .alt{opacity:1}}
+.card h3 a{text-decoration:none}.card h3 a:hover{text-decoration:underline;text-underline-offset:3px}
+/* The larger view's link to the piece's own page */
+.zfull{align-self:flex-start;font-size:14px;font-weight:700;text-underline-offset:3px}
+.zfull:hover{color:var(--red)}
+a.zpv{color:inherit;text-decoration:none}
+a.zpa{display:inline-flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;color:inherit}
+
+/* A piece's own page, /pieces/ID: its photos, then the larger view's details and Add to bag */
+.pview{padding-block:14px 40px}
+.pview .wrap,.pmore .wrap{max-width:1240px}
+.crumbs ol{list-style:none;margin:0 0 16px;padding:0;display:flex;flex-wrap:wrap;gap:4px 8px;font-size:13px;color:var(--mute)}
+.crumbs li+li::before{content:"/";margin-right:8px}
+.crumbs a{text-decoration:none}.crumbs a:hover{color:var(--ink);text-decoration:underline}
+.crumbs [aria-current]{color:var(--ink)}
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,420px);gap:clamp(28px,4vw,60px);align-items:start}
+.pgal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pgal img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:10px;background:#111}
+.pgal.odd img:first-child{grid-column:1/-1}
+.pview .zinfo{padding:4px 0 0;justify-content:flex-start}
+.pview .zinfo h1{font-size:clamp(30px,3.2vw,42px);line-height:1.05;text-wrap:balance}
+.pview .zinfo h1.long{font-size:clamp(26px,2.6vw,34px);line-height:1.1}
+.pview .zinfo .pr{font-size:20px}
+.pfacts{margin:6px 0 0;border-top:1px solid var(--line)}
+.pfacts div{padding:12px 0;border-bottom:1px solid var(--line)}
+.pfacts dt{font-size:12px;font-weight:700;color:var(--mute);letter-spacing:.06em;text-transform:uppercase}
+.pfacts dd{margin:4px 0 0;font-size:14px;line-height:1.45}
+.pmore{border-top:1px solid var(--line);padding-top:40px}
+.pmore h2{margin-bottom:22px}
+.pmore .pic{display:block}
+/* Phones: the photos swipe sideways, and Add to bag stays at the bottom of the screen */
+@media(max-width:760px){
+  .pgrid{grid-template-columns:1fr;gap:18px}
+  .pgal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;margin-inline:calc(-1*max(4vw,16px));padding-inline:max(4vw,16px);scroll-padding-inline:max(4vw,16px);scrollbar-width:none}
+  .pgal::-webkit-scrollbar{display:none}
+  .pgal img{flex:none;width:86%;scroll-snap-align:start}
+  .pgal img:only-child{width:100%}
+  .pview .zinfo{padding:0}
+  .pview .zbuy{margin:0 calc(-1*max(4vw,16px));padding:10px max(4vw,16px) 12px}
+  html:has(.pview){scroll-padding-bottom:84px}
+}
 </style>
 </head>
 <body>
@@ -399,6 +442,7 @@ html:has(#zoom[open]),html:has(#look[open]){overflow:hidden}
 </header>
 
 <main id="top">
+<!--page:main-->
 <section class="social pad" id="social" aria-labelledby="socialH">
   <div class="wrap soc">
     <div class="socc">
@@ -465,6 +509,7 @@ html:has(#zoom[open]),html:has(#look[open]){overflow:hidden}
     <div class="gmore" id="gMoreBox" hidden><button class="btn line" id="gMore" type="button" aria-controls="gallery" aria-expanded="false"></button></div>
   </div>
 </section>
+<!--/page:main-->
 
 <section class="pad" id="care">
   <div class="wrap faq">
@@ -520,17 +565,19 @@ html:has(#zoom[open]),html:has(#look[open]){overflow:hidden}
   <button class="btn" id="thxClose" type="button">Keep browsing</button>
 </dialog>
 
+<!--page:views-->
 <dialog id="zoom" aria-labelledby="zName">
   <button class="zx" id="zClose" type="button" aria-label="Close">&times;</button>
   <div class="zwrap">
     <img class="zimg" id="zImg" src="data:," alt="" width="720" height="960">
-    <div class="zinfo">
+    <div class="zinfo"><!--buy-->
       <div class="lab" id="zCol"></div>
       <h2 id="zName"></h2>
       <div class="pr" id="zPrice"></div>
       <div id="zStock"></div>
       <p class="m" id="zDesc"></p>
       <p class="m zmat" id="zMat"></p>
+      <a class="zfull" id="zFull" href="#shop" hidden>See full details</a>
       <div class="zthumbs" id="zThumbs" role="group" aria-label="Photos" hidden></div>
       <fieldset class="zlen" id="zSize" hidden>
         <legend>Size</legend>
@@ -550,12 +597,13 @@ html:has(#zoom[open]),html:has(#look[open]){overflow:hidden}
       </div>
       <div class="zbuy"><button class="btn" id="zAdd" type="button">Add to bag</button></div>
       <ul class="zdeals" id="zPromo" aria-label="Deals" hidden></ul>
+      <!--facts-->
       <section class="zpair" id="zPair" aria-labelledby="zPairH" hidden>
         <h3 id="zPairH">Pair it with</h3>
         <ul id="zPairs"></ul>
       </section>
       <p class="vh" id="zMsg" role="status"></p>
-    </div>
+    <!--/buy--></div>
   </div>
 </dialog>
 
@@ -576,6 +624,7 @@ html:has(#zoom[open]),html:has(#look[open]){overflow:hidden}
     </div>
   </div>
 </dialog>
+<!--/page:views-->
 
 <script>
 {
@@ -600,6 +649,8 @@ const faqs=[
   ['Is checkout secure?','Yes. You pay on Stripe’s secure checkout page, so your card number never reaches us.']
 ];
 const $=i=>document.getElementById(i);
+// On a piece's own page (/pieces/ID, made by worker.js from this page), <body> names the piece.
+const P=document.body.dataset.piece||'';
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>'$'+(n%1?n.toFixed(2):n.toFixed(0));
 // A piece's photo is images/ID.webp. Pieces photographed on the velvet bust need no "alt" in products.json; the others have one.
@@ -655,10 +706,12 @@ const inBag=id=>Object.keys(bag).reduce((t,k)=>t+(lineOf(k).id===id?bag[k]:0),0)
 const itemOf=k=>items.find(x=>x.id===lineOf(k).id);
 
 const types=['All',...cols.filter(c=>c.f!=='All').map(c=>c.f)];
-$('pills').innerHTML=types.map(t=>`<button type="button" data-t="${esc(t)}" aria-pressed="false">${t==='All'?'Shop all':esc(t)}</button>`).join('');
-$('tiles').innerHTML=cols.map(c=>`<a class="tile" href="#shop" data-f="${esc(c.f)}">${pic(c)}<div><h3>${esc(c.n)}</h3><span>${esc(c.d)}</span></div></a>`).join('');
-$('fshop').innerHTML=types.map(t=>`<li><a href="#shop" data-f="${esc(t)}">${t==='All'?'Shop all':esc(t)}</a></li>`).join('');
-$('mCols').innerHTML=types.filter(t=>t!=='All').map(t=>`<li><a href="#shop" data-f="${esc(t)}">${esc(t)}</a></li>`).join('');
+// On a piece's page, collection links open the shop with that collection picked: /?collection=Trinity#shop
+const colHref=t=>P&&t!=='All'?`?collection=${encodeURIComponent(t)}#shop`:'#shop';
+if($('pills'))$('pills').innerHTML=types.map(t=>`<button type="button" data-t="${esc(t)}" aria-pressed="false">${t==='All'?'Shop all':esc(t)}</button>`).join('');
+if($('tiles'))$('tiles').innerHTML=cols.map(c=>`<a class="tile" href="#shop" data-f="${esc(c.f)}">${pic(c)}<div><h3>${esc(c.n)}</h3><span>${esc(c.d)}</span></div></a>`).join('');
+$('fshop').innerHTML=types.map(t=>`<li><a href="${colHref(t)}" data-f="${esc(t)}">${t==='All'?'Shop all':esc(t)}</a></li>`).join('');
+$('mCols').innerHTML=types.filter(t=>t!=='All').map(t=>`<li><a href="${colHref(t)}" data-f="${esc(t)}">${esc(t)}</a></li>`).join('');
 // The promotion: "promo" in products.json, {"percentOff": 30} for buy 1, get 1 30% off. While it is on, the top bar,
 // the FAQ, the larger view and the bag mention it, and worker.js takes the discount off at checkout.
 // Free shipping: "freeFromPieces" in products.json's "shipping", for example 3 for free shipping on 3 or more pieces.
@@ -678,8 +731,7 @@ function drawText(){
   // The black band: the deals, then the free earrings. Hidden when there are no deals.
   const band=[promo?[deal(),'Every second piece, no code needed.']:null,freeN?[`Free shipping on ${freeN}+ pieces`,`Order ${freeN} or more and shipping is on us.`]:null].filter(Boolean);
   if(band.length)band.push(['Free earrings','A random pair with every order.']);
-  $('dealList').innerHTML=band.map(([t,x])=>`<li><span class="dx" aria-hidden="true"></span><div><strong>${esc(t)}</strong><small>${esc(x)}</small></div></li>`).join('');
-  $('deals').hidden=!band.length;
+  if($('deals')){$('dealList').innerHTML=band.map(([t,x])=>`<li><span class="dx" aria-hidden="true"></span><div><strong>${esc(t)}</strong><small>${esc(x)}</small></div></li>`).join('');$('deals').hidden=!band.length}
   $('faqs').innerHTML=f.map(([s,b])=>`<details><summary>${esc(s)}</summary><p>${esc(b)}</p></details>`).join('');
 }
 drawText();
@@ -694,12 +746,13 @@ function costC(b){
 }
 
 function drawGrid(){
+  if(!$('grid'))return; // a piece's page has no shop grid
   sort=$('sort').value||'feat'; // what the Sort menu shows, also when the browser kept its choice through a reload
   let list=listings.filter(i=>(filter==='All'||i.t===filter)&&(!q||[i.n,i.m,...(i.sizes||[]).map(s=>s.n)].join(' ').toLowerCase().includes(q)));
   if(sort==='az')list=[...list].sort((a,b)=>a.n.localeCompare(b.n));
   if(sort==='za')list=[...list].sort((a,b)=>b.n.localeCompare(a.n));
   if(sort==='price')list=[...list].sort((a,b)=>sortP(a)-sortP(b));
-  $('grid').innerHTML=list.length?list.map(i=>`<article class="card${gone(i)?' sold':''}"><div class="pic"><button class="zbtn" type="button" data-zoom="${esc(i.id)}" aria-label="See ${i.w||i.sizes?'larger photos':'a larger photo'} of ${esc(i.n)}">${pic(i)}${i.w&&!gone(i)?`<img class="alt" src="images/worn/${esc(i.w)}-sm.webp" alt="" loading="lazy" width="720" height="960">`:''}</button><span class="badge${gone(i)?' sold':i.best?' best':''}">${gone(i)?'Sold out':i.best?'Best seller':i.p&&known(i)?'Last chance':'Just added'}</span>${canBuy(i)?i.sizes?`<button class="qadd" type="button" data-pick="${esc(i.id)}">Choose size<span class="vh"> for ${esc(i.n)}</span></button>`:hasLen(i)?`<button class="qadd" type="button" data-pick="${esc(i.id)}">Choose length<span class="vh"> for ${esc(i.n)}</span></button>`:`<button class="qadd" type="button" data-id="${esc(i.id)}">Add to bag</button>`:''}</div><div class="lab">${esc(i.t)}</div><h3>${esc(i.n)}</h3><div class="m">${esc(i.m)}</div><div class="pr">${priceText(i)}</div>${stockLine(i)}</article>`).join(''):'<p class="empty">No pieces match your search.</p>';
+  $('grid').innerHTML=list.length?list.map(i=>`<article class="card${gone(i)?' sold':''}"><div class="pic"><button class="zbtn" type="button" data-zoom="${esc(i.id)}" aria-label="See ${i.w||i.sizes?'larger photos':'a larger photo'} of ${esc(i.n)}">${pic(i)}${i.w&&!gone(i)?`<img class="alt" src="images/worn/${esc(i.w)}-sm.webp" alt="" loading="lazy" width="720" height="960">`:''}</button><span class="badge${gone(i)?' sold':i.best?' best':''}">${gone(i)?'Sold out':i.best?'Best seller':i.p&&known(i)?'Last chance':'Just added'}</span>${canBuy(i)?i.sizes?`<button class="qadd" type="button" data-pick="${esc(i.id)}">Choose size<span class="vh"> for ${esc(i.n)}</span></button>`:hasLen(i)?`<button class="qadd" type="button" data-pick="${esc(i.id)}">Choose length<span class="vh"> for ${esc(i.n)}</span></button>`:`<button class="qadd" type="button" data-id="${esc(i.id)}">Add to bag</button>`:''}</div><div class="lab">${esc(i.t)}</div><h3><a href="${pieceHref(i)}">${esc(i.n)}</a></h3><div class="m">${esc(i.m)}</div><div class="pr">${priceText(i)}</div>${stockLine(i)}</article>`).join(''):'<p class="empty">No pieces match your search.</p>';
   $('cnt').textContent=list.length+(list.length===1?' product':' products');
   $('ctitle').textContent=filter==='All'?'Shop all':filter;
   document.querySelectorAll('#pills button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===filter));
@@ -780,20 +833,25 @@ async function load(){
       l.pairs=f.pairs;
     }
     gallery=(Array.isArray(d.gallery)?d.gallery:[]).filter(g=>g&&safe(g.photo));
-  }catch(e){$('grid').innerHTML='<p class="empty">The collection could not load. Please refresh the page.</p>';return}
+  }catch(e){if($('grid'))$('grid').innerHTML='<p class="empty">The collection could not load. Please refresh the page.</p>';else{$('zStock').innerHTML='<div class="stk low">This piece could not load. Please refresh the page.</div>';$('zAdd').hidden=true}return}
+  // A link to the shop can pick a collection or search for something: /?collection=Trinity#shop, /?q=spider#shop
+  const sp=new URLSearchParams(location.search),sc=sp.get('collection'),sq=(sp.get('q')||'').trim();
+  if(sc&&types.includes(sc))filter=sc;
+  if(sq&&!P){$('q').value=sq;q=sq.toLowerCase();$('searchRow').classList.add('on');$('sBtn').setAttribute('aria-expanded','true')}
   drawGrid();drawGallery();
   try{
     const r=await fetch('api/stock',{cache:'no-store'});
     const d=r.ok&&/json/.test(r.headers.get('content-type')||'')?await r.json():null;
     if(d&&d.ready){ready=true;left=d.left||{};$('bagBtn').hidden=false;fitBag();drawGrid();drawBag()}
   }catch(e){}
-  $('soon').hidden=ready;
+  if(P)drawPiece();
+  if($('soon'))$('soon').hidden=ready;
 }
 function setFilter(f){filter=f;drawGrid()}
 
-$('pills').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(b)setFilter(b.dataset.t)});
+if($('pills'))$('pills').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(b)setFilter(b.dataset.t)});
 document.addEventListener('click',e=>{const a=e.target.closest('a[data-f]');if(a)setFilter(a.dataset.f)});
-$('sort').addEventListener('change',e=>{sort=e.target.value;drawGrid()});
+if($('sort'))$('sort').addEventListener('change',e=>{sort=e.target.value;drawGrid()});
 const menu=$('menu');
 const menuShut=()=>{if(menu.close)menu.close();else menu.removeAttribute('open')};
 $('mBtn').addEventListener('click',()=>{try{menu.showModal()}catch(e){menu.setAttribute('open','')}});
@@ -802,6 +860,8 @@ $('mClose').addEventListener('click',menuShut);
 menu.addEventListener('click',e=>{if(e.target===menu||e.target.closest('a'))menuShut()});
 $('sBtn').addEventListener('click',()=>{const on=$('searchRow').classList.toggle('on');$('sBtn').setAttribute('aria-expanded',on);if(on)$('q').focus()});
 $('q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();drawGrid()});
+// A piece's page has no shop to search: Enter opens the shop with the search, /?q=spider#shop
+$('q').addEventListener('keydown',e=>{const v=e.target.value.trim();if(P&&e.key==='Enter'&&v)location.href=`?q=${encodeURIComponent(v)}#shop`});
 function addToBag(id,len=null){
   const i=items.find(x=>x.id===id);if(!i||!canBuy(i)||!lenOK(i,len))return;
   const full=inBag(i.id)>=leftOf(i),k=lineKey(i.id,len);
@@ -844,11 +904,19 @@ function drawSizes(i){
 const zSizeOf=()=>{const r=$('zSizes').querySelector('input:checked');return r&&zL&&zL.sizes?zL.sizes.find(s=>s.id===r.value)||null:null};
 function showSize(){
   const i=zSizeOf()||zL;if(!i)return;
-  zPhotos=[{src:`images/${i.img||i.id}.webp`,alt:i.a||bustAlt(i),label:'Photo on a velvet bust'}];zPhoto(0);
+  // On a piece's page, the size's photo moves first; the larger view shows it alone.
+  if(P){const g=$('pGal'),im=g&&g.querySelector(`img[data-id="${CSS.escape(i.id)}"]`);if(im&&im!==g.firstElementChild){g.prepend(im);g.scrollLeft=0}}
+  else{zPhotos=[{src:`images/${i.img||i.id}.webp`,alt:i.a||bustAlt(i),label:'Photo on a velvet bust'}];zPhoto(0);$('zFull').href=pieceHref(zL,zSizeOf())}
   $('zPrice').textContent=priceText(i);$('zStock').innerHTML=stockLine(i);
 }
 $('zGuideBtn').addEventListener('click',()=>{const g=$('zGuide'),on=g.hidden;g.hidden=!on;$('zGuideBtn').setAttribute('aria-expanded',String(on));if(on)g.scrollIntoView({block:'nearest'})});
-$('zSizes').addEventListener('change',()=>{$('zSizeErr').textContent='';showSize()});
+$('zSizes').addEventListener('change',()=>{
+  $('zSizeErr').textContent='';showSize();
+  // On a piece's page, the address names the size, for sharing: /pieces/sanguis?size=small
+  const s=zSizeOf();if(!P||!s)return;
+  const u=new URLSearchParams(location.search);u.set('size',s.size.toLowerCase());
+  try{history.replaceState(null,'',`${location.pathname}?${u}${location.hash}`)}catch(e){}
+});
 // The length picked in the larger view, or null with a message saying what's missing.
 const parseLen=v=>{const m=String(v).trim().replace(/\s*("|”|″|in(ch(es)?)?\.?)$/i,'').match(/^\d{1,2}(\.\d+)?$/);return m?+m[0]:null};
 function chosenLen(quiet){
@@ -863,13 +931,27 @@ $('zLens').addEventListener('change',()=>{$('zLenErr').textContent='';showCus();
 $('zCusIn').addEventListener('input',()=>{$('zLenErr').textContent=''});
 $('zCusIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('zAdd').click()}});
 function openZoom(id,worn,pick){
-  const i=listingOf(id);if(!i)return;zId=i.id;zL=i;
+  const i=listingOf(id);if(!i)return;
+  // A piece's own page has no larger view: a piece named there opens its own page.
+  if(!zoom){location.href=pieceHref(i);return}
+  zId=i.id;zL=i;
   const g=i.w&&gallery.find(x=>x.photo===i.w);
   zPhotos=[{src:`images/${i.img||i.id}.webp`,alt:i.a||bustAlt(i),label:i.a?'Close up photo':'Photo on a velvet bust'}];
   if(i.w)zPhotos.push({src:`images/worn/${i.w}-sm.webp`,alt:g&&g.alt?g.alt:`${i.n} being worn`,label:'Photo of it being worn'});
   $('zThumbs').hidden=zPhotos.length<2;
   $('zThumbs').innerHTML=zPhotos.length<2?'':zPhotos.map((p,k)=>`<button type="button" data-k="${k}" aria-label="${esc(p.label)}" aria-pressed="false"><img src="${esc(p.src)}" alt="" width="54" height="72"></button>`).join('');
   zPhoto(worn&&zPhotos.length>1?1:0);
+  fillInfo(i);
+  try{zoom.showModal()}catch(e){zoom.setAttribute('open','')}
+  // From a "Choose size" or "Choose length" button: straight to the sizes, or else the lengths.
+  if(pick&&!$('zSize').hidden)reveal($('zSizes').querySelector('input:not(:disabled)'));
+  else if(pick&&!$('zLen').hidden)reveal($('zLens').querySelector('input:checked')||$('zLens').querySelector('input'));
+}
+// A listing's own page, with a size picked: pieces/sanguis?size=small
+const pieceHref=(i,s)=>`pieces/${encodeURIComponent(i.id)}${s?`?size=${encodeURIComponent(s.size.toLowerCase())}`:''}`;
+// The details, price, stock, sizes, lengths, deals and "Pair it with" of a listing: in the larger view, and on a
+// piece's page.
+function fillInfo(i){
   $('zCol').textContent=i.t;$('zName').textContent=i.n;$('zName').classList.toggle('long',i.n.length>26);$('zDesc').textContent=i.ab||i.m;const matTxt=[i.x,i.f?'Final sale':''].filter(Boolean).join(' · ');$('zMat').textContent=matTxt;$('zMat').hidden=!matTxt;
   $('zPrice').textContent=priceText(i);
   $('zStock').innerHTML=stockLine(i);$('zAdd').hidden=!canBuy(i);
@@ -877,10 +959,21 @@ function openZoom(id,worn,pick){
   $('zPromo').innerHTML=zr.map(([t,x])=>`<li><span class="dx" aria-hidden="true"></span><span><b>${esc(t)}</b>${x?` <em>${esc(x)}</em>`:''}</span></li>`).join('');
   $('zPromo').hidden=!(zr.length&&canBuy(i));
   $('zGuide').hidden=true;$('zGuideBtn').setAttribute('aria-expanded','false');drawSizes(i);drawLen(i);drawPairs(i);$('zMsg').textContent='';
-  try{zoom.showModal()}catch(e){zoom.setAttribute('open','')}
-  // From a "Choose size" or "Choose length" button: straight to the sizes, or else the lengths.
-  if(pick&&!$('zSize').hidden)reveal($('zSizes').querySelector('input:not(:disabled)'));
-  else if(pick&&!$('zLen').hidden)reveal($('zLens').querySelector('input:checked')||$('zLens').querySelector('input'));
+  $('zFull').hidden=!!P;$('zFull').href=pieceHref(i);
+}
+// A piece's own page, /pieces/ID (see "Piece pages" in worker.js): the larger view's details and Add to bag, on the
+// page. A size can come picked in the address (?size=small); a redraw keeps the size and length picked.
+function drawPiece(){
+  const i=listingOf(P);if(!i)return;
+  const s=zSizeOf(),r=$('zLens').querySelector('input:checked'),c=$('zCusIn').value;
+  zId=i.id;zL=i;fillInfo(i);
+  const want=String(new URLSearchParams(location.search).get('size')||'').toLowerCase();
+  const pick=s||(i.sizes||[]).find(x=>x.size.toLowerCase()===want);
+  const sr=pick&&$('zSizes').querySelector(`input[value="${CSS.escape(pick.id)}"]:not(:disabled)`);
+  if(sr){sr.checked=true;showSize()}
+  const lr=r&&$('zLens').querySelector(`input[value="${CSS.escape(r.value)}"]`);
+  if(lr){lr.checked=true;$('zCusIn').value=c;showCus()}
+  if(!ready)$('zStock').innerHTML='<div class="stk">Online checkout opens soon.</div>';
 }
 // "Pair it with": two more pieces under Add to bag. The piece's "pairs" in products.json come first. One that is
 // sold out or already in the bag is swapped for another piece, from a collection not shown yet where possible.
@@ -906,8 +999,10 @@ function drawPairs(i){
 function pairRow(x,now,tag){
   const b=x.sizes?x.sizes.filter(canBuy):[],ref=b.length?b.reduce((a,c)=>c.p<a.p?c:a):x;
   const price=now<cents(ref)?`${b.some(s=>s.p!==ref.p)?'From ':''}<s><span class="vh">was </span>${fmt(ref.p)}</s> <span class="now"><span class="vh">now </span>${fmt(now/100)}</span>`:priceText(x);
-  const btn=x.sizes?`<button class="zpa pick" type="button" data-pick="${esc(x.id)}"><span>Choose size</span><span class="vh"> for ${esc(x.n)}</span></button>`:hasLen(x)?`<button class="zpa pick" type="button" data-pick="${esc(x.id)}"><span>Choose length</span><span class="vh"> for ${esc(x.n)}</span></button>`:`<button class="zpa" type="button" data-add="${esc(x.id)}"><span>Add</span><span class="vh"> ${esc(x.n)} to bag</span></button>`;
-  return `<li><button class="zpv" type="button" data-pair="${esc(x.id)}"><img src="images/${esc(x.id)}.webp" alt="" width="54" height="72" loading="lazy"><span><b>${esc(x.n)}</b><small>${price}${lowText(x)?` · <em>${esc(lowText(x))}</em>`:''}</small>${tag?`<small class="unl">${esc(tag)}</small>`:''}</span></button>${btn}</li>`;
+  // On a piece's page, a suggestion links to its own page; in the shop, it opens its larger view.
+  const go=(cls,attr,inner)=>P?`<a class="${cls}" href="${pieceHref(x)}">${inner}</a>`:`<button class="${cls}" type="button" ${attr}="${esc(x.id)}">${inner}</button>`;
+  const btn=x.sizes?go('zpa pick','data-pick',`<span>Choose size</span><span class="vh"> for ${esc(x.n)}</span>`):hasLen(x)?go('zpa pick','data-pick',`<span>Choose length</span><span class="vh"> for ${esc(x.n)}</span>`):`<button class="zpa" type="button" data-add="${esc(x.id)}"><span>Add</span><span class="vh"> ${esc(x.n)} to bag</span></button>`;
+  return `<li>${go('zpv','data-pair',`<img src="images/${esc(x.id)}.webp" alt="" width="54" height="72" loading="lazy"><span><b>${esc(x.n)}</b><small>${price}${lowText(x)?` · <em>${esc(lowText(x))}</em>`:''}</small>${tag?`<small class="unl">${esc(tag)}</small>`:''}</span>`)}${btn}</li>`;
 }
 // "Complete the look" in the bag: one more piece, from the pairs of the pieces in the bag (the latest added first),
 // or else a piece in stock from a collection that isn't in the bag yet.
@@ -929,17 +1024,16 @@ $('zPairs').addEventListener('click',e=>{
   }
   // A tap on a suggested piece opens its own larger view; "Choose length" opens it at the lengths.
   const c=e.target.closest('button[data-pick]');
-  if(c){zoom.close();return openZoom(c.dataset.pick,false,true)}
+  if(c){if(zoom)zoom.close();return openZoom(c.dataset.pick,false,true)}
   const v=e.target.closest('button[data-pair]');
-  if(v){zoom.close();openZoom(v.dataset.pair)}
+  if(v){if(zoom)zoom.close();openZoom(v.dataset.pair)}
 });
-$('grid').addEventListener('click',e=>{
+if($('grid'))$('grid').addEventListener('click',e=>{
   const b=e.target.closest('.qadd[data-id]');if(b)return addToBag(b.dataset.id);
   const c=e.target.closest('.qadd[data-pick]');if(c)return openZoom(c.dataset.pick,false,true);
   const z=e.target.closest('[data-zoom]');if(z)openZoom(z.dataset.zoom);
 });
-$('zClose').addEventListener('click',()=>zoom.close());
-zoom.addEventListener('click',e=>{if(e.target===zoom)zoom.close()});
+if(zoom){$('zClose').addEventListener('click',()=>zoom.close());zoom.addEventListener('click',e=>{if(e.target===zoom)zoom.close()})}
 // Add to bag asks for a size first, then a length; when both are missing, both messages show.
 $('zAdd').addEventListener('click',()=>{
   const l=zL;if(!l)return;
@@ -949,7 +1043,7 @@ $('zAdd').addEventListener('click',()=>{
   if(hasLen(l)){len=chosenLen(!i);if(i&&len===null)return}
   if(!i)return reveal($('zSizes').querySelector('input:not(:disabled)'));
   if(len!==null)lastLen=len;
-  zoom.close();addToBag(i.id,len);
+  if(zoom)zoom.close();addToBag(i.id,len);
 });
 $('zThumbs').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(b)zPhoto(+b.dataset.k)});
 
@@ -959,7 +1053,9 @@ $('zThumbs').addEventListener('click',e=>{const b=e.target.closest('button[data-
 // piece that has it as its "worn" photo, or else to its "collection", and gets a tile of its own.
 let looks=[],flat=[];
 function drawGallery(){
-  $('worn').hidden=$('navWorn').hidden=$('mWorn').hidden=!gallery.length;
+  $('navWorn').hidden=$('mWorn').hidden=!gallery.length;
+  if(!$('gallery'))return; // a piece's page has no lookbook
+  $('worn').hidden=!gallery.length;
   const by=new Map();looks=[];
   gallery.forEach((g,n)=>{const k=g.piece?'p:'+g.piece:'n:'+n;if(!by.has(k)){const L={photos:[]};by.set(k,L);looks.push(L)}by.get(k).photos.push(g)});
   flat=looks.flatMap(L=>L.photos.map((g,k)=>({g,L,k})));
@@ -978,7 +1074,7 @@ function moreText(){
   $('gMore').textContent=all?`Show fewer ${what}`:`See all ${looks.length} ${what}`;
   $('gMore').setAttribute('aria-expanded',String(all));
 }
-$('gMore').addEventListener('click',()=>{
+if($('gMore'))$('gMore').addEventListener('click',()=>{
   const tiles=[...$('gallery').children],shown=tiles.filter(t=>t.offsetParent!==null).length;
   const all=$('gallery').classList.toggle('all');moreText();
   if(all){if(tiles[shown])tiles[shown].focus({preventScroll:true})}
@@ -999,6 +1095,7 @@ function showLook(n){
   $('lPrev').hidden=$('lNext').hidden=flat.length<2;
   if(flat.length>1)new Image().src=`images/worn/${flat[(gi+1)%flat.length].g.photo}.webp`;
 }
+if(look){
 $('gallery').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;showLook(+b.dataset.g);try{look.showModal()}catch(err){look.setAttribute('open','')}});
 $('lPrev').addEventListener('click',()=>showLook(gi-1));
 $('lNext').addEventListener('click',()=>showLook(gi+1));
@@ -1010,6 +1107,7 @@ $('lShop').addEventListener('click',()=>{
   if(p)return openZoom(p.id,g.photo===p.w);
   setFilter(c?c.f:'All');$('shop').scrollIntoView();
 });
+}
 $('lines').addEventListener('click',e=>{
   // "Complete the look": Add moves the piece into the bag, and the next suggestion takes its place.
   const a=e.target.closest('button[data-add]');
@@ -1040,7 +1138,7 @@ $('checkout').addEventListener('click',async()=>{
     const r=await fetch('api/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:bag})});
     const d=await r.json().catch(()=>({}));
     if(r.ok&&d.url){location.href=d.url;return}
-    if(d.left){left=d.left;fitBag();drawGrid()}
+    if(d.left){left=d.left;fitBag();drawGrid();if(P)drawPiece()}
     if(d.error)msg=d.error;
   }catch(e){msg='Checkout could not start. Check your connection and try again.'}
   b.textContent='Checkout';drawBag();$('cmsg').textContent=msg;
