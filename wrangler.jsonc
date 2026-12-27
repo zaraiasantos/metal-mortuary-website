@@ -11,9 +11,10 @@
     "binding": "ASSETS",
     // Addresses that don't exist get 404.html instead of a blank page.
     "not_found_handling": "404-page",
-    // The Worker makes these pages, so it runs first for them. Without this, Cloudflare
-    // answers a browser opening them with 404.html and never asks the Worker.
-    "run_worker_first": ["/pieces", "/pieces/*", "/sitemap.xml"]
+    // Every address the Worker answers. Once this list is set, Cloudflare sends the Worker
+    // only these addresses (everything else is a file or 404.html), so a new one must be added
+    // here. Without it, Cloudflare answers a browser opening a piece page with 404.html.
+    "run_worker_first": ["/api/*", "/pieces", "/pieces/*", "/sitemap.xml"]
   },
   // Keeps the Worker's logs, so checkout errors show up in the dashboard.
   "observability": {
