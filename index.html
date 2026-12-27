@@ -404,7 +404,7 @@ html:has(#zoom[open]),html:has(#look[open]){overflow:hidden}
     <div class="tools">
       <span id="cnt"></span>
       <label class="sortw" for="sort">Sort
-        <select id="sort"><option value="feat">Featured</option><option value="az">Name, A to Z</option><option value="za">Name, Z to A</option></select>
+        <select id="sort"><option value="feat">Featured</option><option value="az">Name, A to Z</option><option value="za">Name, Z to A</option><option value="price">Price, low to high</option></select>
       </label>
     </div>
     <div class="grid" id="grid"><p class="empty">Loading the collection…</p></div>
@@ -585,6 +585,9 @@ const stockLine=i=>{const t=lowText(i);return t?`<div class="stk low">${esc(t)}<
 // The price, or for sizes that cost different amounts, "From" the lowest.
 const priceText=i=>{if(gone(i))return 'Sold out';const ps=(i.sizes||[i]).filter(s=>!gone(s)&&s.p>0).map(s=>s.p);if(!ps.length)return 'Price soon';const lo=Math.min(...ps);return (ps.some(v=>v!==lo)?'From ':'')+fmt(lo)};
 // The listing a piece is shown in: the piece itself, or the listing of its sizes.
+// What a listing sorts by for "Price, low to high": the price its card shows (for a piece in sizes, its cheapest
+// size on sale). Pieces with no price yet, then sold out pieces, go last; pieces at the same price keep the Featured order.
+const sortP=i=>gone(i)?2e9:(i.sizes||[i]).filter(s=>!gone(s)&&s.p>0).reduce((m,s)=>Math.min(m,s.p),1e9);
 const listingOf=id=>listings.find(l=>l.id===id||(l.sizes&&l.sizes.some(s=>s.id===id)));
 // A listing is in the bag when any of its sizes is.
 const held=l=>(l.sizes||[l]).some(s=>inBag(s.id));
@@ -641,9 +644,11 @@ function costC(b){
 }
 
 function drawGrid(){
+  sort=$('sort').value||'feat'; // what the Sort menu shows, also when the browser kept its choice through a reload
   let list=listings.filter(i=>(filter==='All'||i.t===filter)&&(!q||[i.n,i.m,...(i.sizes||[]).map(s=>s.n)].join(' ').toLowerCase().includes(q)));
   if(sort==='az')list=[...list].sort((a,b)=>a.n.localeCompare(b.n));
   if(sort==='za')list=[...list].sort((a,b)=>b.n.localeCompare(a.n));
+  if(sort==='price')list=[...list].sort((a,b)=>sortP(a)-sortP(b));
   $('grid').innerHTML=list.length?list.map(i=>`<article class="card${gone(i)?' sold':''}"><div class="pic"><button class="zbtn" type="button" data-zoom="${esc(i.id)}" aria-label="See ${i.w||i.sizes?'larger photos':'a larger photo'} of ${esc(i.n)}">${pic(i)}${i.w&&!gone(i)?`<img class="alt" src="images/worn/${esc(i.w)}-sm.webp" alt="" loading="lazy" width="720" height="960">`:''}</button><span class="badge${gone(i)?' sold':i.best?' best':''}">${gone(i)?'Sold out':i.best?'Best seller':i.p&&known(i)?'Last chance':'Just added'}</span>${canBuy(i)?i.sizes?`<button class="qadd" type="button" data-pick="${esc(i.id)}">Choose size<span class="vh"> for ${esc(i.n)}</span></button>`:hasLen(i)?`<button class="qadd" type="button" data-pick="${esc(i.id)}">Choose length<span class="vh"> for ${esc(i.n)}</span></button>`:`<button class="qadd" type="button" data-id="${esc(i.id)}">Add to bag</button>`:''}</div><div class="lab">${esc(i.t)}</div><h3>${esc(i.n)}</h3><div class="m">${esc(i.m)}</div><div class="pr">${priceText(i)}</div>${stockLine(i)}</article>`).join(''):'<p class="empty">No pieces match your search.</p>';
   $('cnt').textContent=list.length+(list.length===1?' product':' products');
   $('ctitle').textContent=filter==='All'?'Shop all':filter;
