@@ -291,7 +291,7 @@ html:has(#zoom[open]),html:has(#look[open]){overflow:hidden}
 .lgrows .dr{fill:var(--red)}
 .lgrows b{font-size:15px;white-space:nowrap}
 .zbuy .btn{width:100%}
-.ilen{display:block;font-size:13px;color:var(--mute)}
+.ilen,.ifin{display:block;font-size:13px;color:var(--mute)}
 .zthumbs button{width:54px;height:72px;padding:0;border:2px solid transparent;border-radius:6px;overflow:hidden;background:#111}
 .zthumbs button[aria-pressed=true]{border-color:var(--ink)}
 .zthumbs img{width:100%;height:100%;object-fit:cover}
@@ -565,7 +565,7 @@ const faqs=[
   ['Can I wear it in the shower?','Take it off for showers, swimming and the gym to keep the colors and finish looking their best.'],
   ['How much is shipping, and how long does it take?','Shipping is a flat $6 per order. Orders are sent out within 1–3 days, and delivery takes 5–7 days. We email you a tracking number when your order ships.'],
   ['Do you ship outside the United States?','Not at the moment. We ship within the United States only.'],
-  ['What is your return policy?','You can return pieces within two weeks of receiving your order, and we pay for the return shipping. We refund what you paid for the pieces, but not the original $6 shipping. To start a return, email shopmetalmortuary@gmail.com.'],
+  ['What is your return policy?','You can return pieces within two weeks of receiving your order, and we pay for the return shipping. Earrings are final sale, so they can’t be returned. We refund what you paid for the pieces, but not the original $6 shipping. To start a return, email shopmetalmortuary@gmail.com.'],
   ['Is checkout secure?','Yes. You pay on Stripe’s secure checkout page, so your card number never reaches us.']
 ];
 const $=i=>document.getElementById(i);
@@ -689,7 +689,7 @@ function drawBag(){
   const n=keys.reduce((t,k)=>t+bag[k],0);
   const full=keys.reduce((t,k)=>t+bag[k]*cents(itemOf(k)),0),pay=costC(bag),cut=full-pay;
   $('count').textContent=n;
-  $('lines').innerHTML=keys.length?keys.map(k=>{const i=itemOf(k),len=lineOf(k).len,nm=esc(i.n+(len===null?'':`, ${lenText(len)}`));return `<div class="it"><img src="images/${esc(i.id)}.webp" alt="" width="64" height="84"><div><b>${esc(i.n)}</b>${len===null?'':`<small class="ilen">${esc(lenText(len))}</small>`}<div class="qty"><button type="button" data-q="${esc(k)}" data-d="-1" aria-label="One fewer ${nm}">−</button><span>${bag[k]}</span><button type="button" data-q="${esc(k)}" data-d="1" aria-label="One more ${nm}"${inBag(i.id)>=leftOf(i)?' disabled':''}>+</button></div></div><div>${fmt(i.p*bag[k])}</div></div>`}).join(''):'<p class="dempty">Your bag is as empty as a fresh grave.</p>';
+  $('lines').innerHTML=keys.length?keys.map(k=>{const i=itemOf(k),len=lineOf(k).len,nm=esc(i.n+(len===null?'':`, ${lenText(len)}`));return `<div class="it"><img src="images/${esc(i.id)}.webp" alt="" width="64" height="84"><div><b>${esc(i.n)}</b>${len===null?'':`<small class="ilen">${esc(lenText(len))}</small>`}${i.f?'<small class="ifin">Final sale</small>':''}<div class="qty"><button type="button" data-q="${esc(k)}" data-d="-1" aria-label="One fewer ${nm}">−</button><span>${bag[k]}</span><button type="button" data-q="${esc(k)}" data-d="1" aria-label="One more ${nm}"${inBag(i.id)>=leftOf(i)?' disabled':''}>+</button></div></div><div>${fmt(i.p*bag[k])}</div></div>`}).join(''):'<p class="dempty">Your bag is as empty as a fresh grave.</p>';
   // "Complete the look": with an odd number of pieces in the bag, the suggestion would make a new pair for the
   // promotion, so it shows what adding it really costs (its cheapest size, for a piece in sizes). The 30% comes off
   // the lower priced piece of the pair, so that's the total going up by less than the suggestion's price. With an
@@ -731,7 +731,7 @@ async function load(){
     const cu=lo.length&&typeof cl.customFrom==='number'&&typeof cl.customTo==='number'&&cl.customFrom>0&&cl.customFrom<cl.customTo;
     lens=lo.length?{options:lo,from:cu?cl.customFrom:0,to:cu?cl.customTo:0}:null;
     if(promo||freeN||lens)drawText();
-    items=d.products.map(x=>({id:x.id,n:x.name,t:x.collection,m:x.desc,ab:typeof x.about==='string'?x.about:'',p:x.price,stock:x.stock,best:x.best,sold:x.sold,w:safe(x.worn),a:typeof x.alt==='string'?x.alt:'',x:typeof x.details==='string'?x.details:'Stainless steel chain',L:x.lengths!==false,pairs:Array.isArray(x.pairs)?x.pairs.filter(v=>typeof v==='string'):[]}));
+    items=d.products.map(x=>({id:x.id,n:x.name,t:x.collection,m:x.desc,ab:typeof x.about==='string'?x.about:'',p:x.price,stock:x.stock,best:x.best,sold:x.sold,w:safe(x.worn),a:typeof x.alt==='string'?x.alt:'',x:typeof x.details==='string'?x.details:'Stainless steel chain',L:x.lengths!==false,f:x.final===true,pairs:Array.isArray(x.pairs)?x.pairs.filter(v=>typeof v==='string'):[]}));
     items.forEach((i,k)=>{const x=d.products[k];i.g=typeof x.group==='string'?x.group.trim():'';i.size=typeof x.size==='string'?x.size.trim():''});
     // A group is listed where its first size is, named by "group". "groups" in products.json gives it the line on its
     // card ("desc"), its description ("about") and the size whose photo is on the card ("photo").
@@ -839,7 +839,7 @@ function openZoom(id,worn,pick){
   $('zThumbs').hidden=zPhotos.length<2;
   $('zThumbs').innerHTML=zPhotos.length<2?'':zPhotos.map((p,k)=>`<button type="button" data-k="${k}" aria-label="${esc(p.label)}" aria-pressed="false"><img src="${esc(p.src)}" alt="" width="54" height="72"></button>`).join('');
   zPhoto(worn&&zPhotos.length>1?1:0);
-  $('zCol').textContent=i.t;$('zName').textContent=i.n;$('zName').classList.toggle('long',i.n.length>26);$('zDesc').textContent=i.ab||i.m;$('zMat').textContent=i.x;$('zMat').hidden=!i.x;
+  $('zCol').textContent=i.t;$('zName').textContent=i.n;$('zName').classList.toggle('long',i.n.length>26);$('zDesc').textContent=i.ab||i.m;const matTxt=[i.x,i.f?'Final sale':''].filter(Boolean).join(' · ');$('zMat').textContent=matTxt;$('zMat').hidden=!matTxt;
   $('zPrice').textContent=priceText(i);
   $('zStock').innerHTML=stockLine(i);$('zAdd').hidden=!canBuy(i);
   const zr=dealRows();
