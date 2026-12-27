@@ -280,6 +280,8 @@ html:has(#zoom[open]),html:has(#look[open]){overflow:hidden}
 .zinfo h2{font-size:28px;line-height:1.1;text-wrap:balance}
 /* Computers: a long name (over 26 letters) gets a smaller title */
 @media(min-width:761px){.zinfo h2.long{font-size:22px;line-height:1.15}}
+/* Short computer screens (laptops): a little less space around the text, so Add to bag stays on screen under a two line name */
+@media(min-width:761px) and (max-height:700px){.zinfo{padding-block:24px;gap:8px}}
 .zinfo .m{color:var(--mute);line-height:1.5;margin:0}
 .zinfo .zmat{font-size:14px;margin-top:-6px}
 .zinfo .pr{font-size:18px;font-weight:700}
@@ -333,6 +335,10 @@ html:has(#zoom[open]),html:has(#look[open]){overflow:hidden}
 .zpair{margin-top:14px;padding-top:16px;border-top:1px solid var(--line)}
 .zpair h3,.zpair h4{margin:0 0 10px;font-size:12px;font-weight:700;color:var(--mute);letter-spacing:.06em;text-transform:uppercase}
 .bpair{margin-top:0;padding:16px 0 8px;border-top:0}
+/* Bag lines: a name of two lines stays tight, so on a phone the bag's suggestion still fits above the totals. */
+.it b{display:block;line-height:1.25}
+.it .ilen,.it .ifin,#lines .zpv small{line-height:1.35}
+@media(max-width:480px){.it{padding:10px 0}.it b{font-size:15px}.bpair{padding-top:12px}}
 .zpair ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .zpair li{display:flex;align-items:center;gap:10px}
 .zpv{flex:1;display:flex;align-items:center;gap:12px;padding:0;border:0;background:none;text-align:left}
@@ -465,8 +471,8 @@ a.zpa{display:inline-flex;align-items:center;justify-content:center;text-align:c
   </div>
 </section>
 <section class="hero">
-  <img src="images/trinity-crimson.webp" alt="Trinity Crimson (three red crosses on a knotted chain) on a black velvet bust">
-  <img src="images/golgotha-crimson.webp" alt="Golgotha Crimson (Jesus necklace with two red sunburst crosses) on a black velvet bust">
+  <img src="images/trinity-crimson.webp" alt="Red Triple Cross Necklace (three red crosses on a knotted chain) on a black velvet bust">
+  <img src="images/golgotha-crimson.webp" alt="Red Sunburst Crucifix Necklace (Jesus necklace with two red sunburst crosses) on a black velvet bust">
   <div class="hcopy">
     <h1>The final collection</h1>
     <p>The last of our crucifix necklaces, chokers and earrings. No restocks, ever.</p>
@@ -633,7 +639,7 @@ const cols=[
   {n:'Sanguis',d:'The crucifix figure with blood red drops',img:'sanguis',f:'Sanguis'},
   {n:'Golgotha & Vigil',d:'The figure flanked by two crosses',img:'golgotha-crimson',f:'Golgotha & Vigil'},
   {n:'Trinity',d:'Three enamel crosses on heavy chain',img:'trinity-crimson',f:'Trinity'},
-  {n:'Chains & Chokers',d:'Heavy chain, O rings, spiders and hearts',img:'spider-choker',a:'Close up of the Spider Choker (spider pendant on a chunky chain) being worn',f:'Chains & Chokers'},
+  {n:'Chains & Chokers',d:'Heavy chain, O rings, spiders and hearts',img:'spider-choker',a:'Close up of the Spider Choker Necklace (spider pendant on a chunky chain) being worn',f:'Chains & Chokers'},
   {n:'Earrings',d:'Crucifixes, spiders, daggers and red drips',img:'three-red-drip-earrings',a:'Close up of the Three Red Drip Earrings (earrings with three red drops) being worn',f:'Earrings'}
 ];
 const faqs=[
