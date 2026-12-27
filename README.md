@@ -16,6 +16,7 @@ Visitor stats come from Cloudflare Web Analytics. It is on for the domain, and C
 - `sitemap.xml` lists the three pages and every product and lookbook photo, so Google Images can find them. Update it if a piece or a lookbook photo is added or renamed.
 - Google only shows price and stock in results for pages about a single piece, so the shop page carries no product structured data.
 - Google Search Console: add the domain property metalmortuary.com and submit `sitemap.xml` there.
+- `703f482c30ef315539b41f26e1fa5a23.txt` is the IndexNow key. It proves to Bing, and the other search engines that use IndexNow, that notices about new or changed pages come from this site, so keep it. To send a notice, POST `{"host":"metalmortuary.com","key":"703f482c30ef315539b41f26e1fa5a23","keyLocation":"https://metalmortuary.com/703f482c30ef315539b41f26e1fa5a23.txt","urlList":[...]}` as JSON to https://www.bing.com/indexnow. Google doesn't use IndexNow.
 
 ## Piece names
 
