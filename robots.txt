@@ -1,0 +1,5 @@
+# Cloudflare may add its own notice about AI crawlers above these lines when it serves this file.
+User-agent: *
+Allow: /
+
+Sitemap: https://metalmortuary.com/sitemap.xml

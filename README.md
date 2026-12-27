@@ -8,6 +8,15 @@ The domain is bought through Cloudflare and connected to this Worker under Setti
 
 Visitor stats come from Cloudflare Web Analytics. It is on for the domain, and Cloudflare adds its script to every page on metalmortuary.com by itself. Don't paste the script into the pages as well, or every visit counts twice. The numbers are in Cloudflare under metalmortuary.com, Analytics, and the privacy policy says what is counted.
 
+## Search engines
+
+- The shop's title and description in `index.html` say what is sold: "Metal Mortuary | Gothic Crucifix Necklaces, Chokers and Earrings". Google shows them in results, so keep them short and without dashes.
+- The `application/ld+json` block in `index.html` gives Google the site name, the logo (`images/logo-stacked.png`, which looks right on white), the shop email and the Instagram and TikTok accounts. The page also allows large photo previews.
+- `robots.txt` lets every search engine in and points to `sitemap.xml`. Cloudflare adds its own notice about AI crawlers above it when it serves the file.
+- `sitemap.xml` lists the three pages and every product and lookbook photo, so Google Images can find them. Update it if a piece or a lookbook photo is added or renamed.
+- Google only shows price and stock in results for pages about a single piece, so the shop page carries no product structured data.
+- Google Search Console: add the domain property metalmortuary.com and submit `sitemap.xml` there.
+
 ## Piece names
 
 What each name is, in the order of `products.json`. Stripe orders show the name, so use this when you pack. The Sanguis is one listing on the site with three sizes, and each size has its own name, so an order says which size to pack.
