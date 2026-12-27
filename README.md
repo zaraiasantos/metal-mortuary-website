@@ -22,6 +22,12 @@ Visitor stats come from Cloudflare Web Analytics. It is on for the domain, and C
 ## TikTok Shop
 
 `images/tiktok/` holds the photos for the TikTok Shop listings, linked from the TikTok upload spreadsheet: `<id>.jpg` is a piece's main photo, a 1080 x 1080 square (TikTok asks for square main photos), and `look-NN.jpg` is a lookbook photo at 1200 x 1600, cut from the full size shoot original. TikTok copies them when the spreadsheet is uploaded, so keep them while listings are being added. The website itself doesn't use them.
+
+The website and TikTok sell from the same pieces, and neither sees the other's sales, so after every sale the other shop's count is lowered by hand:
+
+- A TikTok sale: lower that piece's `stock` in `products.json` by the number sold. On GitHub, open `products.json`, press the pencil, change the number and press Commit changes; the site updates in a couple of minutes. Lower it by what sold, don't replace it with what's left: the site already subtracts its own orders from `stock`.
+- A website sale (each one is in Stripe under Payments): in TikTok Seller Center, lower that piece's quantity for the chain length sold. If that length is already at 0 there, lower another length of the same piece, since stock is counted by piece, whatever the length.
+- Pieces with only a few left can sell in both shops before the counts are updated, so do those first.
 - `703f482c30ef315539b41f26e1fa5a23.txt` is the IndexNow key. It proves to Bing, and the other search engines that use IndexNow, that notices about new or changed pages come from this site, so keep it. To send a notice, POST `{"host":"metalmortuary.com","key":"703f482c30ef315539b41f26e1fa5a23","keyLocation":"https://metalmortuary.com/703f482c30ef315539b41f26e1fa5a23.txt","urlList":[...]}` as JSON to https://www.bing.com/indexnow. Google doesn't use IndexNow.
 
 ## Piece names
@@ -68,7 +74,7 @@ Everything about the pieces lives in `products.json`, one piece per line:
 
 - `price`: the price in US dollars. The prices were set from what similar goth shops charge: $26 for a pair of earrings, $34, $38 and $42 for the Sanguis sizes, $38 for a single pendant, $45 for the crosses and crucifixes with more to them, and $55 for the O ring pieces and the chainmail choker.
 - The shop's Sort menu lists the pieces in the order of `products.json` (Featured), by name, or by price, low to high. The price sort goes by the price on each card (for a piece in sizes, its cheapest size on sale), keeps pieces at the same price in the Featured order, and puts sold out pieces last.
-- `stock`: how many you had when the shop opened. The site subtracts orders by itself, so you don't change this when something sells. Customers only see how many are left once a piece is low: "Only 3 left" or fewer, in red. Above that, no number shows. The cut-off is `LOW` in `index.html`.
+- `stock`: how many you had when the shop opened. The site subtracts its own orders by itself, so you don't change this when something sells here. A sale on TikTok is the exception: lower `stock` by the number sold there (see "TikTok Shop" below). Customers only see how many are left once a piece is low: "Only 3 left" or fewer, in red. Above that, no number shows. The cut-off is `LOW` in `index.html`.
 - A piece without a `stock` count is shown but not sold yet: its card says "Just added" and "Coming soon" under its price ("Price soon" if it has no `price` either), it has no Add to bag button, and checkout refuses it. To put one on sale, add its stock to its line, for example `"stock": 3, ` right after its price, such as `"price": 45, `, with the real number you have. `"stock": 0` shows the piece as sold out, which is how the Large O Ring Skull Dagger is set.
 - `collection`: the collection it's listed under: `Sanguis`, `Golgotha & Vigil`, `Trinity`, `Chains & Chokers` or `Earrings`. The collection tiles and the collection links in the menu are the `cols` list in `index.html`.
 - `name`: the piece's name. Stripe shows the name on its checkout page, on the receipt and in your Stripe orders (see "Piece names" below for what each one is). Keep names free of hyphens and dashes.
