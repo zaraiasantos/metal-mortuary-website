@@ -472,7 +472,7 @@ a.zpa{display:inline-flex;align-items:center;justify-content:center;text-align:c
 </section>
 <section class="hero">
   <img src="images/trinity-crimson.webp" alt="Red Triple Cross Necklace (three red crosses on a knotted chain) on a black velvet bust">
-  <img src="images/golgotha-crimson.webp" alt="Red Sunburst Crucifix Necklace (Jesus necklace with two red sunburst crosses) on a black velvet bust">
+  <img src="images/golgotha-crimson.webp" alt="Red Sunburst Crucifix Necklace (crucifix necklace with two red sunburst crosses) on a black velvet bust">
   <div class="hcopy">
     <h1>The final collection</h1>
     <p>The last of our crucifix necklaces, chokers and earrings. No restocks, ever.</p>
@@ -839,6 +839,9 @@ async function load(){
       l.pairs=f.pairs;
     }
     gallery=(Array.isArray(d.gallery)?d.gallery:[]).filter(g=>g&&safe(g.photo));
+    // A piece folded into another listing ("moved" in products.json) moves to that listing in the bag.
+    const mv=d.moved&&typeof d.moved==='object'?d.moved:{};
+    for(const k of Object.keys(bag)){const {id,len}=lineOf(k),to=Object.prototype.hasOwnProperty.call(mv,id)?mv[id]:'';if(typeof to==='string'&&to!==id&&items.some(x=>x.id===to)){const nk=lineKey(to,len);bag[nk]=(bag[nk]|0)+(bag[k]|0);delete bag[k];save()}}
   }catch(e){if($('grid'))$('grid').innerHTML='<p class="empty">The collection could not load. Please refresh the page.</p>';else{$('zStock').innerHTML='<div class="stk low">This piece could not load. Please refresh the page.</div>';$('zAdd').hidden=true}return}
   // A link to the shop can pick a collection or search for something: /?collection=Trinity#shop, /?q=spider#shop
   const sp=new URLSearchParams(location.search),sc=sp.get('collection'),sq=(sp.get('q')||'').trim();

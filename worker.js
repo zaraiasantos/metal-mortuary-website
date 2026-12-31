@@ -65,7 +65,7 @@ async function leftNow(request, env, cat) {
   const hit = cache && (await cache.match(key).catch(() => null));
   const was = hit && (await hit.json().catch(() => null));
   if (was && was.left) return was.left;
-  const left = remaining(cat.products, await taken(env));
+  const left = remaining(cat.products, await taken(env, cat));
   if (cache) await cache.put(key, json({ ready: true, left }, 200, { 'Cache-Control': 'public, max-age=15' })).catch(() => {});
   return left;
 }
@@ -80,7 +80,7 @@ async function checkout(request, env) {
   const lines = [];
   for (const [key, qty] of Object.entries(bag)) {
     const [id, size, extra] = key.split('@');
-    const p = cat.products.find((x) => x.id === id);
+    const p = cat.products.find((x) => x.id === (movedTo(cat, id) || id));
     const n = Number(qty);
     if (!p || extra !== undefined || !Number.isInteger(n) || n < 1 || n > MAX_PER_PIECE) {
       return json({ error: 'Something in your bag could not be found. Please refresh the page.' }, 400);
@@ -102,7 +102,7 @@ async function checkout(request, env) {
   // Stock is counted by piece, whatever the chain length.
   const want = {};
   for (const l of lines) want[l.p.id] = (want[l.p.id] || 0) + l.n;
-  const left = remaining(cat.products, await taken(env));
+  const left = remaining(cat.products, await taken(env, cat));
   const short = Object.keys(want).filter((id) => want[id] > (left[id] || 0));
   if (short.length) {
     const name = (id) => cat.products.find((x) => x.id === id).name;
@@ -167,7 +167,7 @@ function promoPercent(cat) {
 // the pieces are lined up from the highest price down, and every second one is discounted. A discounted piece
 // gets its own line at the lower price, named "(30% off)", so Stripe's page and the receipt show the discount.
 // index.html works out the same discount for the bag, so the two must stay in step.
-// A necklace's line names its chain length, for example 'Blood Drop Jesus Necklace Large, 16" chain' or 'Blood Drop Jesus Necklace Large, custom 18" chain'.
+// A necklace's line names its chain length, for example 'Crimson Drop Crucifix Necklace Large, 16" chain' or 'Crimson Drop Crucifix Necklace Large, custom 18" chain'.
 function priced(lines, pct) {
   const units = lines.flatMap((l, k) => Array(l.n).fill({ k, price: l.p.price })).sort((a, b) => b.price - a.price);
   const off = {};
@@ -198,8 +198,9 @@ const takesLength = (lens, p) => Boolean(lens) && p.lengths !== false;
 const customOK = (lens, len) => lens.to > 0 && len >= lens.from && len <= lens.to && Number.isInteger(len * 2);
 const lengthRule = (lens) => `Please choose ${lens.options.slice(0, -1).join(', ')}${lens.options.length > 1 ? ' or ' : ''}${lens.options.at(-1)} inches${lens.to ? `, or a custom length from ${lens.from} to ${lens.to} inches` : ''}.`;
 
-// Pieces in this shop's paid ("complete") and still-open checkouts, by product id.
-async function taken(env) {
+// Pieces in this shop's paid ("complete") and still-open checkouts, by product id. A checkout for a piece that has
+// moved (see movedTo) counts against the piece it moved to.
+async function taken(env, cat) {
   const out = {};
   for (const status of ['complete', 'open']) {
     let after = '';
@@ -210,7 +211,8 @@ async function taken(env) {
       for (const s of page.data) {
         if (!s.metadata || s.metadata.store !== STORE) continue;
         for (const part of String(s.metadata.items || '').split(',')) {
-          const [id, n] = part.split(':');
+          const [was, n] = part.split(':');
+          const id = was && (movedTo(cat, was) || was);
           if (id) out[id] = (out[id] || 0) + (parseInt(n, 10) || 0);
         }
       }
@@ -228,6 +230,14 @@ function remaining(products, used) {
 
 const forSale = (p) => p.price > 0 && Number.isInteger(p.stock) && !p.sold;
 
+// "moved" in products.json: pieces folded into another listing (the same piece, listed twice), each with the id it is
+// sold under now. Its old page leads there, a bag or checkout naming it gets that piece, and its sales count there.
+function movedTo(cat, id) {
+  const m = cat.moved && typeof cat.moved === 'object' ? cat.moved : {};
+  const to = Object.hasOwn(m, id) ? m[id] : '';
+  return typeof to === 'string' && to !== id && cat.products.some((p) => p.id === to) ? to : '';
+}
+
 const ready = (env, cat) =>
   Boolean(env.STRIPE_SECRET_KEY && cat.shipping && Number.isFinite(cat.shipping.amount) && Array.isArray(cat.shipping.countries) && cat.shipping.countries.length);
 
@@ -238,7 +248,7 @@ async function catalog(request, env) {
 }
 
 // ---- Piece pages ----
-// /pieces/ID: one page for each listing in the shop. A piece in sizes (the Blood Drop Jesus Necklace) is one listing, under the id of the
+// /pieces/ID: one page for each listing in the shop. A piece in sizes (the Crimson Drop Crucifix Necklace) is one listing, under the id of the
 // size whose photo is on its card, and ?size=small picks a size. A size's own id goes there: /pieces/sanguis-petite
 // opens /pieces/sanguis?size=small.
 // The page is index.html with the shop swapped for the piece, so its look, the bag, the deals and checkout are the
@@ -269,6 +279,8 @@ async function piecePage(request, env) {
       q.set('size', s.size.toLowerCase());
       return redirect(url, `/pieces/${x.id}?${q}`, 301);
     }
+    const to = movedTo(cat, slug);
+    if (to) return redirect(url, `/pieces/${to}${url.search}`, 301);
     return env.ASSETS.fetch(request); // no such piece: the 404 page
   }
   if (url.pathname !== `/pieces/${l.id}`) return redirect(url, `/pieces/${l.id}${url.search}`, 301);
