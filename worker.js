@@ -167,7 +167,7 @@ function promoPercent(cat) {
 // the pieces are lined up from the highest price down, and every second one is discounted. A discounted piece
 // gets its own line at the lower price, named "(30% off)", so Stripe's page and the receipt show the discount.
 // index.html works out the same discount for the bag, so the two must stay in step.
-// A necklace's line names its chain length, for example 'Red Glass Drop Jesus Necklace Large, 16" chain' or 'Red Glass Drop Jesus Necklace Large, custom 18" chain'.
+// A necklace's line names its chain length, for example 'Blood Drop Jesus Necklace Large, 16" chain' or 'Blood Drop Jesus Necklace Large, custom 18" chain'.
 function priced(lines, pct) {
   const units = lines.flatMap((l, k) => Array(l.n).fill({ k, price: l.p.price })).sort((a, b) => b.price - a.price);
   const off = {};
@@ -238,7 +238,7 @@ async function catalog(request, env) {
 }
 
 // ---- Piece pages ----
-// /pieces/ID: one page for each listing in the shop. A piece in sizes (the Red Glass Drop Jesus Necklace) is one listing, under the id of the
+// /pieces/ID: one page for each listing in the shop. A piece in sizes (the Blood Drop Jesus Necklace) is one listing, under the id of the
 // size whose photo is on its card, and ?size=small picks a size. A size's own id goes there: /pieces/sanguis-petite
 // opens /pieces/sanguis?size=small.
 // The page is index.html with the shop swapped for the piece, so its look, the bag, the deals and checkout are the

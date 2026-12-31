@@ -13,7 +13,7 @@ Visitor stats come from Cloudflare Web Analytics. It is on for the domain, and C
 - The shop's title and description in `index.html` say what is sold: "Metal Mortuary | Gothic Crucifix Necklaces, Chokers and Earrings". Google shows them in results, so keep them short and without dashes.
 - The `application/ld+json` block in `index.html` gives Google the site name, the logo (`images/logo-stacked.png`, which looks right on white), the shop email and the Instagram and TikTok accounts. The page also allows large photo previews.
 - `robots.txt` lets every search engine in and points to `sitemap.xml`. Cloudflare adds its own notice about AI crawlers above it when it serves the file.
-- Every listing has its own page at `/pieces/` and its `id`, such as https://metalmortuary.com/pieces/golgotha-crimson. The Red Glass Drop Jesus Necklace is one page, `/pieces/sanguis`, and `?size=small`, `?size=medium` or `?size=large` opens it with that size picked; a size's own `id` (`/pieces/sanguis-petite`) leads there too. `worker.js` makes each page from `index.html` and `products.json` when it's opened, so a new piece gets its page by itself. `run_worker_first` in `wrangler.jsonc` lists every address the Worker answers (`/api/*`, the piece pages and `sitemap.xml`); Cloudflare sends the Worker nothing else, so a new address the Worker answers must be added there. The page has the piece's own title (just its name and "| Metal Mortuary", short enough for Google to show whole), description and link preview, the photos (its shop photo, then its lookbook photos), stock as the shop shows it, shipping, returns, "Pair it with" and "More from" its collection, and structured data with the price, stock, shipping and return policy, which Google can show in results. Sold out pieces keep their page and show Sold out. Link to these pages from TikTok, Instagram and ads.
+- Every listing has its own page at `/pieces/` and its `id`, such as https://metalmortuary.com/pieces/golgotha-crimson. The Blood Drop Jesus Necklace is one page, `/pieces/sanguis`, and `?size=small`, `?size=medium` or `?size=large` opens it with that size picked; a size's own `id` (`/pieces/sanguis-petite`) leads there too. `worker.js` makes each page from `index.html` and `products.json` when it's opened, so a new piece gets its page by itself. `run_worker_first` in `wrangler.jsonc` lists every address the Worker answers (`/api/*`, the piece pages and `sitemap.xml`); Cloudflare sends the Worker nothing else, so a new address the Worker answers must be added there. The page has the piece's own title (just its name and "| Metal Mortuary", short enough for Google to show whole), description and link preview, the photos (its shop photo, then its lookbook photos), stock as the shop shows it, shipping, returns, "Pair it with" and "More from" its collection, and structured data with the price, stock, shipping and return policy, which Google can show in results. Sold out pieces keep their page and show Sold out. Link to these pages from TikTok, Instagram and ads.
 - `index.html` marks the parts the piece pages use: `<!--page:head-->` (the shop's title and description, swapped for the piece's), `<!--page:main-->` (the shop, swapped for the piece), `<!--page:views-->` (the larger views, left out) and `<!--buy-->` (the name, price, choices and Add to bag, used on both). Keep the marks when you change the page. The shop's script sees a piece page by `data-piece` on `<body>`, and the bag, checkout and deals work the same there.
 - `sitemap.xml` is made by `worker.js`, so it always lists the shop, every piece page, terms and privacy, with the photos on each page for Google Images. There's no file for it.
 - Google only shows price and stock in results for pages about a single piece, so the shop page carries no product structured data; the piece pages do.
@@ -32,41 +32,41 @@ The website and TikTok sell from the same pieces, and neither sees the other's s
 
 ## Piece names
 
-What each name is, in the order of `products.json`. Stripe orders show the name, so use this when you pack. The Red Glass Drop Jesus Necklace is one listing on the site with three sizes, and each size has its own name, so an order says which size to pack.
+What each name is, in the order of `products.json`. Stripe orders show the name, so use this when you pack. The Blood Drop Jesus Necklace is one listing on the site with three sizes, and each size has its own name, so an order says which size to pack.
 
 The names are plain English made from the words shoppers type into Google and Amazon, such as "Jesus necklace", "crucifix necklace", "triple cross necklace", "spider choker necklace" and "heart dagger earrings", so they are easy to read, say and find. Keep that style for new pieces. The collections (Sanguis, Golgotha & Vigil and Trinity) kept their names.
 
 | Name | What it is | `id` |
 |---|---|---|
-| Red Glass Drop Jesus Necklace Small | Jesus necklace with a red drop, small size | `sanguis-petite` |
-| Red Glass Drop Jesus Necklace Medium | Jesus necklace with a red drop, medium size | `sanguis` |
-| Red Glass Drop Jesus Necklace Large | Jesus necklace with a red drop, large size | `sanguis-antique` |
+| Blood Drop Jesus Necklace Small | Jesus necklace with a red drop, small size | `sanguis-petite` |
+| Blood Drop Jesus Necklace Medium | Jesus necklace with a red drop, medium size | `sanguis` |
+| Blood Drop Jesus Necklace Large | Jesus necklace with a red drop, large size | `sanguis-antique` |
 | Silver Sunburst Crucifix Necklace | Jesus necklace with two silver sunburst crosses | `golgotha-silver` |
 | Black Sunburst Crucifix Necklace | Jesus necklace with two black sunburst crosses | `golgotha-noir` |
 | Pink Sunburst Crucifix Necklace | Jesus necklace with two pink sunburst crosses | `golgotha-rust` |
 | Red Sunburst Crucifix Necklace | Jesus necklace with two red sunburst crosses | `golgotha-crimson` |
-| Black Cross Jesus Necklace | Jesus necklace with two black flared crosses | `vigil-noir` |
-| Red Cross Jesus Necklace | Jesus necklace with two red crosses | `vigil-crimson` |
+| Black Twin Cross Jesus Necklace | Jesus necklace with two black flared crosses | `vigil-noir` |
+| Red Twin Cross Jesus Necklace | Jesus necklace with two red crosses | `vigil-crimson` |
 | White Triple Cross Necklace | Three white crosses on a cable chain | `trinity-bone` |
-| Cream Triple Cross Necklace | Three cream flared crosses on a knotted chain | `trinity-ivory` |
+| White Flared Triple Cross Necklace | Three white flared crosses on a knotted chain | `trinity-ivory` |
 | Red Triple Cross Necklace | Three red crosses on a knotted chain | `trinity-crimson` |
 | Black Triple Cross Necklace | Three black crosses on a round link chain | `trinity-noir` |
 | Black Flared Triple Cross Necklace | Three black flared crosses on a knotted chain | `trinity-noir-flared` |
 | Black and Red Triple Cross Necklace | Two black crosses and one red, on a knotted chain | `trinity-ember` |
-| Large Red Jesus Necklace | Large Jesus necklace with a red drop | `large-red-jesus` |
-| Three Red Drop Crucifix Necklace | Large Jesus necklace with three red drops | `large-crucifix-three-red` |
-| Red Drip Jesus Necklace | Jesus necklace on white beads with red drops | `jesus-red-drips` |
+| Statement Crucifix Necklace | Large Jesus necklace with a red drop | `large-red-jesus` |
+| Three Blood Drop Crucifix Necklace | Large Jesus necklace with three red drops | `large-crucifix-three-red` |
+| Red Drip Jesus Necklace | Jesus necklace with red glass drops along the chain | `jesus-red-drips` |
 | Silver Trio Crucifix Necklace | Three black crosses on a cable chain | `silver-trio-crucifix` |
 | Spider Choker Necklace | Spider pendant on a chunky chain | `spider-choker` |
 | Large O Ring Skull Dagger Necklace | Large O ring necklace with a skull dagger | `o-ring-skull-dagger` |
 | Large O Ring Crucifix Necklace | Large O ring necklace with a crucifix | `o-ring-silver-crucifix` |
 | Chainmail O Ring Choker | Chainmail choker with O rings | `o-septum-chainmail-choker` |
-| Human Heart Necklace | Anatomical heart necklace | `human-heart` |
+| Anatomical Heart Necklace | Anatomical heart pendant on a curb chain | `human-heart` |
 | Chain Wrapped Red Crucifix Necklace | Red crucifix wrapped in chain | `red-crucifix-chain-wrapped` |
 | Chain Wrapped Black Crucifix Necklace | Black crucifix wrapped in chain | `black-crucifix-chain-wrapped` |
-| Red Jesus Earrings | Jesus earrings with a red drop | `red-jesus-earrings` |
-| Red Spider Earrings | Spider earrings with a red drop | `red-spider-earring` |
-| Three Red Drip Earrings | Earrings with three red drops | `three-red-drip-earrings` |
+| Blood Drop Jesus Earrings | Jesus earrings with a red drop | `red-jesus-earrings` |
+| Red Drop Spider Earrings | Spider earrings with a red drop | `red-spider-earring` |
+| Three Blood Drop Earrings | Earrings with three red drops | `three-red-drip-earrings` |
 | Heart Dagger Earrings | Dagger and red heart earrings | `heart-knife-earring` |
 | Silver Jesus Earrings | Jesus earrings with a silver spike | `silver-jesus-earring` |
 
@@ -74,7 +74,7 @@ The names are plain English made from the words shoppers type into Google and Am
 
 Everything about the pieces lives in `products.json`, one piece per line:
 
-- `price`: the price in US dollars. You set these prices on December 28, 2026: $36, $40 and $44 for the Red Glass Drop Jesus Necklace sizes; $45 for the sunburst and cross Jesus necklaces, the Red Drip Jesus Necklace and the Chainmail O Ring Choker; $40 for the Large Red Jesus and Three Red Drop Crucifix necklaces; $35 for the triple cross necklaces, the Silver Trio Crucifix and the Large O Ring Crucifix; $30 for the Spider Choker, Human Heart and Chain Wrapped necklaces; $26 for most earrings, $15 for the Three Red Drip Earrings and $9 for the Heart Dagger Earrings. The sold out Large O Ring Skull Dagger Necklace kept its $55.
+- `price`: the price in US dollars. You set these prices on December 28, 2026: $36, $40 and $44 for the Blood Drop Jesus Necklace sizes; $45 for the sunburst and twin cross Jesus necklaces, the Red Drip Jesus Necklace and the Chainmail O Ring Choker; $40 for the Statement Crucifix and Three Blood Drop Crucifix necklaces; $35 for the triple cross necklaces, the Silver Trio Crucifix and the Large O Ring Crucifix; $30 for the Spider Choker, Anatomical Heart and Chain Wrapped necklaces; $26 for most earrings, $15 for the Three Blood Drop Earrings and $9 for the Heart Dagger Earrings. The sold out Large O Ring Skull Dagger Necklace kept its $55.
 - The shop's Sort menu lists the pieces in the order of `products.json` (Featured), by name, or by price, low to high. The price sort goes by the price on each card (for a piece in sizes, its cheapest size on sale), keeps pieces at the same price in the Featured order, and puts sold out pieces last.
 - `stock`: how many you had when the shop opened. The site subtracts its own orders by itself, so you don't change this when something sells here. A sale on TikTok is the exception: lower `stock` by the number sold there (see "TikTok Shop" below). Customers only see how many are left once a piece is low: "Only 3 left" or fewer, in red. Above that, no number shows. The cut-off is `LOW` in `index.html`.
 - A piece without a `stock` count is shown but not sold yet: its card says "Just added" and "Coming soon" under its price ("Price soon" if it has no `price` either), it has no Add to bag button, and checkout refuses it. To put one on sale, add its stock to its line, for example `"stock": 3, ` right after its price, such as `"price": 45, `, with the real number you have. `"stock": 0` shows the piece as sold out, which is how the Large O Ring Skull Dagger Necklace is set.
@@ -85,7 +85,7 @@ Everything about the pieces lives in `products.json`, one piece per line:
 - `details`: the line under that in the larger view, about the chain, or for earrings "Sold as a pair, with stainless steel hooks". Leave it out to show "Stainless steel chain". `""` shows no line.
 - `final`: `true` marks a piece as final sale. Its larger view and its line in the bag then say "Final sale". The five earrings are set this way. The FAQ and `terms.html` also say that earrings are final sale, so update them too if that changes.
 - `lengths`: `false` for a piece that has no chain to size, which is how the 5 earrings are set. Every other piece asks for a chain length (see "Chain lengths" below).
-- `alt`: describes the piece's photo for people using screen readers. Leave it out for the velvet bust wording ("Red Glass Drop Jesus Necklace Medium (Jesus necklace with a red drop) on a black velvet bust").
+- `alt`: describes the piece's photo for people using screen readers. Leave it out for the velvet bust wording ("Blood Drop Jesus Necklace Medium (Jesus necklace with a red drop) on a black velvet bust").
 - `worn`: the piece's second photo. See "Photos of the pieces being worn" below.
 - `"best": true`: adds a Best seller badge. Only use it for pieces that really sell best.
 - `"sold": true`: marks a piece sold out by hand, for example if one gets damaged.
@@ -107,18 +107,18 @@ Sales tax is the `automaticTax` setting at the top of the file. Leave it `false`
 
 - A necklace's card says "Choose length" instead of "Add to bag", and opens its larger view at the lengths. Add to bag there asks for a length first. The length picked last is picked again in the next larger view, so a customer buying several pieces in one length only picks it once.
 - The bag lists each length on its own line ("16" chain", "Custom 17.5" chain"). Stock is counted by piece, whatever the length.
-- On Stripe's checkout page, the receipt and the order in your Stripe Dashboard, the length is part of the piece's name: `Red Glass Drop Jesus Necklace Large, 16" chain`, or `Red Glass Drop Jesus Necklace Large, custom 17.5" chain` for a custom one. Read it there before you pack an order.
+- On Stripe's checkout page, the receipt and the order in your Stripe Dashboard, the length is part of the piece's name: `Blood Drop Jesus Necklace Large, 16" chain`, or `Blood Drop Jesus Necklace Large, custom 17.5" chain` for a custom one. Read it there before you pack an order.
 - The FAQ answer "How long are the chains?" is written from the same setting, and points to the length guide.
 - On the "Chain length" line, a "Length guide" button opens a small chart under the lengths, of where 14, 15, 16, 18 and 20 inches usually sit, each with a drawing of the bust and the chain at that length, plus a tip on measuring with a string. Its words are in `index.html` (search for `zGuide`). They aren't written from `chainLengths`, so update them if the range of lengths changes.
 - The price is the same for every length, custom ones included.
 
 ### Sizes
 
-A piece that comes in several sizes is one listing on the site, with a size picker: the Red Glass Drop Jesus Necklace, in Small, Medium and Large. Each size is still its own line in `products.json`, with its own `id`, `stock`, `price` and photo (`images/<id>.webp`), so stock is counted by size, and a returned size goes back on sale by raising its own `stock`.
+A piece that comes in several sizes is one listing on the site, with a size picker: the Blood Drop Jesus Necklace, in Small, Medium and Large. Each size is still its own line in `products.json`, with its own `id`, `stock`, `price` and photo (`images/<id>.webp`), so stock is counted by size, and a returned size goes back on sale by raising its own `stock`.
 
-- `group`: the listing's name, the same on the line of each size (`"group": "Red Glass Drop Jesus Necklace"`). The listing shows where its first size is in `products.json`.
+- `group`: the listing's name, the same on the line of each size (`"group": "Blood Drop Jesus Necklace"`). The listing shows where its first size is in `products.json`.
 - `size`: the size's label on the picker ("Small"). The sizes show in the order of their lines.
-- `name`: the size's own name ("Red Glass Drop Jesus Necklace Large"), shown in the bag, on Stripe's checkout page, on the receipt and in your Stripe orders: `Red Glass Drop Jesus Necklace Large, 16" chain`.
+- `name`: the size's own name ("Blood Drop Jesus Necklace Large"), shown in the bag, on Stripe's checkout page, on the receipt and in your Stripe orders: `Blood Drop Jesus Necklace Large, 16" chain`.
 - `"groups"`, above `"products"`, gives the listing the line on its card (`desc`), its description in the larger view (`about`) and the size whose photo is on its card (`photo`, that size's `id`).
 - `pairs`: the listing's "Pair it with" uses the pairs of the size whose photo is on its card, and the bag suggests from the pairs of the size in it.
 - The card says "Choose size" and opens the larger view at the sizes. When the sizes cost different amounts, the card and the larger view show the lowest price of the sizes still on sale, after "From" ("From $36"). Picking a size shows its photo, price and stock. Add to bag asks for a size, then a chain length.
@@ -147,7 +147,7 @@ Each photo is saved twice, cropped from 2:3 to 3:4: `images/worn/look-01.webp` a
 | look-01 | Silver Trio Crucifix Necklace | Silver trio crucifix | Photo Dec 20 2026, 1 02 39 PM (2).jpg |
 | look-02 | Large O Ring Skull Dagger Necklace | Large O ring Large clasps skull dagger | Photo Dec 20 2026, 1 02 39 PM (13).jpg |
 | look-03 | Spider Choker Necklace | Spider choker | Photo Dec 20 2026, 1 02 39 PM (10).jpg |
-| look-04 | Large Red Jesus Necklace | Large jesus red necklace | Photo Dec 20 2026, 2 10 09 PM (12).jpg |
+| look-04 | Statement Crucifix Necklace | Large jesus red necklace | Photo Dec 20 2026, 2 10 09 PM (12).jpg |
 | look-05 | Red Drip Jesus Necklace | Jesus necklace red drips | Photo Dec 20 2026, 1 02 39 PM (5).jpg |
 | look-06 | Chain Wrapped Red Crucifix Necklace | Red crucifix chain wrapped | Photo Dec 20 2026, 1 02 39 PM.jpg |
 | look-07 | Red Drip Jesus Necklace | Jesus necklace red drips | Photo Dec 20 2026, 2 10 09 PM (14).jpg |
@@ -158,49 +158,49 @@ Each photo is saved twice, cropped from 2:3 to 3:4: `images/worn/look-01.webp` a
 | look-12 | Silver Trio Crucifix Necklace | Silver trio crucifix | Photo Dec 20 2026, 2 10 09 PM (3).jpg |
 | look-13 | Silver Trio Crucifix Necklace | Silver trio crucifix | Photo Dec 20 2026, 1 02 39 PM (1).jpg |
 | look-14 | Chainmail O Ring Choker | O septum chainmail choker | Photo Dec 20 2026, 1 02 39 PM (15).jpg |
-| look-15 | Human Heart Necklace | Human heart | Photo Dec 20 2026, 2 10 09 PM (5).jpg |
-| look-16 | Red Spider Earrings | Spider earring red | Photo Dec 20 2026, 1 02 39 PM (9).jpg |
+| look-15 | Anatomical Heart Necklace | Human heart | Photo Dec 20 2026, 2 10 09 PM (5).jpg |
+| look-16 | Red Drop Spider Earrings | Spider earring red | Photo Dec 20 2026, 1 02 39 PM (9).jpg |
 | look-17 | Red Drip Jesus Necklace | Jesus necklace red drips | Photo Dec 20 2026, 1 02 39 PM (7).jpg |
-| look-18 | Three Red Drop Crucifix Necklace | Large crucifix 3red | Photo Dec 20 2026, 2 10 09 PM (8).jpg |
+| look-18 | Three Blood Drop Crucifix Necklace | Large crucifix 3red | Photo Dec 20 2026, 2 10 09 PM (8).jpg |
 | look-19 | Silver Trio Crucifix Necklace | Silver trio crucifix | Photo Dec 20 2026, 1 02 39 PM (4).jpg |
 | look-20 | Chainmail O Ring Choker | O septum chainmail choker | Photo Dec 20 2026, 1 02 39 PM (12).jpg |
 | look-21 | Red Drip Jesus Necklace | Jesus necklace red drips | Photo Dec 20 2026, 2 10 09 PM (13).jpg |
 | look-22 | Large O Ring Crucifix Necklace | Large O ring Large clasp silver crucifix | Photo Dec 20 2026, 2 10 09 PM (23).jpg |
-| look-23 | Human Heart Necklace | Human heart | Photo Dec 20 2026, 2 10 09 PM (1).jpg (also saved as "Photo Dec 20 2026, 2 10 09 PM (4).jpg") |
+| look-23 | Anatomical Heart Necklace | Human heart | Photo Dec 20 2026, 2 10 09 PM (1).jpg (also saved as "Photo Dec 20 2026, 2 10 09 PM (4).jpg") |
 | look-24 | Silver Trio Crucifix Necklace | Silver trio crucifix | Photo Dec 20 2026, 2 10 09 PM.jpg |
 | look-25 | Heart Dagger Earrings | Heart knife earring | Photo Dec 20 2026, 1 02 39 PM (18).jpg |
 | look-26 | Red Drip Jesus Necklace | Jesus necklace red drips | Photo Dec 20 2026, 2 10 09 PM (16).jpg (also saved as "Photo Dec 20 2026, 2 10 09 PM (19).jpg") |
 | look-27 | Chain Wrapped Black Crucifix Necklace | Black crucifix chain wrapped | Photo Dec 20 2026, 1 02 39 PM (11).jpg (also saved as "Photo Dec 20 2026, 2 10 09 PM (13) (1).jpg") |
 | look-28 | Spider Choker Necklace | Spider choker | Photo Dec 20 2026, 2 10 09 PM (18).jpg |
-| look-29 | Large Red Jesus Necklace and Red Spider Earrings | Large jesus red necklace | Photo Dec 20 2026, 2 10 09 PM (10) (1).jpg (also saved as "Spider earring red/Photo Dec 20 2026, 2 10 09 PM (10) (1) (1).jpg") |
+| look-29 | Statement Crucifix Necklace and Red Drop Spider Earrings | Large jesus red necklace | Photo Dec 20 2026, 2 10 09 PM (10) (1).jpg (also saved as "Spider earring red/Photo Dec 20 2026, 2 10 09 PM (10) (1) (1).jpg") |
 | look-30 | Large O Ring Skull Dagger Necklace | Large O ring Large clasps skull dagger | Photo Dec 20 2026, 1 02 39 PM (16).jpg |
-| look-31 | Human Heart Necklace | Human heart | Photo Dec 20 2026, 2 10 09 PM (6).jpg |
+| look-31 | Anatomical Heart Necklace | Human heart | Photo Dec 20 2026, 2 10 09 PM (6).jpg |
 | look-32 | Large O Ring Crucifix Necklace | Large O ring Large clasp silver crucifix | Photo Dec 20 2026, 2 10 09 PM (20).jpg |
 | look-33 | Spider Choker Necklace | Spider choker | Photo Dec 20 2026, 1 02 39 PM (14).jpg |
 | look-34 | Chain Wrapped Red Crucifix Necklace | Red crucifix chain wrapped | Photo Dec 20 2026, 2 10 09 PM (1) (1).jpg |
 | look-35 | Heart Dagger Earrings | Heart knife earring | Photo Dec 20 2026, 1 02 39 PM (19).jpg |
-| look-36 | Red Jesus Earrings | Red jesus earrings | Photo Dec 20 2026, 1 02 39 PM (3).jpg |
+| look-36 | Blood Drop Jesus Earrings | Red jesus earrings | Photo Dec 20 2026, 1 02 39 PM (3).jpg |
 | look-37 | Silver Jesus Earrings | Jesus earring no red | Photo Dec 20 2026, 2 10 09 PM (15).jpg |
-| look-38 | Red Spider Earrings | Spider earring red | Photo Dec 20 2026, 2 10 09 PM (7).jpg |
+| look-38 | Red Drop Spider Earrings | Spider earring red | Photo Dec 20 2026, 2 10 09 PM (7).jpg |
 | look-39 | Spider Choker Necklace | Spider choker | Photo Dec 20 2026, 2 10 09 PM (17).jpg |
-| look-40 | Human Heart Necklace | Human heart | Photo Dec 20 2026, 2 10 09 PM (9).jpg |
+| look-40 | Anatomical Heart Necklace | Human heart | Photo Dec 20 2026, 2 10 09 PM (9).jpg |
 | look-41 | Spider Choker Necklace | Spider choker | Photo Dec 20 2026, 1 02 39 PM (8).jpg |
 | look-42 | Large O Ring Crucifix Necklace | Large O ring Large clasp silver crucifix | Photo Dec 20 2026, 2 10 09 PM (21).jpg |
 | look-43 | Silver Trio Crucifix Necklace | Silver trio crucifix | Photo Dec 20 2026, 1 02 39 PM (3) (1).jpg |
 | look-44 | Large O Ring Skull Dagger Necklace | Large O ring Large clasps skull dagger | Photo Dec 20 2026, 1 02 39 PM (14) (1).jpg (also saved as "Photo Dec 20 2026, 2 10 09 PM (11) (1).jpg") |
-| look-45 | Human Heart Necklace | Human heart | Photo Dec 20 2026, 2 10 09 PM (11).jpg |
+| look-45 | Anatomical Heart Necklace | Human heart | Photo Dec 20 2026, 2 10 09 PM (11).jpg |
 | look-46 | Heart Dagger Earrings | Heart knife earring | Photo Dec 20 2026, 2 10 09 PM (2).jpg |
 | look-47 | Spider Choker Necklace | Spider choker | Photo Dec 20 2026, 1 02 39 PM (11) (1).jpg |
 | look-48 | Spider Choker Necklace | Spider choker | Photo Dec 20 2026, 2 10 09 PM (22).jpg |
-| look-49 | Three Red Drip Earrings | 3red drip earrings | Photo Dec 20 2026, 2 10 09 PM (15) (1).jpg |
+| look-49 | Three Blood Drop Earrings | 3red drip earrings | Photo Dec 20 2026, 2 10 09 PM (15) (1).jpg |
 | look-50 | Large O Ring Skull Dagger Necklace | Large O ring Large clasps skull dagger | Photo Dec 20 2026, 1 02 39 PM (20) (1).jpg |
-| look-51 | Human Heart Necklace | Human heart | Photo Dec 20 2026, 2 10 09 PM (10).jpg |
+| look-51 | Anatomical Heart Necklace | Human heart | Photo Dec 20 2026, 2 10 09 PM (10).jpg |
 | look-52 | Silver Trio Crucifix Necklace | Silver trio crucifix | Photo Dec 20 2026, 2 10 09 PM (23) (1).jpg |
-| look-53 | Red Spider Earrings | Spider earring red | Photo Dec 20 2026, 2 10 09 PM (20) (1).jpg |
-| look-54 | Red Jesus Earrings | Red jesus earrings | Photo Dec 20 2026, 1 02 39 PM (4) (1).jpg |
-| look-55 | Red Jesus Earrings | Red jesus earrings | Photo Dec 20 2026, 2 10 09 PM (14) (1).jpg |
+| look-53 | Red Drop Spider Earrings | Spider earring red | Photo Dec 20 2026, 2 10 09 PM (20) (1).jpg |
+| look-54 | Blood Drop Jesus Earrings | Red jesus earrings | Photo Dec 20 2026, 1 02 39 PM (4) (1).jpg |
+| look-55 | Blood Drop Jesus Earrings | Red jesus earrings | Photo Dec 20 2026, 2 10 09 PM (14) (1).jpg |
 | look-56 | Chain Wrapped Black Crucifix Necklace | Black crucifix chain wrapped | Photo Dec 20 2026, 2 10 09 PM (17) (1).jpg |
-| look-57 | Red Jesus Earrings | Red jesus earrings | Photo Dec 20 2026, 1 02 39 PM (1) (1).jpg |
+| look-57 | Blood Drop Jesus Earrings | Red jesus earrings | Photo Dec 20 2026, 1 02 39 PM (1) (1).jpg |
 | look-58 | Silver Trio Crucifix Necklace | Silver trio crucifix | Photo Dec 20 2026, 2 10 09 PM (19) (1).jpg |
 
 look-08 and look-17 were first saved from "Photo Dec 20 2026, 1 02 39 PM (17).jpg" and "Photo Dec 20 2026, 1 02 39 PM (6).jpg", which have since been deleted from Dropbox. They were the same photos as the files listed above.
@@ -245,7 +245,7 @@ Every order comes with a free random pair of earrings. The shop says so in six p
 
 The promotion is the `promo` setting at the top of `products.json`. `{"percentOff": 30}` means buy 1, get 1 30% off: in every pair of pieces in a bag, the lower priced one is 30% off (the pieces are lined up from the highest price down, and every second one is discounted). Change the number to change the discount, for example `50` for buy 1, get 1 half price. To end the promotion, delete the `promo` line.
 
-While it's on, the site shows it in the top bar, in the black deals band under the red "Last chance" band, in the box under the Add to bag button and in the FAQ. The bag has a progress bar toward the deals and says what the next piece gets, shows a red "Save" tag with the old subtotal struck through, and its "Complete the look" piece, when adding it would make a new pair, shows its price struck through and what adding it really costs. The discount comes off the lower priced piece of each pair, so with a $35 necklace in the bag, a suggested $45 necklace shows "$45" struck through and "$34.50": the bag goes from $35 to $69.50 ($45 plus $35 less 30%). For a piece in sizes, it uses the cheapest size, after "From" when the sizes cost different amounts. At checkout, `worker.js` gives each discounted piece its own line at the lower price, named for example "Red Glass Drop Jesus Necklace Medium, 16" chain (30% off)", so Stripe's page and the receipt show the discount. Sales tax is worked out on the lower price. `index.html` and `worker.js` work out the discount the same way, so change both if the rule itself ever changes.
+While it's on, the site shows it in the top bar, in the black deals band under the red "Last chance" band, in the box under the Add to bag button and in the FAQ. The bag has a progress bar toward the deals and says what the next piece gets, shows a red "Save" tag with the old subtotal struck through, and its "Complete the look" piece, when adding it would make a new pair, shows its price struck through and what adding it really costs. The discount comes off the lower priced piece of each pair, so with a $35 necklace in the bag, a suggested $45 necklace shows "$45" struck through and "$34.50": the bag goes from $35 to $69.50 ($45 plus $35 less 30%). For a piece in sizes, it uses the cheapest size, after "From" when the sizes cost different amounts. At checkout, `worker.js` gives each discounted piece its own line at the lower price, named for example "Blood Drop Jesus Necklace Medium, 16" chain (30% off)", so Stripe's page and the receipt show the discount. Sales tax is worked out on the lower price. `index.html` and `worker.js` work out the discount the same way, so change both if the rule itself ever changes.
 
 The terms of sale describe promotions in general, so they don't need changing when the promotion does. If someone returns some of the pieces from an order that got the promotion, refund the difference between what they paid for the pieces and what the pieces they keep cost with the promotion. For two $45 pieces with one returned, that's $31.50. For a $45 necklace and $26 earrings (paid $45 + $18.20 = $63.20), a returned necklace is refunded $37.20, since the earrings kept cost their full $26. Earrings are final sale, so they can't be returned.
 
