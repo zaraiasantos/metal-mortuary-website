@@ -36,10 +36,10 @@
     {"id": "red-crucifix-chain-wrapped", "name": "Chain Wrapped Red Crucifix Necklace", "collection": "Chains & Chokers", "desc": "Red crucifix wrapped in chain", "about": "A red enamel crucifix bound in chain. A promise, kept close.", "price": 30, "stock": 8, "alt": "Close up of the Chain Wrapped Red Crucifix Necklace (red crucifix wrapped in chain) being worn", "worn": "look-34", "pairs": ["three-red-drip-earrings", "trinity-crimson"]},
     {"id": "black-crucifix-chain-wrapped", "name": "Chain Wrapped Black Crucifix Necklace", "collection": "Chains & Chokers", "desc": "Black crucifix wrapped in chain", "about": "A black enamel crucifix bound in chain. Heavy in meaning, easy to wear.", "price": 30, "stock": 8, "alt": "Close up of the Chain Wrapped Black Crucifix Necklace (black crucifix wrapped in chain) being worn", "worn": "look-27", "pairs": ["red-jesus-earrings", "trinity-noir"]},
     {"id": "red-jesus-earrings", "name": "Crimson Drop Crucifix Earrings", "collection": "Earrings", "desc": "Crucifix earrings with a red drop", "about": "Crucifix figure earrings, each finished with a red drop. Made to match the Crimson Drop Crucifix Necklace.", "price": 26, "stock": 20, "lengths": false, "details": "Sold as a pair, with stainless steel hooks", "final": true, "alt": "Close up of the Crimson Drop Crucifix Earrings (crucifix earrings with a red drop) being worn", "worn": "look-55", "pairs": ["silver-trio-crucifix", "sanguis"]},
-    {"id": "red-spider-earring", "name": "Red Drop Spider Earrings", "collection": "Earrings", "desc": "Spider earrings with a red drop", "about": "Spider earrings with a ring, a small spike and a red drop, dangling from each ear.", "price": 26, "stock": 20, "lengths": false, "details": "Sold as a pair, with stainless steel hooks", "final": true, "alt": "Close up of the Red Drop Spider Earrings (spider earrings with a red drop) being worn", "worn": "look-38", "pairs": ["spider-choker", "large-crucifix-three-red"]},
+    {"id": "red-spider-earring", "name": "Red Drop Spider Earrings", "collection": "Earrings", "desc": "Spider earrings with a red drop", "about": "A spider dangles from each ear, with a red drop beneath it.", "price": 26, "stock": 20, "lengths": false, "details": "Sold as a pair, with stainless steel hooks", "final": true, "alt": "Close up of the Red Drop Spider Earrings (spider earrings with a red drop) being worn", "worn": "look-38", "pairs": ["spider-choker", "large-crucifix-three-red"]},
     {"id": "three-red-drip-earrings", "name": "Three Blood Drop Earrings", "collection": "Earrings", "desc": "Earrings with three red drops", "about": "Three red drops falling on short chains, like tears of blood.", "price": 15, "stock": 10, "lengths": false, "details": "Sold as a pair, with stainless steel hooks", "final": true, "alt": "Close up of the Three Blood Drop Earrings (earrings with three red drops) being worn", "worn": "look-49", "pairs": ["o-ring-silver-crucifix", "sanguis"]},
     {"id": "heart-knife-earring", "name": "Heart Dagger Earrings", "collection": "Earrings", "desc": "Dagger and red heart earrings", "about": "A small dagger driven through a red heart. Sorrow, worn as ornament.", "price": 9, "stock": 10, "lengths": false, "details": "Sold as a pair, with stainless steel hooks", "final": true, "alt": "Close up of the Heart Dagger Earrings (dagger and red heart earrings) being worn", "worn": "look-25", "pairs": ["o-ring-skull-dagger", "human-heart"]},
-    {"id": "silver-jesus-earring", "name": "Silver Crucifix Earrings", "collection": "Earrings", "desc": "Crucifix earrings with a silver spike", "about": "Crucifix figure earrings hung between chains, with a spike at the side. Sharp and cold, with no red at all.", "price": 26, "stock": 20, "lengths": false, "details": "Sold as a pair, with stainless steel hooks", "final": true, "alt": "Close up of the Silver Crucifix Earrings (crucifix earrings with a silver spike) being worn", "worn": "look-37", "pairs": ["jesus-red-drips", "golgotha-silver"]}
+    {"id": "silver-jesus-earring", "name": "Silver Crucifix Earrings", "collection": "Earrings", "desc": "Crucifix earrings hung between chains", "about": "Crucifix figure earrings, each one hung between two chains. Cold and clean, with no red at all.", "price": 26, "stock": 20, "lengths": false, "details": "Sold as a pair, with stainless steel hooks", "final": true, "alt": "Close up of the Silver Crucifix Earrings (crucifix earrings hung between chains) being worn", "worn": "look-37", "pairs": ["jesus-red-drips", "golgotha-silver"]}
   ],
   "gallery": [
     {"photo": "look-01", "alt": "Model with platinum hair in a studded choker and three black crosses on a chain", "piece": "silver-trio-crucifix"},
@@ -66,9 +66,9 @@
     {"photo": "look-04", "alt": "Model with red hair and neck tattoos wearing a silver crucifix with red drops", "piece": "large-crucifix-three-red"},
     {"photo": "look-29", "alt": "Model with red hair and neck tattoos wearing a spider earring and a silver crucifix with red drops", "piece": "large-crucifix-three-red"},
     {"photo": "look-05", "alt": "Blonde model in a black beanie wearing a crucifix necklace with red drops", "piece": "jesus-red-drips"},
-    {"photo": "look-07", "alt": "Close up of a silver crucifix necklace with red glass drops, worn with a pearl rosary", "piece": "jesus-red-drips"},
+    {"photo": "look-07", "alt": "Close up of a silver crucifix necklace with red glass drops", "piece": "jesus-red-drips"},
     {"photo": "look-17", "alt": "Blonde model in a black bodysuit and beanie wearing a crucifix necklace with red drops", "piece": "jesus-red-drips"},
-    {"photo": "look-21", "alt": "Model with orange pigtails wearing a crucifix necklace with red drops and a pearl rosary", "piece": "jesus-red-drips"},
+    {"photo": "look-21", "alt": "Model with orange pigtails wearing a crucifix necklace with red drops", "piece": "jesus-red-drips"},
     {"photo": "look-26", "alt": "Close up of a crucifix necklace with red drops over a chest tattoo", "piece": "jesus-red-drips"},
     {"photo": "look-15", "alt": "Model with platinum hair in black lace, with a studded choker and a heart pendant necklace", "piece": "human-heart"},
     {"photo": "look-23", "alt": "Close up of a studded choker and a nameplate necklace with a silver heart", "piece": "human-heart"},
@@ -79,10 +79,10 @@
     {"photo": "look-08", "alt": "Model with a tattooed shaved head shouting, hands on head, in a chainmail choker and layered chains", "piece": "o-septum-chainmail-choker"},
     {"photo": "look-14", "alt": "Model with a tattooed shaved head laughing, in a chainmail choker and stacked chains with an O ring", "piece": "o-septum-chainmail-choker"},
     {"photo": "look-20", "alt": "Model with a tattooed shaved head in a leather jacket, a chainmail choker and layered chains", "piece": "o-septum-chainmail-choker"},
-    {"photo": "look-22", "alt": "Model with long blonde hair in a large O ring choker with a crucifix, and a pearl rosary", "piece": "o-ring-silver-crucifix"},
-    {"photo": "look-11", "alt": "Model with long blonde hair in a white top, a large O ring choker and a pearl rosary", "piece": "o-ring-silver-crucifix"},
-    {"photo": "look-32", "alt": "Model holding an antique doll, wearing a large O ring choker and a pearl rosary", "piece": "o-ring-silver-crucifix"},
-    {"photo": "look-42", "alt": "Close up of a large O ring on two clasps with a black crucifix, and a pearl rosary", "piece": "o-ring-silver-crucifix"},
+    {"photo": "look-22", "alt": "Model with long blonde hair in a large O ring choker with a crucifix", "piece": "o-ring-silver-crucifix"},
+    {"photo": "look-11", "alt": "Model with long blonde hair in a white top and a large O ring choker", "piece": "o-ring-silver-crucifix"},
+    {"photo": "look-32", "alt": "Model holding an antique doll, wearing a large O ring choker", "piece": "o-ring-silver-crucifix"},
+    {"photo": "look-42", "alt": "Close up of a large O ring on two clasps with a black crucifix", "piece": "o-ring-silver-crucifix"},
     {"photo": "look-57", "alt": "Model with platinum hair in red crucifix earrings, a studded choker and three black crosses", "piece": "red-jesus-earrings"},
     {"photo": "look-36", "alt": "Model with platinum hair in lace gloves, wearing red crucifix earrings and three black crosses", "piece": "red-jesus-earrings"},
     {"photo": "look-54", "alt": "Model with platinum hair and clasped hands, in red crucifix earrings and three black crosses", "piece": "red-jesus-earrings"},
@@ -99,7 +99,7 @@
     {"photo": "look-27", "alt": "Model with platinum hair and a black mannequin head, wearing black crosses", "piece": "black-crucifix-chain-wrapped"},
     {"photo": "look-56", "alt": "A hand with long nails dangling a chain wrapped black crucifix over a pile of silver chains", "piece": "black-crucifix-chain-wrapped"},
     {"photo": "look-18", "alt": "Close up of a silver crucifix with red drops over a chest tattoo", "piece": "large-crucifix-three-red"},
-    {"photo": "look-49", "alt": "Close up of an earring with three red drips and a pearl rosary over a neck tattoo", "piece": "three-red-drip-earrings"},
-    {"photo": "look-37", "alt": "Model with orange hair in a silver crucifix earring, a crucifix necklace with red drops and a pearl rosary", "piece": "silver-jesus-earring"}
+    {"photo": "look-49", "alt": "Close up of an earring with three red drips over a neck tattoo", "piece": "three-red-drip-earrings"},
+    {"photo": "look-37", "alt": "Model with orange hair in a silver crucifix earring and a crucifix necklace with red drops", "piece": "silver-jesus-earring"}
   ]
 }

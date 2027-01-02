@@ -67,7 +67,7 @@ The names are plain English made from the words shoppers type into Google and Am
 | Red Drop Spider Earrings | Spider earrings with a red drop | `red-spider-earring` |
 | Three Blood Drop Earrings | Earrings with three red drops | `three-red-drip-earrings` |
 | Heart Dagger Earrings | Dagger and red heart earrings | `heart-knife-earring` |
-| Silver Crucifix Earrings | Crucifix earrings with a silver spike | `silver-jesus-earring` |
+| Silver Crucifix Earrings | Crucifix earrings hung between chains | `silver-jesus-earring` |
 
 ## Changing products
 
